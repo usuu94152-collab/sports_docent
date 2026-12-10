@@ -1,8 +1,7 @@
-/* 카드뉴스 라이트박스 + 좌우 이동 버튼 — 공통 스크립트 */
+/* 주제 페이지 공통 스크립트
+   - 카드뉴스 슬라이드의 좌우 이동 버튼
+   - 크게 보기(라이트박스): 본문 사진 묶음과 카드뉴스 묶음을 따로 넘겨 본다 */
 (function () {
-  var figs = Array.prototype.slice.call(document.querySelectorAll('.slides figure'));
-  if (!figs.length) return;
-
   /* ---- 좌우 이동 버튼 ---- */
   var slides = document.querySelector('.slides');
   if (slides) {
@@ -22,27 +21,33 @@
     wrap.appendChild(prevBtn);
     wrap.appendChild(nextBtn);
 
-    function step(dir) {
+    var step = function (dir) {
       var fig = slides.querySelector('figure');
       var amount = fig ? fig.clientWidth + 12 : slides.clientWidth;
       slides.scrollBy({ left: dir * amount, behavior: 'smooth' });
-    }
-    function refresh() {
+    };
+    var refresh = function () {
       prevBtn.classList.toggle('is-off', slides.scrollLeft <= 2);
       nextBtn.classList.toggle('is-off',
         slides.scrollLeft + slides.clientWidth >= slides.scrollWidth - 2);
-    }
+    };
     prevBtn.addEventListener('click', function () { step(-1); });
     nextBtn.addEventListener('click', function () { step(1); });
     slides.addEventListener('scroll', refresh);
     window.addEventListener('resize', refresh);
+    /* 접혀 있던 카드뉴스를 펼치면 버튼 상태를 다시 잰다 */
+    var fold = slides.closest('details');
+    if (fold) fold.addEventListener('toggle', refresh);
     refresh();
   }
 
-  var srcs = figs.map(function (f) {
-    var img = f.querySelector('img');
-    return img ? img.getAttribute('src') : '';
-  });
+  /* ---- 크게 보기 ---- */
+  var all = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+  var groups = [
+    all('.article .cover img, .article figure.photo img, .article .photo-grid img'),
+    all('.slides figure img')
+  ].filter(function (g) { return g.length; });
+  if (!groups.length) return;
 
   var box = document.createElement('div');
   box.className = 'lightbox';
@@ -56,18 +61,24 @@
 
   var imgEl = box.querySelector('img');
   var counter = box.querySelector('.counter');
-  var cur = 0;
+  var list = [], cur = 0;
 
   function show(i) {
-    cur = (i + srcs.length) % srcs.length;
-    imgEl.src = srcs[cur];
-    counter.textContent = (cur + 1) + ' / ' + srcs.length;
+    cur = (i + list.length) % list.length;
+    imgEl.src = list[cur].currentSrc || list[cur].src;
+    imgEl.alt = list[cur].alt || '확대 이미지';
+    counter.textContent = (cur + 1) + ' / ' + list.length;
+    box.querySelector('.prev').hidden = box.querySelector('.next').hidden = list.length < 2;
   }
-  function open(i) { show(i); box.classList.add('open'); }
+  function open(g, i) { list = g; show(i); box.classList.add('open'); }
   function close() { box.classList.remove('open'); }
 
-  figs.forEach(function (f, i) {
-    f.addEventListener('click', function () { open(i); });
+  groups.forEach(function (g) {
+    g.forEach(function (img, i) {
+      var hit = img.closest('.slides figure') || img;
+      hit.style.cursor = 'zoom-in';
+      hit.addEventListener('click', function () { open(g, i); });
+    });
   });
   box.querySelector('.close').addEventListener('click', close);
   box.querySelector('.prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });

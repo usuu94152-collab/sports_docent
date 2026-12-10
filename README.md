@@ -7,7 +7,12 @@
 
 ## 구성
 
-- `index.html` — 메인 (21개 주제 카드 그리드)
+- `index.html` — 메인. **GALLERY**(둥근 3D 전시장)와 **LIST**(21개 주제 카드 그리드·검색·탭) 두 보기
+  - 주제 데이터는 LIST의 카드(`.card`)에서 읽는다. 주제를 더하거나 고칠 때는 카드만 고치면 3D 전시장에도 반영된다
+  - 3D 액자 이미지는 `assets/gallery/NN.webp`(표지 640px 축소본). 새 주제를 더하면 이 파일도 하나 만든다
+  - WebGL이 없거나 너무 느린 기기는 자동으로 LIST로 연다. `#list`, `#list/역사`, `#gallery/07` 주소로 바로 열 수 있다
+- `home.js` · `home.css` — 메인의 보기 전환·패널·자막
+- `gallery3d.js` — 3D 전시장 (Three.js r160, `vendor/three/`에 파일로 포함 — CDN 없이 동작)
 - `01_감독복장/` ~ `21_인핸스드게임/` — 주제별 페이지(각 폴더 `index.html`) + 카드뉴스 이미지
 - `style.css` — 전 페이지 공통 스타일
 - `gallery.js` — 카드뉴스 캐러셀 + 라이트박스
