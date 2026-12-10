@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라커룸 픽셀 시안 — 스포츠 도슨트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+  :root { --ink: #f4efe2; --brand: #ff5a3c; --bg: #0b0f1a; --gold: #ffcf6a; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    display: flex; flex-direction: column; align-items: center; word-break: keep-all;
+  }
+  .pixel { font-family: "Galmuri11", "Galmuri9", monospace; letter-spacing: .02em; }
+  header { width: min(1100px, 100%); padding: 22px 20px 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  header h1 { margin: 0; font-size: 1.05rem; }
+  header h1 span { color: var(--brand); }
+  header .hint { font-size: .8rem; color: #8c95ab; }
+
+  /* 480×270 원본을 정수 배율 느낌으로 확대: 픽셀이 뭉개지지 않게 pixelated */
+  .room {
+    position: relative; width: min(1100px, 100vw); aspect-ratio: 480 / 270;
+    background: url(closed.png) center / 100% 100% no-repeat;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    user-select: none;
+  }
+  /* 열린 그림을 라커 칸만큼 잘라서 보여주는 층 */
+  .reveal {
+    position: absolute; inset: 0; pointer-events: none;
+    background: url(open.png) center / 100% 100% no-repeat;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    opacity: 0; transition: opacity .18s steps(3);
+  }
+  .locker.open + .reveal { opacity: 1; }
+
+  /* 클릭 영역 + 스윙하는 문 */
+  .locker {
+    position: absolute; cursor: pointer; border: 0; padding: 0; background: none;
+    perspective: 600px;
+  }
+  .locker:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .locker .door {
+    position: absolute; inset: 0;
+    background-image: url(closed.png); background-repeat: no-repeat;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    transform-origin: 100% 50%;
+    transition: transform .45s steps(6), opacity .1s .4s;
+  }
+  .locker:not(.open):hover .door { transform: rotateY(-8deg); }
+  .locker.open .door { transform: rotateY(-100deg); opacity: 0; }
+  .locker .tag {
+    position: absolute; left: 50%; top: -12%; transform: translateX(-50%);
+    font-size: clamp(9px, 1.15vw, 14px); color: var(--gold); white-space: nowrap;
+    text-shadow: 0 2px 0 #000;
+  }
+  .locker:not(.open) .tag::after { content: " ▼"; animation: bob 1s steps(2) infinite; display: inline-block; }
+  @keyframes bob { 50% { transform: translateY(3px); } }
+
+  /* 아이템 획득 카드 */
+  .card {
+    position: relative; width: min(1100px, calc(100% - 24px)); margin: 14px 12px 0;
+    background: #141a2a; border: 3px solid var(--ink); box-shadow: 6px 6px 0 #000;
+    padding: 14px 16px 16px; opacity: 0; transform: translateY(8px); display: none;
+    transition: opacity .2s steps(3), transform .2s steps(3); pointer-events: none;
+  }
+  .card.show { display: block; opacity: 1; transform: none; pointer-events: auto; }
+  .card .get { color: var(--gold); font-size: .95rem; margin: 0 0 6px; }
+  .card .item { margin: 0 0 10px; font-size: .9rem; color: #c9d1e4; }
+  .card h2 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.4; }
+  .card p { margin: 0 0 12px; font-size: .86rem; line-height: 1.6; color: #b9c2d6; }
+  .card .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .card a.go {
+    background: var(--brand); color: #fff; text-decoration: none; padding: 7px 12px; font-size: .85rem;
+    border: 2px solid #000; box-shadow: 3px 3px 0 #000;
+  }
+  .card button.close { background: none; border: 0; color: #8c95ab; cursor: pointer; font: inherit; font-size: .8rem; }
+
+  footer { width: min(1100px, 100%); padding: 14px 20px 30px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .85rem; color: #8c95ab; }
+  footer .dex b { color: var(--gold); }
+  footer button { background: none; border: 2px solid #3a4460; color: #c9d1e4; padding: 6px 12px; cursor: pointer; font: inherit; }
+  @media (prefers-reduced-motion: reduce) { .locker .door, .reveal, .card { transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="pixel">스포츠 <span>도슨트</span> · LOCKER ROOM</h1>
+  <span class="hint pixel">라커를 눌러서 열어보세요</span>
+</header>
+
+<div class="room" id="room" role="group" aria-label="라커룸">
+  <!-- 위치는 480×270 원본 기준 비율(라커 x: .20 / .40 / .60, 폭 .18, 높이 .10~.76) -->
+  <button class="locker" data-i="0" style="left:20.8%;top:11%;width:16.4%;height:64%" aria-label="09번 라커 열기"><span class="door"></span><span class="tag pixel">09</span></button>
+  <div class="reveal" style="clip-path: inset(9% 58.5% 18% 19.6%)"></div>
+  <button class="locker" data-i="1" style="left:40.8%;top:11%;width:16.4%;height:64%" aria-label="10번 라커 열기"><span class="door"></span><span class="tag pixel">10</span></button>
+  <div class="reveal" style="clip-path: inset(9% 38.5% 18% 39.6%)"></div>
+  <button class="locker" data-i="2" style="left:60.8%;top:11%;width:16.4%;height:64%" aria-label="13번 라커 열기"><span class="door"></span><span class="tag pixel">13</span></button>
+  <div class="reveal" style="clip-path: inset(9% 18.5% 18% 59.6%)"></div>
+
+</div>
+
+<div class="card" id="card" role="dialog" aria-live="polite">
+    <p class="get pixel">★ ITEM GET! ★</p>
+    <p class="item pixel" id="cItem"></p>
+    <h2 id="cTitle"></h2>
+    <p id="cDesc"></p>
+    <div class="row">
+      <button class="close pixel" id="cClose">닫기 ✕</button>
+      <a class="go pixel" id="cGo" href="#">읽으러 가기 →</a>
+    </div>
+  </div>
+
+<footer>
+  <span class="dex pixel">도감 <b id="dex">0</b> / 21 수집</span>
+  <button class="pixel" id="reset">라커 다시 닫기</button>
+</footer>
+
+<script>
+const TOPICS = [
+  { item: '높이뛰기 바 + 스파이크', title: '09 · 스포츠 기술의 혁신', desc: '모두가 앞으로 넘던 높이뛰기를 등으로 넘은 선수, 포스베리 플롭 이야기.', href: '../../09_포스베리플롭/index.html' },
+  { item: '등번호 10 유니폼 + 게이밍 마우스', title: '10 · e스포츠와 페이커 이상혁', desc: '마우스를 쥔 선수도 운동선수일까? e스포츠와 한 선수의 기록.', href: '../../10_페이커/index.html' },
+  { item: '럭비공 + 축구화 + 수건', title: '13 · 스포츠에 깃든 전통의 혼', desc: '경기 전 상대를 바라보며 추는 춤, 하카(HAKA)에 담긴 의미.', href: '../../13_HAKA/index.html' },
+];
+const room = document.getElementById('room'), card = document.getElementById('card');
+const lockers = [...document.querySelectorAll('.locker')];
+const KEY = 'docent-dex';
+const opened = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+
+// 닫힌 문 그림을 각 버튼 크기에 맞춰 잘라 붙이기 (배경 위치 = 버튼 위치의 반대)
+function fitDoors() {
+  const R = room.getBoundingClientRect();
+  for (const b of lockers) {
+    const d = b.querySelector('.door'), r = b.getBoundingClientRect();
+    d.style.backgroundSize = `${R.width}px ${R.height}px`;
+    d.style.backgroundPosition = `${R.left - r.left}px ${R.top - r.top}px`;
+  }
+}
+function showCard(i) {
+  const t = TOPICS[i], b = lockers[i];
+  document.getElementById('cItem').textContent = t.item;
+  document.getElementById('cTitle').textContent = t.title;
+  document.getElementById('cDesc').textContent = t.desc;
+  document.getElementById('cGo').href = t.href;
+  card.classList.remove('show'); void card.offsetWidth;  // 다시 열 때도 깜빡이며 등장
+  card.classList.add('show');
+  card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function updateDex() { document.getElementById('dex').textContent = opened.size; }
+lockers.forEach((b, i) => b.addEventListener('click', () => {
+  if (!b.classList.contains('open')) {
+    b.classList.add('open'); b.setAttribute('aria-label', TOPICS[i].title + ' (열림)');
+    opened.add(i); localStorage.setItem(KEY, JSON.stringify([...opened])); updateDex();
+    setTimeout(() => showCard(i), 380);
+  } else showCard(i);
+}));
+document.getElementById('cClose').onclick = () => card.classList.remove('show');
+document.getElementById('reset').onclick = () => { lockers.forEach((b) => b.classList.remove('open')); card.classList.remove('show'); };
+addEventListener('resize', fitDoors); fitDoors(); updateDex();
+</script>
+</body>
+</html>
