@@ -9,6 +9,29 @@
 <meta property="og:description" content="사범대에서 임용고시까지 — 체육교사가 하는 일과 되기 위한 진로 로드맵.">
 <meta property="og:image" content="DLYgjbnhrBM_01.webp">
 <link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 인포그래픽 스타일(style.css)에 더하는 것 */
+.infog svg .tm { fill: var(--ink-soft); }
+.infog svg .tbig { font-size: 20px; font-weight: 800; }
+.infog .box { fill: #fff; stroke: rgba(15,21,36,.3); stroke-width: 1.3; }
+.infog .box.hi { fill: #ffe9e3; stroke: var(--brand); }
+.infog .box.dark { fill: var(--ink); stroke: var(--ink); }
+.infog .box.soft { fill: rgba(15,21,36,.05); stroke: none; }
+.infog .arr { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.infog .arrh { fill: var(--ink-soft); }
+.infog .bdot { fill: var(--brand); }
+.infog .gdot { fill: #d6d6d1; }
+.infog .idot { fill: var(--ink); }
+.infog .ring { fill: #fff; stroke: var(--brand); stroke-width: 2; }
+.infog .thick { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .pop { animation: igx-pop .4s ease-out both paused; animation-delay: var(--t, 0s); transform-box: fill-box; transform-origin: center; }
+  .infog .dim { animation: igx-dim .6s ease-out both paused; animation-delay: var(--t, 1.2s); }
+  .infog.on .pop, .infog.on .dim { animation-play-state: running; }
+}
+@keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
+</style>
 </head>
 <body>
 
@@ -94,6 +117,53 @@
       <figcaption>졸업 후 교원 자격증을 받고, 임용시험에 합격하면 체육 선생님이 된다.</figcaption>
     </figure>
 
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">체육 선생님이 되는 길</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 400" role="img" aria-label="고등학교 체육 활동에서 대학 입시, 체육교육과 또는 교직 과정, 교원 자격증, 임용시험을 거쳐 공립학교 체육 선생님이 되는 길">
+        <g class="after" style="--t:0.20s">
+        <rect class="box" x="70" y="6" width="260" height="44" rx="10"/>
+        <text x="200" y="23.5" text-anchor="middle" class="tb">고등학교</text>
+        <text x="200" y="42.5" text-anchor="middle" class="tm">체육 관련 활동에 꾸준히 참여</text>
+        </g>
+        <g><path class="arr" d="M200 52 L200.0 60.0"/><path class="arrh" d="M200 66 L196.4 60.0 L203.6 60.0 Z"/></g>
+        <g class="after" style="--t:0.60s">
+        <rect class="box" x="40" y="68" width="320" height="62" rx="10"/>
+        <text x="200" y="85" text-anchor="middle" class="tb">대학 입시</text>
+        <text x="200" y="104" text-anchor="middle" class="tm">체육 실기 · 수능 또는 학종</text>
+        <text x="200" y="123" text-anchor="middle" class="tm">학교에 따라 면접</text>
+        </g>
+        <g><path class="arr" d="M140 132 L110.5 145.5"/><path class="arrh" d="M105 148 L109.0 142.2 L112.0 148.8 Z"/></g>
+        <g><path class="arr" d="M260 132 L289.5 145.5"/><path class="arrh" d="M295 148 L288.0 148.8 L291.0 142.2 Z"/></g>
+        <g class="after" style="--t:1.00s">
+        <rect class="box hi" x="10" y="150" width="185" height="62" rx="10"/>
+        <text x="102.5" y="176.5" text-anchor="middle" class="tbrand">사범대 체육교육과</text>
+        <text x="102.5" y="195.5" text-anchor="middle" class="tm">가장 일반적인 길</text>
+        </g>
+        <g class="after" style="--t:1.20s">
+        <rect class="box" x="205" y="150" width="185" height="62" rx="10"/>
+        <text x="297.5" y="176.5" text-anchor="middle" class="tb">체육 관련 학과</text>
+        <text x="297.5" y="195.5" text-anchor="middle" class="tm">+ 교직 과정 이수</text>
+        </g>
+        <g><path class="arr" d="M105 214 L174.2 230.6"/><path class="arrh" d="M180 232 L173.3 234.1 L175.0 227.1 Z"/></g>
+        <g><path class="arr" d="M295 214 L225.8 230.6"/><path class="arrh" d="M220 232 L225.0 227.1 L226.7 234.1 Z"/></g>
+        <g class="after" style="--t:1.60s">
+        <rect class="box" x="100" y="234" width="200" height="40" rx="10"/>
+        <text x="200" y="259" text-anchor="middle" class="tb">교원 자격증</text>
+        </g>
+        <g><path class="arr" d="M200 276 L200.0 284.0"/><path class="arrh" d="M200 290 L196.4 284.0 L203.6 284.0 Z"/></g>
+        <g class="after" style="--t:2.00s">
+        <rect class="box" x="80" y="292" width="240" height="40" rx="10"/>
+        <text x="200" y="317" text-anchor="middle" class="tb">임용시험(중등교사) 합격</text>
+        </g>
+        <g><path class="arr" d="M200 334 L200.0 342.0"/><path class="arrh" d="M200 348 L196.4 342.0 L203.6 342.0 Z"/></g>
+        <g class="after" style="--t:2.4s">
+        <rect class="box dark" x="80" y="350" width="240" height="44" rx="10"/>
+        <text x="200" y="377" text-anchor="middle" class="tw">공립학교 체육 선생님</text>
+        </g>
+      </svg>
+      <figcaption>본문의 단계를 한 줄기로 이었습니다. 입시 요소와 실기 종목은 대학마다 다르니 지원할 학교의 요강을 꼭 확인해야 합니다.</figcaption>
+    </figure>
+
     <p>체육 선생님은 학생들과 함께 뛰고, 웃고, 배우는 직업입니다. 지금 품은 작은 관심이 꿈을 현실로 만들어 줄지도 모릅니다. 체육 선생님의 길, 한번 도전해 보지 않을래요?</p>
 
     <figure class="photo">
@@ -145,5 +215,17 @@
 <footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
 
 <script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+</script>
 </body>
 </html>
