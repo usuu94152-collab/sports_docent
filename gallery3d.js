@@ -435,18 +435,28 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = camera.aspect < 0.8 ? 88 : camera.aspect < 1.25 ? 70 : 60;
+    camera.fov = camera.aspect < 0.8 ? 80 : camera.aspect < 1.25 ? 70 : 60;
     // t: 0(세로 휴대폰) ~ 1(넓은 모니터)
     const t = Math.min(1, Math.max(0, (camera.aspect - 0.6) / 1.1));
-    camR = 13.5;              // 복도 가운데쯤에 선다
-    lead = deg(30 - 8 * t);   // 지금 작품보다 몇 걸음 뒤에 선다(세로 화면은 더 뒤에서)
-    mix = 0.64 - 0.14 * t;    // 오른쪽 작품과 왼쪽 섹션 안내판 사이를 본다(세로 화면은 안내판 쪽으로 조금 더)
-    // 섹션 안내판: 섹션 자리에 섰을 때 조금 앞 왼쪽 벽에 오도록 다시 건다
+    camR = 13.5 - 0.7 * (1 - t);   // 복도 가운데쯤(세로 화면은 안쪽 벽 쪽으로 붙어 오른쪽 작품을 정면에 가깝게)
+    lead = deg(18 + 4 * t);   // 지금 작품보다 몇 걸음 뒤에 선다(세로 화면은 조금 더 가까이)
+    mix = 0.15 + 0.35 * t;    // 오른쪽 작품과 왼쪽 벽 사이를 본다(세로 화면은 작품 쪽으로 더)
+    // 섹션 안내판: 넓은 화면은 섹션 자리에 섰을 때 조금 앞 왼쪽 벽에,
+    // 세로 화면(휴대폰)은 화면이 좁아 양쪽 벽을 함께 담을 수 없으므로 오른쪽 벽의 빈 섹션 자리에 건다
+    const onRight = camera.aspect < 0.8;
     slots.forEach((g) => {
       if (!g.secGroup) return;
-      const a = g.theta - lead * DIR + SEC.ahead * DIR, r = R_IN + 0.02;
-      g.secGroup.position.set(r * Math.sin(a), SEC.y, r * Math.cos(a));
-      g.secGroup.lookAt(2 * r * Math.sin(a), SEC.y, 2 * r * Math.cos(a));   // +Z가 복도 쪽을 향한다
+      if (onRight) {
+        const r = R_OUT - GAP;
+        g.secGroup.position.set(r * Math.sin(g.theta), ART_Y, r * Math.cos(g.theta));
+        g.secGroup.lookAt(0, ART_Y, 0);                                      // +Z가 복도 쪽을 향한다
+        g.secGroup.scale.setScalar(0.82);
+      } else {
+        const a = g.theta - lead * DIR + SEC.ahead * DIR, r = R_IN + 0.02;
+        g.secGroup.position.set(r * Math.sin(a), SEC.y, r * Math.cos(a));
+        g.secGroup.lookAt(2 * r * Math.sin(a), SEC.y, 2 * r * Math.cos(a));
+        g.secGroup.scale.setScalar(1);
+      }
     });
     camera.updateProjectionMatrix();
     dirty = true;
