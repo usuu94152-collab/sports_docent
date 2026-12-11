@@ -32,6 +32,24 @@
 @keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
 @keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
 </style>
+<style>
+/* 이 페이지의 판 그림(dio.js) */
+.infog .dio + .dio { margin-top: 14px; }
+.infog .dio-name { font-size: .9rem; font-weight: 800; color: var(--ink); margin: 0 0 2px; }
+.infog .dio-stage { cursor: pointer; }
+.infog .dio-stage canvas { display: block; width: 100%; height: auto; }
+.infog .dio-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; counter-reset: dio; }
+.infog .dio-steps li { position: relative; padding: 6px 10px 6px 32px; border-radius: 10px; font-size: .9rem; font-weight: 600; line-height: 1.5; color: var(--ink); background: rgba(15,21,36,.045); }
+.infog .dio-steps li::before { counter-increment: dio; content: counter(dio); position: absolute; left: 9px; top: 8px; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 800; line-height: 17px; text-align: center; }
+.infog .dio-steps li b { color: var(--brand); font-weight: 800; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .dio-steps li { transition: opacity .3s, background .3s; }
+  .infog .dio.play .dio-steps li { opacity: .4; }
+  .infog .dio.play .dio-steps li.done { opacity: .75; }
+  .infog .dio.play .dio-steps li.on { opacity: 1; background: #fff1ec; }
+  .infog .dio.play .dio-steps li.on::before { background: var(--brand); }
+}
+</style>
 </head>
 <body>
 
@@ -109,43 +127,10 @@
 
     <figure class="infog">
       <div class="ig-head"><span class="ig-title">감독의 역할이 옷을 정한다</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
-      <svg viewBox="0 0 400 286" role="img" aria-label="감독이 경기장에서 맡는 역할에 따라 유니폼, 헤드셋, 한복, 정장·트레이닝복으로 옷이 달라지는 대응도">
-        <text x="110" y="18" text-anchor="middle" class="tm">감독이 맡는 역할</text>
-        <text x="320" y="18" text-anchor="middle" class="tm">입는 옷</text>
-        <g class="after" style="--t:0.2s">
-        <rect class="box" x="10" y="30" width="200" height="52" rx="10"/>
-        <text x="110" y="61" text-anchor="middle">그라운드에 직접 들어간다</text>
-        <g><path class="arr" d="M216 56 L238.0 56.0"/><path class="arrh" d="M244 56 L238.0 59.6 L238.0 52.4 Z"/></g>
-        <rect class="box hi" x="250" y="30" width="140" height="52" rx="10"/>
-        <text x="320" y="53" text-anchor="middle" class="tbrand">유니폼</text>
-        <text x="320" y="72" text-anchor="middle" class="tm">야구</text>
-        </g>
-        <g class="after" style="--t:0.7s">
-        <rect class="box" x="10" y="94" width="200" height="52" rx="10"/>
-        <text x="110" y="125" text-anchor="middle">작전을 쉬지 않고 주고받는다</text>
-        <g><path class="arr" d="M216 120 L238.0 120.0"/><path class="arrh" d="M244 120 L238.0 123.6 L238.0 116.4 Z"/></g>
-        <rect class="box hi" x="250" y="94" width="140" height="52" rx="10"/>
-        <text x="320" y="117" text-anchor="middle" class="tbrand">헤드셋</text>
-        <text x="320" y="136" text-anchor="middle" class="tm">미식축구</text>
-        </g>
-        <g class="after" style="--t:1.2s">
-        <rect class="box" x="10" y="158" width="200" height="52" rx="10"/>
-        <text x="110" y="189" text-anchor="middle">전통 종목의 격식을 지킨다</text>
-        <g><path class="arr" d="M216 184 L238.0 184.0"/><path class="arrh" d="M244 184 L238.0 187.6 L238.0 180.4 Z"/></g>
-        <rect class="box hi" x="250" y="158" width="140" height="52" rx="10"/>
-        <text x="320" y="181" text-anchor="middle" class="tbrand">한복</text>
-        <text x="320" y="200" text-anchor="middle" class="tm">민속씨름</text>
-        </g>
-        <g class="after" style="--t:1.7s">
-        <rect class="box" x="10" y="222" width="200" height="52" rx="10"/>
-        <text x="110" y="253" text-anchor="middle">규정이 비교적 자유롭다</text>
-        <g><path class="arr" d="M216 248 L238.0 248.0"/><path class="arrh" d="M244 248 L238.0 251.6 L238.0 244.4 Z"/></g>
-        <rect class="box hi" x="250" y="222" width="140" height="52" rx="10"/>
-        <text x="320" y="245" text-anchor="middle" class="tbrand">정장·트레이닝복</text>
-        <text x="320" y="264" text-anchor="middle" class="tm">축구·농구·배구</text>
-        </g>
-      </svg>
-      <figcaption>감독이 경기장에서 맡는 역할이 다르면 입는 옷도 달라집니다. 종목마다 감독의 복장 규정과 역할을 한눈에 보이도록 단순하게 정리한 그림입니다.</figcaption>
+      <div class="dio" data-scene="f01_base" data-label="야구장. 더그아웃에 앉아 있던 감독이 선수와 같은 유니폼 차림으로 마운드까지 걸어 나가 투수 옆에 선다"><p class="dio-name">야구</p><div class="dio-stage"></div><ol class="dio-steps"><li>야구 감독은 선수와 똑같은 <b>유니폼에 등번호</b>까지 단다</li><li>투수를 바꿀 때는 감독이 <b>직접 마운드에 오른다</b></li><li>그라운드에 들어가니 감독도 <b>경기에 참여하는 일원</b>으로 본다</li></ol></div>
+      <div class="dio" data-scene="f01_soccer" data-label="축구장. 선수들이 그라운드에서 뛰는 동안 정장 차림 감독과 트레이닝복 차림 감독은 터치라인 밖에 서 있다"><p class="dio-name">축구</p><div class="dio-stage"></div><ol class="dio-steps"><li>축구 감독은 <b>그라운드 안에 들어갈 일이 거의 없다</b></li><li>그래서 옷이 비교적 자유롭다: <b>정장</b>도, <b>트레이닝복</b>도</li></ol></div>
+      <div class="dio" data-scene="f01_more" data-label="미식축구 감독이 헤드셋으로 관중석 높은 곳의 코치들과 작전을 주고받고, 씨름 모래판 옆에는 한복을 입은 감독이 서 있다"><p class="dio-name">미식축구 · 씨름</p><div class="dio-stage"></div><ol class="dio-steps"><li>미식축구 감독은 <b>헤드셋</b>으로 관중석 높은 곳의 코치들과 작전을 주고받는다</li><li>민속씨름 4대 메이저 대회에서 감독은 <b>한복</b>을 입고 지도한다</li></ol></div>
+      <figcaption>본문에 나온 종목별 감독의 역할과 옷차림을 장면으로 그렸습니다. 사람과 경기장은 단순하게 그린 그림입니다.</figcaption>
     </figure>
 
     <h2>‘매니저’와 ‘코치’ — 호칭에도 역할이 담겨 있다</h2>
@@ -244,5 +229,164 @@ document.querySelectorAll('.infog').forEach(function (f) {
   });
 });
 </script>
+<script>
+(function () {
+var S = window.DIO_SCENES = window.DIO_SCENES || {};
+var GRASS = '#a3d27f', GRASS2 = '#97c972', DIRT = '#d8ac76', NAVY = '#1d3a8a';
+var KIT = { c: '#f6f6f2', legs: '#e1e5ee', cap: NAVY, num: NAVY };
+function k(o) { var r = {}; for (var a in KIT) r[a] = KIT[a]; for (var b in o) r[b] = o[b]; return r; }
+function stripes(D, nx, ny, w) { for (var i = 0; i < nx; i += 2 * w) D.deco({ type: 'tile', x0: i, y0: 0, x1: Math.min(nx, i + w), y1: ny, fill: GRASS2 }); }
+
+/* 야구: 감독이 마운드까지 걸어 나간다 */
+S.f01_base = {
+  nx: 12, ny: 11, boardColor: GRASS, grid: false, top: 46, beatMs: 2600,
+  caps: ['야구 감독은 선수와 똑같은 <b>유니폼에 등번호</b>까지 단다',
+         '투수를 바꿀 때는 감독이 <b>직접 마운드에 오른다</b>',
+         '그라운드에 들어가니 감독도 <b>경기에 참여하는 일원</b>으로 본다'],
+  setup: function (D, R) {
+    stripes(D, 12, 11, 1);
+    D.deco({ type: 'tile', x0: 5.2, y0: 4.7, x1: 10.8, y1: 10.3, fill: DIRT });
+    D.deco({ type: 'tile', x0: 6.5, y0: 6.0, x1: 9.5, y1: 9.0, fill: GRASS });
+    D.deco({ type: 'disc', x: 8, y: 7.5, r: .75, fill: '#c99a62' });
+    D.deco({ type: 'line', pts: [[10, 9.5], [10, 0]], color: '#fff', w: 2 });
+    D.deco({ type: 'line', pts: [[10, 9.5], [0, 9.5]], color: '#fff', w: 2 });
+    [[10, 5.5], [6, 5.5], [6, 9.5]].forEach(function (b) { D.deco({ type: 'tile', x0: b[0] - .18, y0: b[1] - .18, x1: b[0] + .18, y1: b[1] + .18, fill: '#fff' }); });
+    D.deco({ type: 'tile', x0: 9.82, y0: 9.32, x1: 10.18, y1: 9.68, fill: '#fff' });
+    // 더그아웃
+    D.deco({ type: 'tile', x0: 1.4, y0: 9.95, x1: 5, y1: 11, fill: '#8d8678' });
+    D.obj('block', 3.2, 10.62, { w: 3.4, d: .38, h: 4, c: '#5a6274', bias: -.3 });
+    [[1.6, 10.85], [4.8, 10.85]].forEach(function (p) { D.obj('block', p[0], p[1], { w: .12, d: .12, h: 19, c: '#3a4152', bias: .3 }); });
+    D.obj('block', 3.2, 10.5, { w: 3.6, d: 1, h: 2.2, z: 19, c: '#2f3646', bias: .6 });
+    R.sit1 = D.obj('person', 2.2, 10.62, k({ sit: true, z: 4, face: -1 }));
+    R.sit2 = D.obj('person', 3.1, 10.62, k({ sit: true, z: 4, face: -1 }));
+    // 선수들
+    R.p = D.obj('person', 8, 7.5, k({ z: 2, face: 1 }));
+    R.c = D.obj('person', 10.5, 10.0, k({ face: -1, legs: '#333a48' }));
+    R.f1 = D.obj('person', 10.3, 5.2, k({}));
+    R.f2 = D.obj('person', 5.8, 5.3, k({}));
+    R.f3 = D.obj('person', 3.2, 3.0, k({ s: .9 }));
+    R.f4 = D.obj('person', 6.4, 1.6, k({ s: .9 }));
+    R.m = D.obj('person', 4.1, 10.62, k({ sit: true, z: 4, face: -1 }));
+    R.lm = D.label({ text: '감독', o: R.m, oz: 30, dy: 30, dx: 0, tone: 'brand' });
+    R.lp = D.label({ text: '투수', o: R.p, oz: 32, dy: 30, dx: 24 });
+    R.bub = D.bubble({ text: '투수 교체!', o: R.m, oz: 30 });
+    R.lg = D.label({ text: '더그아웃', x: 1.4, y: 11, dy: -18, dx: -12, tone: 'mute' });
+    R.ring = D.deco({ type: 'ring', x: 8, y: 7.5, r: 1.15, color: '#ff5a3c', a: 0 });
+  },
+  beats: [
+    function (D, R) {
+      [R.p, R.c, R.f1, R.f2, R.f3, R.f4, R.sit1, R.sit2, R.m].forEach(function (o, i) { D.drop(o, i * 60, 60, 520); });
+      D.show(R.lm, 700); D.show(R.lg, 900);
+    },
+    function (D, R) {
+      D.hide(R.lg); D.hide(R.lm);
+      D.after(0, function () { R.m.sit = false; R.m.z = 0; R.m.face = 1; });
+      D.pop(R.bub, 100);
+      D.walk(R.m, 7.3, 8.15, 400, 1700);
+      D.to(R.m, { z: 1.5 }, 400, 1700);
+      D.to(R.bub, { a: 0 }, 300, 2000);
+    },
+    function (D, R) {
+      R.m.sit = false; R.m.face = 1;
+      D.to(R.ring, { a: 1 }, 400, 0);
+      R.lm.dx = -24; R.lm.dy = 30;
+      D.show(R.lm, 200); D.show(R.lp, 400);
+      D.hop(R.m, 600); D.hop(R.p, 700);
+    }
+  ]
+};
+
+/* 축구: 감독은 터치라인 밖 */
+S.f01_soccer = {
+  nx: 12, ny: 8, boardColor: GRASS, grid: false, top: 64, beatMs: 2600,
+  caps: ['축구 감독은 <b>그라운드 안에 들어갈 일이 거의 없다</b>',
+         '그래서 옷이 비교적 자유롭다: <b>정장</b>도, <b>트레이닝복</b>도'],
+  setup: function (D, R) {
+    stripes(D, 12, 7, 1);
+    D.deco({ type: 'tile', x0: 0, y0: 7, x1: 12, y1: 8, fill: '#c9cdbf' });
+    D.deco({ type: 'line', pts: [[.5, .5], [11.5, .5], [11.5, 6.8], [.5, 6.8], [.5, .5]], color: '#fff', w: 2 });
+    D.deco({ type: 'line', pts: [[6, .5], [6, 6.8]], color: '#fff', w: 2 });
+    D.deco({ type: 'ring', x: 6, y: 3.65, r: 1.2, color: '#ffffff', a: .9 });
+    D.obj('gate', .5, 3.65, { wd: 1.6, h: 16 });
+    D.obj('gate', 11.5, 3.65, { wd: 1.6, h: 16 });
+    D.deco({ type: 'tile', x0: 2.6, y0: 7.15, x1: 5.4, y1: 7.85, stroke: '#fff', dash: [4, 3], fill: 'rgba(255,255,255,.18)' });
+    D.deco({ type: 'tile', x0: 6.6, y0: 7.15, x1: 9.4, y1: 7.85, stroke: '#fff', dash: [4, 3], fill: 'rgba(255,255,255,.18)' });
+    var RED = { c: '#ff5a3c', legs: '#ffffff' }, BLU = { c: NAVY, legs: NAVY };
+    R.pl = [[3, 2.5, RED], [4.4, 4.8, RED], [7.6, 2.2, BLU], [8.6, 4.6, BLU], [5.4, 3.4, RED], [7, 5.4, BLU]].map(function (p) {
+      return D.obj('person', p[0], p[1], { c: p[2].c, legs: p[2].legs, a: 0 });
+    });
+    R.ball = D.obj('ball', 5.9, 3.7, { a: 0 });
+    R.m1 = D.obj('person', 4, 7.5, { c: '#2b3140', legs: '#2b3140', tie: '#ff5a3c', a: 0, arm: [.1, -.7, 4] });
+    R.m2 = D.obj('person', 8, 7.5, { c: '#3b7fd0', legs: '#2f63a8', a: 0, hair: '#6b5440' });
+    R.lt = D.label({ text: '터치라인', x: 11.6, y: 6.8, dy: -18, dx: 10, tone: 'mute' });
+    R.l1 = D.label({ text: '정장', o: R.m1, oz: 30, dy: 26, dx: -18, tone: 'brand' });
+    R.l2 = D.label({ text: '트레이닝복', o: R.m2, oz: 0, dy: -14, dx: 22, tone: 'brand' });
+    R.l0 = D.label({ text: '감독', o: R.m1, oz: 30, dy: 26, dx: -18, tone: 'brand' });
+  },
+  beats: [
+    function (D, R) {
+      R.pl.forEach(function (o, i) { D.drop(o, i * 60, 50, 500); });
+      D.fadeIn(R.ball, 300);
+      D.drop(R.m1, 400, 50, 500); D.show(R.l0, 900); D.show(R.lt, 1100);
+      [[4.2, 3.0], [6.2, 4.4], [5.0, 2.4]].forEach(function (t, i) { D.to(R.ball, { x: t[0], y: t[1] }, 600, 700 + i * 650, D.constructor.E.inOut); });
+      D.walk(R.pl[4], 4.6, 2.8, 700, 1200); D.walk(R.pl[5], 6.4, 4.2, 900, 1100);
+    },
+    function (D, R) {
+      D.hide(R.l0);
+      D.drop(R.m2, 100, 50, 500);
+      D.show(R.l1, 300); D.show(R.l2, 600);
+      D.walk(R.pl[0], 3.6, 3.4, 300, 1000); D.walk(R.pl[2], 7.0, 2.8, 400, 1000);
+      D.to(R.ball, { x: 6.8, y: 3.2 }, 700, 500, D.constructor.E.inOut);
+    }
+  ]
+};
+
+/* 미식축구·씨름 */
+S.f01_more = {
+  nx: 12, ny: 8, boardColor: '#f2eadb', grid: false, top: 112, beatMs: 2800,
+  caps: ['미식축구 감독은 <b>헤드셋</b>으로 관중석 높은 곳의 코치들과 작전을 주고받는다',
+         '민속씨름 4대 메이저 대회에서 감독은 <b>한복</b>을 입고 지도한다'],
+  setup: function (D, R) {
+    D.deco({ type: 'tile', x0: 0, y0: 0, x1: 6.4, y1: 8, fill: GRASS });
+    for (var i = 1; i < 6.4; i += 1) D.deco({ type: 'line', pts: [[i, .3], [i, 7.7]], color: '#fff', w: 1.4 });
+    // 관중석 위 코치 부스
+    for (var r = 0; r < 3; r++) D.obj('block', 2.2, .5 + r * .45, { w: 4.2, d: .45, h: 30 - r * 9, c: r % 2 ? '#b9bfcb' : '#a7aebc', bias: -2 });
+    for (var q = 0; q < 6; q++) D.obj('person', .7 + q * .6, 1.45, { z: 12, s: .6, c: ['#3b7fd0', '#f4b740', '#6dbb6a'][q % 3], bias: -1.5 });
+    R.booth = D.obj('block', 1.2, .9, { w: 1.6, d: 1.0, h: 44, c: '#8e96a6', win: 2, winc: '#cfe0f2', bias: -1 });
+    R.c1 = D.obj('person', .9, .8, { z: 44, c: '#c6402a', s: .85, headset: true });
+    R.c2 = D.obj('person', 1.5, 1.1, { z: 44, c: '#c6402a', s: .85, headset: true });
+    R.hc = D.obj('person', 4.6, 6.6, { c: '#c6402a', legs: '#e9e2d0', headset: true, cap: '#c6402a', face: -1 });
+    R.path1 = D.deco({ type: 'path', pts: [[4.4, 6.2], [2.2, 4.6], [1.6, 2.6]], z: 34, p: 0, color: '#ff5a3c' });
+    R.path2 = D.deco({ type: 'path', pts: [[1.9, 2.4], [3.6, 3.4], [4.7, 6.0]], z: 30, p: 0, color: '#1d3a8a' });
+    R.lh = D.label({ text: '헤드셋', o: R.hc, oz: 26, dy: 22, dx: 22, tone: 'brand' });
+    R.lb = D.label({ text: '관중석 높은 곳의 코치들', o: R.c2, oz: 18, dy: 18, dx: 24 });
+    // 씨름 모래판
+    D.deco({ type: 'disc', x: 9.4, y: 3.6, r: 2.1, fill: '#ead7a8', stroke: '#c9ad73' });
+    R.w1 = D.obj('person', 9.0, 3.6, { c: '#f2efe8', legs: '#3b6fc4', a: 0, face: 1 });
+    R.w2 = D.obj('person', 9.8, 3.6, { c: '#f2efe8', legs: '#d8443a', a: 0, face: -1 });
+    R.hb = D.obj('person', 10.6, 6.9, { c: '#efe9da', legs: '#efe9da', vest: '#2b4a7a', tie: '#c6402a', a: 0, arm: [-.1, -.7, 3] });
+    R.lhb = D.label({ text: '한복', o: R.hb, oz: 30, dy: 26, dx: -22, tone: 'brand' });
+    R.ls = D.label({ text: '모래판', x: 11.2, y: 2.4, dy: 30, dx: 8, tone: 'mute' });
+  },
+  beats: [
+    function (D, R) {
+      D.drop(R.hc, 0, 50, 500);
+      D.to(R.path1, { p: 1 }, 800, 400, D.constructor.E.inOut);
+      D.to(R.path2, { p: 1 }, 800, 1300, D.constructor.E.inOut);
+      D.show(R.lh, 500); D.show(R.lb, 900);
+      D.hop(R.c1, 1250); D.hop(R.hc, 2150);
+    },
+    function (D, R) {
+      D.drop(R.w1, 0, 50, 500); D.drop(R.w2, 80, 50, 500);
+      D.drop(R.hb, 400, 50, 500);
+      D.show(R.lhb, 900); D.show(R.ls, 1100);
+      D.hop(R.w1, 1300); D.hop(R.w2, 1500);
+    }
+  ]
+};
+})();
+
+</script>
+<script src="../dio.js"></script>
 </body>
 </html>
