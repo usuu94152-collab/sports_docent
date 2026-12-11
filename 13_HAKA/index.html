@@ -32,6 +32,24 @@
 @keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
 @keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
 </style>
+<style>
+/* 이 페이지의 판 그림(dio.js) */
+.infog .dio + .dio { margin-top: 14px; }
+.infog .dio-name { font-size: .9rem; font-weight: 800; color: var(--ink); margin: 0 0 2px; }
+.infog .dio-stage { cursor: pointer; }
+.infog .dio-stage canvas { display: block; width: 100%; height: auto; }
+.infog .dio-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; counter-reset: dio; }
+.infog .dio-steps li { position: relative; padding: 6px 10px 6px 32px; border-radius: 10px; font-size: .9rem; font-weight: 600; line-height: 1.5; color: var(--ink); background: rgba(15,21,36,.045); }
+.infog .dio-steps li::before { counter-increment: dio; content: counter(dio); position: absolute; left: 9px; top: 8px; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 800; line-height: 17px; text-align: center; }
+.infog .dio-steps li b { color: var(--brand); font-weight: 800; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .dio-steps li { transition: opacity .3s, background .3s; }
+  .infog .dio.play .dio-steps li { opacity: .4; }
+  .infog .dio.play .dio-steps li.done { opacity: .75; }
+  .infog .dio.play .dio-steps li.on { opacity: 1; background: #fff1ec; }
+  .infog .dio.play .dio-steps li.on::before { background: var(--brand); }
+}
+</style>
 </head>
 <body>
 
@@ -103,51 +121,8 @@
 
     <figure class="infog">
       <div class="ig-head"><span class="ig-title">하카에 맞서는 두 가지 방법</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
-      <svg viewBox="0 0 400 250" role="img" aria-label="하카를 마주할 때 상대 팀은 보통 어깨동무를 하고 일렬로 서지만, 2019년 잉글랜드는 V자로 섰고 몇몇 선수가 상대 진영으로 넘어간 것을 위에서 본 그림">
-        <text x="95" y="18" text-anchor="middle" class="tb">보통의 대응</text>
-        <text x="95" y="37" text-anchor="middle" class="tm">상대 팀</text>
-        <circle class="idot" cx="23" cy="66" r="7"/>
-        <circle class="idot" cx="47" cy="66" r="7"/>
-        <circle class="idot" cx="71" cy="66" r="7"/>
-        <circle class="idot" cx="95" cy="66" r="7"/>
-        <circle class="idot" cx="119" cy="66" r="7"/>
-        <circle class="idot" cx="143" cy="66" r="7"/>
-        <circle class="idot" cx="167" cy="66" r="7"/>
-        <path class="guide" d="M4 108 L186 108"/>
-        <path class="arr" style="stroke-width:3;stroke:#ff5a3c;stroke-opacity:.4" d="M23 150 L167 150"/>
-        <circle class="bdot pop" style="--t:0.30s" cx="23" cy="150" r="7"/>
-        <circle class="bdot pop" style="--t:0.38s" cx="47" cy="150" r="7"/>
-        <circle class="bdot pop" style="--t:0.46s" cx="71" cy="150" r="7"/>
-        <circle class="bdot pop" style="--t:0.54s" cx="95" cy="150" r="7"/>
-        <circle class="bdot pop" style="--t:0.62s" cx="119" cy="150" r="7"/>
-        <circle class="bdot pop" style="--t:0.70s" cx="143" cy="150" r="7"/>
-        <circle class="bdot pop" style="--t:0.78s" cx="167" cy="150" r="7"/>
-        <text x="95" y="200" text-anchor="middle" class="tm">어깨동무하고</text>
-        <text x="95" y="219" text-anchor="middle" class="tm">나란히 서서 지켜봄</text>
-        <text x="305" y="18" text-anchor="middle" class="tbrand">2019 잉글랜드</text>
-        <text x="305" y="37" text-anchor="middle" class="tm">V자 대형</text>
-        <circle class="idot" cx="233" cy="66" r="7"/>
-        <circle class="idot" cx="257" cy="66" r="7"/>
-        <circle class="idot" cx="281" cy="66" r="7"/>
-        <circle class="idot" cx="305" cy="66" r="7"/>
-        <circle class="idot" cx="329" cy="66" r="7"/>
-        <circle class="idot" cx="353" cy="66" r="7"/>
-        <circle class="idot" cx="377" cy="66" r="7"/>
-        <path class="guide" d="M214 108 L396 108"/>
-        <circle class="bdot pop" style="--t:1.30s" cx="233" cy="158" r="7"/>
-        <circle class="bdot pop" style="--t:1.38s" cx="257" cy="136" r="7"/>
-        <circle class="bdot pop" style="--t:1.46s" cx="281" cy="114" r="7"/>
-        <circle class="bdot pop" style="--t:1.54s" cx="305" cy="92" r="7"/>
-        <circle class="bdot pop" style="--t:1.62s" cx="329" cy="114" r="7"/>
-        <circle class="bdot pop" style="--t:1.70s" cx="353" cy="136" r="7"/>
-        <circle class="bdot pop" style="--t:1.78s" cx="377" cy="158" r="7"/>
-        <g class="after" style="--t:1.9s"><path class="arr" d="M305 86 L305 76"/>
-        <text x="305" y="200" text-anchor="middle" class="tm">꼭짓점 쪽 선수가</text>
-        <text x="305" y="219" text-anchor="middle" class="tbrand">상대 진영으로 넘어감</text>
-        </g>
-        <text x="10" y="244" class="tm">검은 점: 하카를 하는 올블랙스 · 점선: 중앙선</text>
-      </svg>
-      <figcaption>위에서 내려다본 모습을 단순하게 그렸습니다. 선수 수와 정확한 위치는 실제와 다릅니다. 잉글랜드는 몇몇 선수가 상대 진영으로 넘어가 규정 위반으로 벌금을 받았습니다.</figcaption>
+      <div class="dio" data-scene="f13" data-label="럭비 경기장. 검은 옷의 올블랙스가 하카를 하는 동안 상대 팀은 일자로 나란히 서 있다가, 잉글랜드처럼 V자 대형으로 바뀌고, 양 끝 선수가 중앙선을 넘는다"><div class="dio-stage"></div><ol class="dio-steps"><li>올블랙스가 하카를 하면, 상대 팀은 보통 <b>어깨동무하고 나란히 서서</b> 지켜본다</li><li>2019 럭비 월드컵 준결승에서 잉글랜드는 <b>V자 대형</b>으로 마주 섰다</li><li>몇몇 선수가 <b>상대 진영으로 넘어가</b> 규정 위반으로 벌금을 받았다</li></ol></div>
+      <figcaption>위에서 비스듬히 내려다본 모습을 단순하게 그렸습니다. 선수 수와 정확한 위치는 실제와 다릅니다.</figcaption>
     </figure>
 
     <h2>하카는 누가 출 수 있을까?</h2>
@@ -263,5 +238,64 @@ document.querySelectorAll('.infog').forEach(function (f) {
   });
 });
 </script>
+<script>
+(function () {
+var S = window.DIO_SCENES = window.DIO_SCENES || {};
+var GRASS = '#a3d27f', GRASS2 = '#97c972';
+/* 하카에 맞서는 두 가지 방법 */
+S.f13 = {
+  nx: 12, ny: 8, boardColor: GRASS, grid: false, top: 60, beatMs: 3000,
+  caps: ['올블랙스가 하카를 하면, 상대 팀은 보통 <b>어깨동무하고 나란히 서서</b> 지켜본다',
+         '2019 럭비 월드컵 준결승에서 잉글랜드는 <b>V자 대형</b>으로 마주 섰다',
+         '몇몇 선수가 <b>상대 진영으로 넘어가</b> 규정 위반으로 벌금을 받았다'],
+  setup: function (D, R) {
+    for (var i = 0; i < 12; i += 2) D.deco({ type: 'tile', x0: i, y0: 0, x1: i + 1, y1: 8, fill: GRASS2 });
+    D.deco({ type: 'line', pts: [[.4, .4], [11.6, .4], [11.6, 7.6], [.4, 7.6], [.4, .4]], color: '#fff', w: 2 });
+    R.half = D.deco({ type: 'line', pts: [[6, .4], [6, 7.6]], color: '#fff', w: 3 });
+    D.obj('gate', .4, 4, { wd: 1.4, h: 30, c: '#f3f3f0' }); D.obj('gate', 11.6, 4, { wd: 1.4, h: 30, c: '#f3f3f0' });
+    R.ab = [];
+    var AB = [[3.6, 4], [3.0, 3.1], [3.0, 4.9], [2.4, 2.3], [2.4, 4.0], [2.4, 5.7], [1.8, 3.1], [1.8, 4.9]];
+    AB.forEach(function (p) { R.ab.push(D.obj('person', p[0], p[1], { c: '#16181d', legs: '#16181d', face: 1 })); });
+    // 잉글랜드: 일자(0) / V자(1)
+    R.en = [];
+    for (var k = 0; k < 9; k++) {
+      var side = k < 4 ? -1 : (k === 4 ? 0 : 1), t = side < 0 ? 4 - k : k - 4;
+      var o = D.obj('person', 7.4, 1.2 + k * .7, { c: '#f6f6f2', legs: '#1d3a8a', face: -1, arm: side ? [0, side * .5, 2] : null });
+      o.L = [7.4, 1.2 + k * .7]; o.V = [9.9 - t * .95, 4 + side * t * .55]; o.tip = t === 4; R.en.push(o);
+    }
+    R.vl = D.deco({ type: 'line', pts: [[6.1, 1.8], [9.9, 4], [6.1, 6.2]], color: '#ff5a3c', w: 2, dash: [5, 4], a: 0 });
+    R.lab = D.label({ text: '올블랙스의 하카', o: R.ab[3], oz: 30, dy: 30, dx: -24 });
+    R.ll = D.label({ text: '어깨동무하고 나란히', o: R.en[8], oz: 0, dy: -18, dx: 24, tone: 'brand' });
+    R.lv = D.label({ text: 'V자 대형', o: R.en[4], oz: 30, dy: 26, dx: 24, tone: 'brand' });
+    R.lh = D.label({ text: '중앙선', x: 6, y: .4, dy: 22, dx: 24, tone: 'mute' });
+    R.lx = D.label({ text: '상대 진영으로 넘어감', x: 5.5, y: 6.2, oz: 0, dy: -46, dx: -34, tone: 'brand' });
+    R.ring1 = D.deco({ type: 'ring', x: 5.5, y: 1.8, r: .5, color: '#ff5a3c', a: 0 });
+    R.ring2 = D.deco({ type: 'ring', x: 5.5, y: 6.2, r: .5, color: '#ff5a3c', a: 0 });
+  },
+  beats: [
+    function (D, R) {
+      R.en.forEach(function (o, i) { o.x = o.L[0]; o.y = o.L[1]; D.drop(o, 400 + i * 50, 40, 450); });
+      R.ab.forEach(function (o, i) { D.drop(o, i * 50, 40, 450); D.hop(o, 1100 + (i % 2) * 120); D.hop(o, 1600 + (i % 2) * 120); });
+      R.ring1.a = 0; R.ring2.a = 0; R.vl.a = 0;
+      D.show(R.lab, 800); D.show(R.ll, 1300); D.show(R.lh, 1500);
+    },
+    function (D, R) {
+      D.hide(R.ll);
+      R.en.forEach(function (o, i) { D.walk(o, o.V[0], o.V[1], i * 40, 1300, 3); });
+      D.to(R.vl, { a: 1 }, 500, 1300); D.show(R.lv, 1400);
+      R.ab.forEach(function (o, i) { D.hop(o, 1700 + (i % 2) * 120); });
+    },
+    function (D, R) {
+      R.en.forEach(function (o) { o.x = o.V[0]; o.y = o.V[1]; });
+      [R.en[0], R.en[8]].forEach(function (o, j) { D.walk(o, 5.5, j ? 6.2 : 1.8, 200, 900, 2); });
+      D.to(R.ring1, { a: 1 }, 400, 1100); D.to(R.ring2, { a: 1 }, 400, 1100);
+      D.show(R.lx, 1300);
+    }
+  ]
+};
+})();
+
+</script>
+<script src="../dio.js"></script>
 </body>
 </html>

@@ -32,6 +32,50 @@
 @keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
 @keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
 </style>
+<style>
+/* 이 페이지의 설명 그림 — 그림 속 움직임(공용 style.css에 더하는 것) */
+.infog svg .tw2 { fill: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .mv { animation: igx-mv var(--d, 1.6s) ease-in-out both paused; animation-delay: var(--t, 0s); }
+  .infog .fade { animation: igx-fade var(--d, .6s) ease-out both paused; animation-delay: var(--t, 0s); }
+  .infog .grow { animation: igx-grow var(--d, 1.2s) ease-out both paused; animation-delay: var(--t, 0s); }
+  .infog .turn { animation: igx-turn var(--d, .8s) ease-in-out both paused; animation-delay: var(--t, 0s); }
+  .infog .sw { animation: igx-sw var(--sd, .3s) ease-in-out paused alternate; animation-iteration-count: var(--n, 6); animation-delay: var(--t, 0s); }
+  .infog .wk1 { animation: igx-wk1 calc(var(--sd, .3s) * 2) linear both paused; animation-iteration-count: var(--n, 4); animation-delay: var(--t, 0s); }
+  .infog .wk2 { animation: igx-wk2 calc(var(--sd, .3s) * 2) linear both paused; animation-iteration-count: var(--n, 4); animation-delay: var(--t, 0s); }
+  .infog .endshow { animation: igx-end var(--d, 1.6s) linear both paused; animation-delay: var(--t, 0s); }
+  .infog.on .wk1, .infog.on .wk2, .infog.on .endshow { animation-play-state: running; }
+  .infog .flash { animation: igx-flash var(--d, 1.2s) ease-in-out both paused; animation-delay: var(--t, 0s); }
+  .infog.on .mv, .infog.on .fade, .infog.on .grow, .infog.on .turn, .infog.on .sw, .infog.on .flash { animation-play-state: running; }
+}
+@keyframes igx-mv { from { transform: translate(var(--dx), var(--dy)); } to { transform: none; } }
+@keyframes igx-fade { from { opacity: 1; } to { opacity: var(--o); } }
+@keyframes igx-grow { from { transform: scale(1, 0); } to { transform: none; } }
+@keyframes igx-turn { from { transform: none; } to { transform: rotate(var(--a)); } }
+@keyframes igx-sw { from { transform: rotate(var(--a)); } to { transform: rotate(calc(var(--a) * -1)); } }
+@keyframes igx-wk1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes igx-wk2 { 0%, 49.9% { opacity: 0; } 50%, 99.9% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes igx-end { 0%, 99.9% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes igx-flash { 0% { opacity: 0; } 30%, 70% { opacity: 1; } 100% { opacity: 0; } }
+</style>
+<style>
+/* 이 페이지의 판 그림(dio.js) */
+.infog .dio + .dio { margin-top: 14px; }
+.infog .dio-name { font-size: .9rem; font-weight: 800; color: var(--ink); margin: 0 0 2px; }
+.infog .dio-stage { cursor: pointer; }
+.infog .dio-stage canvas { display: block; width: 100%; height: auto; }
+.infog .dio-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; counter-reset: dio; }
+.infog .dio-steps li { position: relative; padding: 6px 10px 6px 32px; border-radius: 10px; font-size: .9rem; font-weight: 600; line-height: 1.5; color: var(--ink); background: rgba(15,21,36,.045); }
+.infog .dio-steps li::before { counter-increment: dio; content: counter(dio); position: absolute; left: 9px; top: 8px; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 800; line-height: 17px; text-align: center; }
+.infog .dio-steps li b { color: var(--brand); font-weight: 800; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .dio-steps li { transition: opacity .3s, background .3s; }
+  .infog .dio.play .dio-steps li { opacity: .4; }
+  .infog .dio.play .dio-steps li.done { opacity: .75; }
+  .infog .dio.play .dio-steps li.on { opacity: 1; background: #fff1ec; }
+  .infog .dio.play .dio-steps li.on::before { background: var(--brand); }
+}
+</style>
 </head>
 <body>
 
@@ -79,81 +123,8 @@
 
     <figure class="infog">
       <div class="ig-head"><span class="ig-title">1912 스톡홀름 마라톤, 68명 중 34명이 멈췄다</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
-      <svg viewBox="0 0 400 150" role="img" aria-label="1912년 스톡홀름 올림픽 마라톤 출전자 68명 가운데 34명이 중도에 포기했음을 보여 주는 점 그림">
-        <circle class="bdot pop" style="--t:0.10s" cx="25.0" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.14s" cx="46.9" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.18s" cx="68.8" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.22s" cx="90.7" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.26s" cx="112.6" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.30s" cx="134.5" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.34s" cx="156.4" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.38s" cx="178.3" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.42s" cx="200.2" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.46s" cx="222.1" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.50s" cx="244.0" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.54s" cx="265.9" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.58s" cx="287.8" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.62s" cx="309.7" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.66s" cx="331.6" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.70s" cx="353.5" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.74s" cx="375.4" cy="22" r="8"/>
-        <circle class="bdot pop" style="--t:0.78s" cx="25.0" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:0.82s" cx="46.9" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:0.86s" cx="68.8" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:0.90s" cx="90.7" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:0.94s" cx="112.6" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:0.98s" cx="134.5" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:1.02s" cx="156.4" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:1.06s" cx="178.3" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:1.10s" cx="200.2" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:1.14s" cx="222.1" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:1.18s" cx="244.0" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:1.22s" cx="265.9" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:1.26s" cx="287.8" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:1.30s" cx="309.7" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:1.34s" cx="331.6" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:1.38s" cx="353.5" cy="46" r="8"/>
-        <circle class="bdot pop" style="--t:1.42s" cx="375.4" cy="46" r="8"/>
-        <circle class="gdot pop" style="--t:1.46s" cx="25.0" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.50s" cx="46.9" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.54s" cx="68.8" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.58s" cx="90.7" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.62s" cx="112.6" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.66s" cx="134.5" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.70s" cx="156.4" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.74s" cx="178.3" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.78s" cx="200.2" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.82s" cx="222.1" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.86s" cx="244.0" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.90s" cx="265.9" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.94s" cx="287.8" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:1.98s" cx="309.7" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:2.02s" cx="331.6" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:2.06s" cx="353.5" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:2.10s" cx="375.4" cy="70" r="8"/>
-        <circle class="gdot pop" style="--t:2.14s" cx="25.0" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.18s" cx="46.9" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.22s" cx="68.8" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.26s" cx="90.7" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.30s" cx="112.6" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.34s" cx="134.5" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.38s" cx="156.4" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.42s" cx="178.3" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.46s" cx="200.2" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.50s" cx="222.1" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.54s" cx="244.0" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.58s" cx="265.9" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.62s" cx="287.8" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.66s" cx="309.7" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.70s" cx="331.6" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.74s" cx="353.5" cy="94" r="8"/>
-        <circle class="gdot pop" style="--t:2.78s" cx="375.4" cy="94" r="8"/>
-        <circle class="bdot" cx="22" cy="132" r="7"/>
-        <text x="36" y="137" class="tb">중도에 포기 34명</text>
-        <circle class="gdot" cx="222" cy="132" r="7"/>
-        <text x="236" y="137">나머지 34명</text>
-      </svg>
-      <figcaption>점 하나가 출전 선수 한 명입니다. 당시 기사에 따르면 폭염 속에 치러진 이 대회 마라톤에서 출전자의 절반이 중도에 포기했습니다.</figcaption>
+      <div class="dio" data-scene="f03" data-label="마라톤 도로에서 68명이 함께 출발한다. 뜨거운 해가 뜨고, 절반인 34명은 길가로 빠져 멈추고 나머지 34명은 결승 쪽으로 달린다"><div class="dio-stage"></div><ol class="dio-steps"><li>1912년 스톡홀름 올림픽 마라톤에 <b>68명</b>이 출발했다</li><li>그날은 살인적인 더위였다</li><li>당시 기사에 따르면 그중 <b>34명</b>, 절반이 중도에 포기했다</li></ol></div>
+      <figcaption>사람 하나가 출전 선수 한 명입니다. 당시 기사에 따르면 폭염 속에 치러진 이 대회 마라톤에서 출전자의 절반이 중도에 포기했습니다. 도로와 결승 문은 단순하게 그린 그림입니다.</figcaption>
     </figure>
 
     <figure class="photo wide">
@@ -179,30 +150,44 @@
 
     <figure class="infog">
       <div class="ig-head"><span class="ig-title">세계에서 가장 긴 마라톤 기록</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
-      <svg viewBox="0 0 400 196" role="img" aria-label="1912년 스톡홀름 올림픽에서 쓰러진 뒤 1967년 결승선을 통과하기까지 54년 8개월을 보여 주는 연표">
-        <text x="200" y="22" text-anchor="middle" class="tm">올림픽 공식 기록</text>
-        <g class="after" style="--t:2.6s">
-        <text x="200" y="44" text-anchor="middle" class="tbrand">54년 8개월 6일 5시간 32분 20.3초</text>
+      <svg viewBox="0 0 400 364" role="img" aria-label="1912년 스톡홀름에서 달리다 쓰러져 농가에서 잠든 가나구리, 54년 8개월 뒤 1967년 75세에 경기장 트랙을 달려 두 팔을 들고 결승선을 통과하는 장면">
+        <text x="0" y="16" class="tb">1912 스톡홀름 올림픽</text>
+        <defs><clipPath id="c03a"><rect x="0" y="26" width="400" height="98" rx="10"/></clipPath><clipPath id="c03b"><rect x="0" y="250" width="400" height="84" rx="10"/></clipPath></defs>
+        <g clip-path="url(#c03a)"><rect x="0" y="26" width="400" height="98" fill="#fdf0d8"/>
+        <path d="M55.0 54.0 L61.0 54.0" stroke="#f4b740" stroke-width="3" stroke-linecap="round"/><path d="M50.0 66.0 L54.3 70.3" stroke="#f4b740" stroke-width="3" stroke-linecap="round"/><path d="M38.0 71.0 L38.0 77.0" stroke="#f4b740" stroke-width="3" stroke-linecap="round"/><path d="M26.0 66.0 L21.7 70.3" stroke="#f4b740" stroke-width="3" stroke-linecap="round"/><path d="M21.0 54.0 L15.0 54.0" stroke="#f4b740" stroke-width="3" stroke-linecap="round"/><path d="M26.0 42.0 L21.7 37.7" stroke="#f4b740" stroke-width="3" stroke-linecap="round"/><path d="M38.0 37.0 L38.0 31.0" stroke="#f4b740" stroke-width="3" stroke-linecap="round"/><path d="M50.0 42.0 L54.3 37.7" stroke="#f4b740" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="54" r="13" fill="#f4b740"/>
+        <path d="M0 98 Q120 86 240 92 T400 90 V124 H0Z" fill="#a9c98a"/><rect x="0" y="104" width="400" height="14" fill="#cfc8bb"/>
+        <path d="M318 80 l26 -20 l26 20z" fill="#c4553a"/><rect x="322" y="80" width="44" height="26" fill="#f3e3c6"/><rect x="338" y="90" width="12" height="16" fill="#8a5a3a"/>
+        <g class="mv" style="--t:0.30s;--d:2.20s;--dx:-260px;--dy:0px" data-a="{&quot;k&quot;:&quot;mv&quot;,&quot;t&quot;:0.3,&quot;d&quot;:2.2,&quot;dx&quot;:-260,&quot;dy&quot;:0}"><g opacity="0" class="wk1" style="--t:0.30s;--n:6;--sd:0.18s" data-a="{&quot;k&quot;:&quot;wk1&quot;,&quot;t&quot;:0.3,&quot;n&quot;:6,&quot;sd&quot;:0.18333333333333335}"><g><path d="M302.2 85.3L308.2 90.3" stroke="#d1d1d1" stroke-width="4.4" stroke-linecap="round"/><path d="M308.2 90.3L315.5 89.1" stroke="#c6a483" stroke-width="3.9" stroke-linecap="round"/><circle cx="315.5" cy="89.1" r="2.4" fill="#c6a483"/><path d="M300.0 95.8L293.4 105.2" stroke="#d1d1d1" stroke-width="4.8" stroke-linecap="round"/><path d="M293.4 105.2L282.1 107.2" stroke="#c6a483" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="283.6" cy="107.8" rx="3.3" ry="1.8" fill="#292929"/><path d="M300.0 95.8L308.8 103.1" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round"/><path d="M308.8 103.1L306.8 114.5" stroke="#f2c8a0" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="308.3" cy="115.1" rx="3.3" ry="1.8" fill="#333"/><path d="M300.0 95.8L302.6 83.6" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round"/><path d="M302.6 83.6L303.2 77.8" stroke="#d4b08c" stroke-width="4.0"/><circle cx="303.2" cy="77.8" r="5.1" fill="#f2c8a0"/><path d="M298.1 78.3a5.2 5.2 0 0 1 10.3 0q-4.6 -2.8 -10.3 0z" fill="#0f1524"/><circle cx="305.7" cy="78.3" r="0.7" fill="#0f1524"/><path d="M302.2 85.3L296.7 90.8" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round"/><path d="M296.7 90.8L301.4 96.5" stroke="#f2c8a0" stroke-width="3.9" stroke-linecap="round"/><circle cx="301.4" cy="96.5" r="2.4" fill="#f2c8a0"/></g></g><g opacity="0" class="wk2" style="--t:0.30s;--n:6;--sd:0.18s" data-a="{&quot;k&quot;:&quot;wk2&quot;,&quot;t&quot;:0.3,&quot;n&quot;:6,&quot;sd&quot;:0.18333333333333335}"><g><path d="M302.2 84.4L296.7 89.9" stroke="#d1d1d1" stroke-width="4.4" stroke-linecap="round"/><path d="M296.7 89.9L301.4 95.6" stroke="#c6a483" stroke-width="3.9" stroke-linecap="round"/><circle cx="301.4" cy="95.6" r="2.4" fill="#c6a483"/><path d="M300.0 94.8L308.1 103.0" stroke="#d1d1d1" stroke-width="4.8" stroke-linecap="round"/><path d="M308.1 103.0L308.1 114.5" stroke="#c6a483" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="309.7" cy="115.1" rx="3.3" ry="1.8" fill="#292929"/><path d="M300.0 94.8L294.2 104.8" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round"/><path d="M294.2 104.8L283.1 107.8" stroke="#f2c8a0" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="284.7" cy="108.4" rx="3.3" ry="1.8" fill="#333"/><path d="M300.0 94.8L302.6 82.7" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round"/><path d="M302.6 82.7L303.2 76.9" stroke="#d4b08c" stroke-width="4.0"/><circle cx="303.2" cy="76.9" r="5.1" fill="#f2c8a0"/><path d="M298.1 77.4a5.2 5.2 0 0 1 10.3 0q-4.6 -2.8 -10.3 0z" fill="#0f1524"/><circle cx="305.7" cy="77.4" r="0.7" fill="#0f1524"/><path d="M302.2 84.4L308.2 89.4" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round"/><path d="M308.2 89.4L315.5 88.1" stroke="#f2c8a0" stroke-width="3.9" stroke-linecap="round"/><circle cx="315.5" cy="88.1" r="2.4" fill="#f2c8a0"/></g></g><g class="endshow" style="--t:0.30s;--d:2.20s" data-a="{&quot;k&quot;:&quot;endshow&quot;,&quot;t&quot;:0.3,&quot;d&quot;:2.2}"><g><path d="M298.9 92.3L301.6 99.7" stroke="#d1d1d1" stroke-width="4.4" stroke-linecap="round"/><path d="M301.6 99.7L307.9 103.4" stroke="#c6a483" stroke-width="3.9" stroke-linecap="round"/><circle cx="307.9" cy="103.4" r="2.4" fill="#c6a483"/><path d="M300.0 103.0L311.5 103.0" stroke="#d1d1d1" stroke-width="4.8" stroke-linecap="round"/><path d="M311.5 103.0L311.5 114.5" stroke="#c6a483" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="313.0" cy="115.1" rx="3.3" ry="1.8" fill="#292929"/><path d="M300.0 103.0L311.5 103.0" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round"/><path d="M311.5 103.0L311.5 114.5" stroke="#f2c8a0" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="313.0" cy="115.1" rx="3.3" ry="1.8" fill="#333"/><path d="M300.0 103.0L298.7 90.6" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round"/><path d="M298.7 90.6L298.4 84.8" stroke="#d4b08c" stroke-width="4.0"/><circle cx="298.4" cy="84.8" r="5.1" fill="#f2c8a0"/><path d="M293.2 85.3a5.2 5.2 0 0 1 10.3 0q-4.6 -2.8 -10.3 0z" fill="#0f1524"/><circle cx="300.9" cy="85.3" r="0.7" fill="#0f1524"/><path d="M298.9 92.3L302.8 99.1" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round"/><path d="M302.8 99.1L309.7 101.6" stroke="#f2c8a0" stroke-width="3.9" stroke-linecap="round"/><circle cx="309.7" cy="101.6" r="2.4" fill="#f2c8a0"/></g></g></g>
         </g>
-        <path class="line brand draw" pathLength="1" style="stroke-width:2.4;animation-delay:1.6s" d="M30.0 66 L30.0 58 L370.0 58 L370.0 66"/>
-        <path class="axis" d="M30.0 110 L370.0 110" style="stroke-width:2"/>
-        <circle class="bdot pop" style="--t:0.2s" cx="30.0" cy="110" r="6"/>
-        <circle class="idot pop" style="--t:0.6s" cx="79.5" cy="110" r="6"/>
-        <circle class="idot pop" style="--t:0.9s" cx="104.2" cy="110" r="6"/>
-        <circle class="bdot pop" style="--t:1.3s" cx="370.0" cy="110" r="6"/>
-        <g class="after" style="--t:0.3s">
-        <text x="24" y="140" class="tb">1912 스톡홀름 올림픽</text>
-        <text x="24" y="160" class="tm">26.7km 부근에서 쓰러짐</text>
-        <text x="24" y="180" class="tm">‘행방불명’으로 처리</text>
-        </g><g class="after" style="--t:0.8s">
-        <text x="75.4545" y="82">1920 16위 완주</text>
-        <text x="75.4545" y="99">1924 파리 출전</text>
-        </g><g class="after" style="--t:1.4s">
-        <text x="376" y="140" text-anchor="end" class="tb">1967 스톡홀름</text>
-        <text x="376" y="160" text-anchor="end" class="tm">75세에 결승선 통과</text>
+        <g class="after" style="--t:2.70s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:2.7}">
+        <text x="306" y="66" class="tbrand">Z z</text>
+        </g>
+        <g class="after" style="--t:2.90s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:2.9}">
+        <text x="0" y="146" class="tm">26.7km 부근에서 쓰러져 농가에서 쉬다 잠듦</text>
+        <text x="0" y="166" class="tm">조용히 귀국해 ‘행방불명’으로 처리</text>
+        </g>
+        <g class="after" style="--t:3.40s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:3.4}">
+        <rect x="0" y="180" width="400" height="34" rx="17" fill="#ffe9e3"/>
+        <text x="200" y="202" text-anchor="middle" class="tbrand">54년 8개월 6일 5시간 32분 20.3초</text>
+        </g>
+        <text x="0" y="240" class="tb">1967 스톡홀름</text>
+        <g clip-path="url(#c03b)"><rect x="0" y="250" width="400" height="84" fill="#c9cdd6"/>
+        <rect x="0" y="252" width="400" height="5" fill="#b3b8c4"/>
+        <rect x="0" y="260" width="400" height="5" fill="#b3b8c4"/>
+        <rect x="0" y="268" width="400" height="5" fill="#b3b8c4"/>
+        <rect x="0" y="276" width="400" height="58" fill="#d76c4f"/>
+        <path d="M0 282 H400" stroke="#f1d2c6" stroke-width="1.5"/>
+        <path d="M0 296 H400" stroke="#f1d2c6" stroke-width="1.5"/>
+        <path d="M0 310 H400" stroke="#f1d2c6" stroke-width="1.5"/>
+        <path d="M0 324 H400" stroke="#f1d2c6" stroke-width="1.5"/>
+        <rect x="340" y="276" width="6" height="58" fill="#fff"/>
+        <g class="mv" style="--t:3.80s;--d:2.60s;--dx:-250px;--dy:0px" data-a="{&quot;k&quot;:&quot;mv&quot;,&quot;t&quot;:3.8,&quot;d&quot;:2.6,&quot;dx&quot;:-250,&quot;dy&quot;:0}"><g opacity="0" class="wk1" style="--t:3.80s;--n:7;--sd:0.19s" data-a="{&quot;k&quot;:&quot;wk1&quot;,&quot;t&quot;:3.8,&quot;n&quot;:7,&quot;sd&quot;:0.18571428571428572}"><g><path d="M332.5 287.3L339.3 293.0" stroke="#d1d1d1" stroke-width="4.9" stroke-linecap="round"/><path d="M339.3 293.0L347.5 291.5" stroke="#c6a483" stroke-width="4.4" stroke-linecap="round"/><circle cx="347.5" cy="291.5" r="2.7" fill="#c6a483"/><path d="M330.0 299.1L322.5 309.8" stroke="#172f71" stroke-width="5.4" stroke-linecap="round"/><path d="M322.5 309.8L309.7 312.0" stroke="#172f71" stroke-width="4.9" stroke-linecap="round"/><ellipse cx="311.5" cy="312.8" rx="3.7" ry="2.1" fill="#292929"/><path d="M330.0 299.1L340.0 307.5" stroke="#1d3a8a" stroke-width="5.4" stroke-linecap="round"/><path d="M340.0 307.5L337.7 320.3" stroke="#1d3a8a" stroke-width="4.9" stroke-linecap="round"/><ellipse cx="339.4" cy="321.0" rx="3.7" ry="2.1" fill="#333"/><path d="M330.0 299.1L332.9 285.4" stroke="#ffffff" stroke-width="10.4" stroke-linecap="round"/><path d="M332.9 285.4L333.6 278.8" stroke="#d4b08c" stroke-width="4.6"/><circle cx="333.6" cy="278.8" r="5.7" fill="#f2c8a0"/><path d="M327.8 279.4a5.8 5.8 0 0 1 11.7 0q-5.1 -3.1 -11.7 0z" fill="#c8c8c8"/><circle cx="336.5" cy="279.4" r="0.7" fill="#0f1524"/><path d="M332.5 287.3L326.3 293.6" stroke="#ffffff" stroke-width="4.9" stroke-linecap="round"/><path d="M326.3 293.6L331.6 299.9" stroke="#f2c8a0" stroke-width="4.4" stroke-linecap="round"/><circle cx="331.6" cy="299.9" r="2.7" fill="#f2c8a0"/></g></g><g opacity="0" class="wk2" style="--t:3.80s;--n:7;--sd:0.19s" data-a="{&quot;k&quot;:&quot;wk2&quot;,&quot;t&quot;:3.8,&quot;n&quot;:7,&quot;sd&quot;:0.18571428571428572}"><g><path d="M332.5 286.3L326.3 292.5" stroke="#d1d1d1" stroke-width="4.9" stroke-linecap="round"/><path d="M326.3 292.5L331.6 298.9" stroke="#c6a483" stroke-width="4.4" stroke-linecap="round"/><circle cx="331.6" cy="298.9" r="2.7" fill="#c6a483"/><path d="M330.0 298.1L339.2 307.3" stroke="#172f71" stroke-width="5.4" stroke-linecap="round"/><path d="M339.2 307.3L339.2 320.3" stroke="#172f71" stroke-width="4.9" stroke-linecap="round"/><ellipse cx="340.9" cy="321.0" rx="3.7" ry="2.1" fill="#292929"/><path d="M330.0 298.1L323.5 309.3" stroke="#1d3a8a" stroke-width="5.4" stroke-linecap="round"/><path d="M323.5 309.3L310.9 312.7" stroke="#1d3a8a" stroke-width="4.9" stroke-linecap="round"/><ellipse cx="312.7" cy="313.4" rx="3.7" ry="2.1" fill="#333"/><path d="M330.0 298.1L332.9 284.3" stroke="#ffffff" stroke-width="10.4" stroke-linecap="round"/><path d="M332.9 284.3L333.6 277.8" stroke="#d4b08c" stroke-width="4.6"/><circle cx="333.6" cy="277.8" r="5.7" fill="#f2c8a0"/><path d="M327.8 278.3a5.8 5.8 0 0 1 11.7 0q-5.1 -3.1 -11.7 0z" fill="#c8c8c8"/><circle cx="336.5" cy="278.3" r="0.7" fill="#0f1524"/><path d="M332.5 286.3L339.3 292.0" stroke="#ffffff" stroke-width="4.9" stroke-linecap="round"/><path d="M339.3 292.0L347.5 290.5" stroke="#f2c8a0" stroke-width="4.4" stroke-linecap="round"/><circle cx="347.5" cy="290.5" r="2.7" fill="#f2c8a0"/></g></g><g class="endshow" style="--t:3.80s;--d:2.60s" data-a="{&quot;k&quot;:&quot;endshow&quot;,&quot;t&quot;:3.8,&quot;d&quot;:2.6}"><g><path d="M327.3 294.3L325.5 307.1" stroke="#1d3a8a" stroke-width="5.4" stroke-linecap="round"/><path d="M325.5 307.1L324.6 320.1" stroke="#1d3a8a" stroke-width="4.9" stroke-linecap="round"/><ellipse cx="323.6" cy="320.9" rx="3.5" ry="2.1" fill="#333"/><path d="M332.7 294.3L334.5 307.1" stroke="#1d3a8a" stroke-width="5.4" stroke-linecap="round"/><path d="M334.5 307.1L335.4 320.1" stroke="#1d3a8a" stroke-width="4.9" stroke-linecap="round"/><ellipse cx="336.4" cy="320.9" rx="3.5" ry="2.1" fill="#333"/><rect x="324.8" y="279.2" width="10.4" height="16.5" rx="4.0" fill="#ffffff"/><path d="M326.5 282.2L322.1 274.5" stroke="#ffffff" stroke-width="4.9" stroke-linecap="round"/><path d="M322.1 274.5L320.0 266.5" stroke="#f2c8a0" stroke-width="4.4" stroke-linecap="round"/><circle cx="320.0" cy="266.5" r="2.7" fill="#f2c8a0"/><path d="M333.5 282.2L337.9 274.5" stroke="#ffffff" stroke-width="4.9" stroke-linecap="round"/><path d="M337.9 274.5L340.0 266.5" stroke="#f2c8a0" stroke-width="4.4" stroke-linecap="round"/><circle cx="340.0" cy="266.5" r="2.7" fill="#f2c8a0"/><path d="M330.0 280.2L330.0 273.7" stroke="#d4b08c" stroke-width="4.6"/><circle cx="330.0" cy="273.7" r="5.7" fill="#f2c8a0"/><path d="M324.2 274.2a5.8 5.8 0 0 1 11.7 0q-5.8 -2.9 -11.7 0z" fill="#c8c8c8"/><circle cx="327.9" cy="274.7" r="0.7" fill="#0f1524"/><circle cx="332.1" cy="274.7" r="0.7" fill="#0f1524"/></g></g></g>
+        </g>
+        <g class="after" style="--t:6.40s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:6.4}">
+        <text x="0" y="356" class="tm">75세에 경기장 트랙을 달려 결승선 통과</text>
         </g>
       </svg>
-      <figcaption>점 사이 간격은 실제 햇수에 맞춰 그렸습니다. 1912년 출발해 1967년 결승선을 통과하기까지의 시간이 그대로 공식 기록이 되었습니다.</figcaption>
+      <figcaption>1912년 출발해 1967년 결승선을 통과하기까지의 시간이 그대로 올림픽 공식 기록이 되었습니다. 그 사이 그는 1920·1924년 올림픽에 다시 출전했습니다. 장면은 본문 내용을 바탕으로 단순하게 그린 그림입니다.</figcaption>
     </figure>
     <p>가나구리는 ‘가장 느린 완주자’라는 유쾌한 별명과 함께, 일본 마라톤의 아버지로 불리며 육상 발전에 평생을 바친 인물로 남았습니다. 오사카에서 글리코상을 보게 된다면, 그 뒤에 숨은 54년의 레이스도 함께 떠올려 보세요.</p>
 
@@ -264,5 +249,72 @@ document.querySelectorAll('.infog').forEach(function (f) {
   });
 });
 </script>
+<script>
+(function () {
+var S = window.DIO_SCENES = window.DIO_SCENES || {};
+function sun(D, o) {
+  var c = D.ctx, q = D.P(o.x, o.y, o.z), r = o.r * D.U * o.s;
+  if (o.a <= .01 || o.s <= .01) return;
+  c.save(); c.globalAlpha = o.a;
+  c.fillStyle = 'rgba(255,120,40,.22)'; c.beginPath(); c.arc(q[0], q[1], r * 1.9, 0, 7); c.fill();
+  c.fillStyle = '#ff9a2e'; c.beginPath(); c.arc(q[0], q[1], r, 0, 7); c.fill();
+  c.restore();
+}
+/* 1912 스톡홀름 마라톤: 68명 중 34명이 멈췄다 */
+S.f03 = {
+  nx: 15, ny: 7, grid: false, top: 70, beatMs: 2800,
+  caps: ['1912년 스톡홀름 올림픽 마라톤에 <b>68명</b>이 출발했다',
+         '그날은 살인적인 더위였다',
+         '당시 기사에 따르면 그중 <b>34명</b>, 절반이 중도에 포기했다'],
+  setup: function (D, R) {
+    D.deco({ type: 'tile', x0: 0, y0: 2, x1: 15, y1: 5.2, fill: '#cfc6b4' });
+    D.deco({ type: 'line', pts: [[0, 2], [15, 2]], color: '#fff', w: 2 });
+    D.deco({ type: 'line', pts: [[0, 5.2], [15, 5.2]], color: '#fff', w: 2 });
+    D.deco({ type: 'tile', x0: 0, y0: 0, x1: 15, y1: 2, fill: '#b9d79a' });
+    D.deco({ type: 'tile', x0: 0, y0: 5.2, x1: 15, y1: 7, fill: '#b9d79a' });
+    D.obj('gate', 14.2, 3.6, { wd: 3.4, h: 26, c: '#f3f3f0' });
+    R.sun = D.obj('custom', 13.5, 0, { z: 76, r: 9, s: 0, a: 0, bias: -20, draw: sun });
+    R.r = [];
+    var COL = ['#3b7fd0', '#e8e4da', '#f4b740', '#c6402a', '#6dbb6a', '#1d3a8a'];
+    for (var i = 0; i < 68; i++) {
+      var col = i % 17, row = Math.floor(i / 17);
+      var p = D.obj('person', .8 + col * .42 + (row % 2) * .2, 2.5 + row * .72, { s: .5, c: COL[(i * 5) % 6], legs: '#e9e5dc', face: 1 });
+      p.x0 = p.x; p.y0 = p.y; p.quit = ((i * 37) % 68) < 34; R.r.push(p);
+    }
+    R.l68 = D.label({ text: '출발 68명', o: R.r[0], oz: 14, dy: 34, dx: -10 });
+    R.lq = D.label({ text: '중도에 포기 34명', x: 1.2, y: .45, oz: 10, dy: 40, dx: -20, tone: 'brand' });
+    R.lf = D.label({ text: '나머지 34명', x: 12.2, y: 3.6, oz: 10, dy: -40, dx: 18 });
+  },
+  beats: [
+    function (D, R) {
+      R.r.forEach(function (p, i) { p.x = p.x0; p.y = p.y0; p.sit = false; p.g = 0; p.face = 1; D.drop(p, (i % 17) * 25, 30, 420); });
+      D.show(R.l68, 800);
+    },
+    function (D, R) {
+      D.hide(R.l68);
+      D.to(R.sun, { s: 1, a: 1 }, 800, 0, D.constructor.E.back);
+      R.r.forEach(function (p, i) { D.walk(p, p.x0 + 3.2, p.y0, 300 + (i % 7) * 40, 1800, 5); });
+    },
+    function (D, R) {
+      var q = 0, k = 0;
+      R.r.forEach(function (p, i) {
+        if (p.quit) {
+          var tx = 1.2 + (q % 17) * .55, ty = (q < 17 ? 1.2 : .45); q++;
+          D.walk(p, tx, ty, (i % 9) * 40, 1100, 3);
+          D.after(1150 + (i % 9) * 40, function () { p.sit = true; p.face = 1; });
+          D.to(p, { g: .55 }, 500, 1100 + (i % 9) * 40);
+        } else {
+          var cx = 9.6 + (k % 9) * .42, cy = 2.6 + Math.floor(k / 9) * .7; k++;
+          D.walk(p, cx, cy, (i % 9) * 40, 1500, 5);
+        }
+      });
+      D.show(R.lq, 1500); D.show(R.lf, 1700);
+    }
+  ]
+};
+})();
+
+</script>
+<script src="../dio.js"></script>
 </body>
 </html>

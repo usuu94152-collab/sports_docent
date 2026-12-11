@@ -32,6 +32,24 @@
 @keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
 @keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
 </style>
+<style>
+/* 이 페이지의 판 그림(dio.js) */
+.infog .dio + .dio { margin-top: 14px; }
+.infog .dio-name { font-size: .9rem; font-weight: 800; color: var(--ink); margin: 0 0 2px; }
+.infog .dio-stage { cursor: pointer; }
+.infog .dio-stage canvas { display: block; width: 100%; height: auto; }
+.infog .dio-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; counter-reset: dio; }
+.infog .dio-steps li { position: relative; padding: 6px 10px 6px 32px; border-radius: 10px; font-size: .9rem; font-weight: 600; line-height: 1.5; color: var(--ink); background: rgba(15,21,36,.045); }
+.infog .dio-steps li::before { counter-increment: dio; content: counter(dio); position: absolute; left: 9px; top: 8px; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 800; line-height: 17px; text-align: center; }
+.infog .dio-steps li b { color: var(--brand); font-weight: 800; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .dio-steps li { transition: opacity .3s, background .3s; }
+  .infog .dio.play .dio-steps li { opacity: .4; }
+  .infog .dio.play .dio-steps li.done { opacity: .75; }
+  .infog .dio.play .dio-steps li.on { opacity: 1; background: #fff1ec; }
+  .infog .dio.play .dio-steps li.on::before { background: var(--brand); }
+}
+</style>
 </head>
 <body>
 
@@ -93,32 +111,8 @@
 
     <figure class="infog">
       <div class="ig-head"><span class="ig-title">차별이 계속되면, 대응도 무거워진다</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
-      <svg viewBox="0 0 400 236" role="img" aria-label="FIFA의 인종차별 3단계 대응: 경기 중단, 경기 유예, 경기 종료와 상대 팀 승점 3점">
-        <g class="after" style="--t:0.2s">
-        <rect class="box" x="14" y="10" width="272" height="56" rx="10"/>
-        <text x="28" y="34" class="tb">① 경기 중단</text>
-        <text x="28" y="54" class="tm">인종차별이 확인되면 심판이 멈춤</text>
-        </g>
-        <g class="after" style="--t:0.6s">
-        <g><path class="arr" d="M74 70 L99.0 86.7"/><path class="arrh" d="M104 90 L97.0 89.7 L101.0 83.7 Z"/></g>
-        <text x="116" y="86" class="tm">계속되면</text>
-        </g>
-        <g class="after" style="--t:1.0s">
-        <rect class="box" x="64" y="94" width="272" height="56" rx="10"/>
-        <text x="78" y="118" class="tb">② 경기 유예</text>
-        <text x="78" y="138" class="tm">그래도 계속되면 경기를 미룸</text>
-        </g>
-        <g class="after" style="--t:1.4s">
-        <g><path class="arr" d="M124 154 L149.0 170.7"/><path class="arrh" d="M154 174 L147.0 173.7 L151.0 167.7 Z"/></g>
-        <text x="166" y="170" class="tm">그래도 멈추지 않으면</text>
-        </g>
-        <g class="after" style="--t:1.8s">
-        <rect class="box hi" x="114" y="178" width="272" height="56" rx="10"/>
-        <text x="128" y="202" class="tbrand">③ 경기 종료</text>
-        <text x="128" y="222">경기를 끝내고 상대 팀에 승점 3점</text>
-        </g>
-      </svg>
-      <figcaption>FIFA가 2017년부터 시행하는 경기 중 인종차별 대응 절차입니다. 차별이 이어질수록 대응이 한 단계씩 무거워지고, 마지막에는 차별한 쪽 팀의 패배로 이어질 수 있습니다.</figcaption>
+      <div class="dio" data-scene="f05" data-label="축구장에서 심판이 두 팔을 들어 경기를 멈추고, 이어서 선수들이 터널로 들어가며, 마지막에는 전광판에 경기 종료와 상대 팀 승점 3점이 표시된다"><div class="dio-stage"></div><ol class="dio-steps"><li>① 인종차별이 확인되면 심판이 <b>경기를 멈춘다</b></li><li>② 계속되면 선수들이 들어가고 <b>경기를 미룬다</b>(유예)</li><li>③ 그래도 멈추지 않으면 <b>경기를 끝내고</b> 상대 팀에 승점 3점을 줄 수 있다</li></ol></div>
+      <figcaption>FIFA가 2017년부터 시행하는 경기 중 인종차별 대응 절차를 장면으로 그렸습니다. 차별이 이어질수록 대응이 한 단계씩 무거워집니다. 선수와 경기장은 단순하게 그린 그림입니다.</figcaption>
     </figure>
 
     <figure class="photo wide">
@@ -191,5 +185,85 @@ document.querySelectorAll('.infog').forEach(function (f) {
   });
 });
 </script>
+<script>
+(function () {
+var S = window.DIO_SCENES = window.DIO_SCENES || {};
+var GRASS = '#a3d27f', GRASS2 = '#97c972';
+function board(D, o) {
+  if (o.a <= .01 || o.s <= .01) return;
+  var c = D.ctx, U = D.U, s = o.s, w = o.w * s, h = o.h * s, z0 = o.z + o.lift;
+  var A = D.P(o.x - w / 2, o.y, z0), B = D.P(o.x + w / 2, o.y, z0), C = D.P(o.x + w / 2, o.y, z0 + h), E = D.P(o.x - w / 2, o.y, z0 + h);
+  c.save(); c.globalAlpha = o.a;
+  [-.35, .35].forEach(function (k) { var a = D.P(o.x + k * w, o.y, o.z), b = D.P(o.x + k * w, o.y, z0); c.strokeStyle = '#77777f'; c.lineWidth = 3 * U; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); });
+  c.fillStyle = '#2f3a52'; c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.lineTo(C[0], C[1]); c.lineTo(E[0], E[1]); c.closePath(); c.fill();
+  var ux = (B[0] - A[0]) / w, uy = (B[1] - A[1]) / w;
+  c.transform(ux / 30, uy / 30, 0, 1, E[0], E[1]);
+  var W = w * 30, H = (A[1] - E[1]);
+  c.fillStyle = '#1d2433'; c.fillRect(W * .05, H * .1, W * .9, H * .8);
+  c.fillStyle = '#ff5a3c'; c.fillRect(W * .12, H * .22, W * .3, H * .38);
+  c.fillStyle = '#3b6fd8'; c.fillRect(W * .58, H * .22, W * .3, H * .38);
+  c.fillStyle = '#ffd34d'; c.font = '900 ' + Math.round(H * .26) + 'px Pretendard, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('+3', W * .73, H * .76);
+  c.restore();
+}
+/* FIFA 3단계: 중단 → 유예 → 종료 */
+S.f05 = {
+  nx: 12, ny: 8, boardColor: GRASS, grid: false, top: 78, beatMs: 2800,
+  caps: ['① 인종차별이 확인되면 심판이 <b>경기를 멈춘다</b>',
+         '② 계속되면 선수들이 들어가고 <b>경기를 미룬다</b>(유예)',
+         '③ 그래도 멈추지 않으면 <b>경기를 끝내고</b> 상대 팀에 승점 3점을 줄 수 있다'],
+  setup: function (D, R) {
+    for (var i = 0; i < 12; i += 2) D.deco({ type: 'tile', x0: i, y0: 0, x1: i + 1, y1: 8, fill: GRASS2 });
+    D.deco({ type: 'line', pts: [[.5, .5], [11.5, .5], [11.5, 7.5], [.5, 7.5], [.5, .5]], color: '#fff', w: 2 });
+    D.deco({ type: 'line', pts: [[6, .5], [6, 7.5]], color: '#fff', w: 2 });
+    D.deco({ type: 'ring', x: 6, y: 4, r: 1.2, color: '#ffffff', a: .9 });
+    D.obj('gate', .5, 4, { wd: 1.6, h: 16 }); D.obj('gate', 11.5, 4, { wd: 1.6, h: 16 });
+    // 선수 터널
+    R.tun = D.obj('block', 6, -.2, { w: 1.6, d: .5, h: 18, c: '#4a5266', bias: -2 });
+    D.obj('block', 6, -.02, { w: 1.0, d: .1, h: 13, c: '#1e2230', bias: -1.5 });
+    // 전광판
+    R.sb = D.obj('custom', 2.6, -.3, { w: 3.4, h: 28, lift: 14, bias: -3, a: 0, s: 0, draw: board });
+    var RED = { c: '#ff5a3c', legs: '#ffffff' }, BLU = { c: '#1d3a8a', legs: '#1d3a8a' };
+    R.pl = [[3, 2.4, RED], [4.4, 5.2, RED], [2.4, 4.6, RED], [5.0, 3.4, RED], [7.6, 2.4, BLU], [8.8, 5.0, BLU], [9.4, 3.2, BLU], [7.0, 4.8, BLU]].map(function (p) {
+      var o = D.obj('person', p[0], p[1], { c: p[2].c, legs: p[2].legs }); o.x0 = p[0]; o.y0 = p[1]; return o;
+    });
+    R.ball = D.obj('ball', 6.2, 4.1, {});
+    R.ref = D.obj('person', 6.4, 5.6, { c: '#222', legs: '#222', arms: true });
+    R.bub = D.bubble({ text: '경기 중단!', o: R.ref, oz: 30 });
+    R.lref = D.label({ text: '심판', o: R.ref, oz: 0, dy: -20, dx: 30 });
+    R.l2 = D.label({ text: '경기 유예', o: R.tun, oz: 20, dy: 18, dx: 34, tone: 'brand' });
+    R.l3a = D.label({ text: '경기 종료', x: 1.85, y: -.3, oz: 32, dy: 46, dx: -30, tone: 'brand' });
+    R.l3b = D.label({ text: '상대 팀에 승점 3점', x: 3.3, y: -.3, oz: 26, dy: -84, dx: 26 });
+  },
+  beats: [
+    function (D, R) {
+      R.sb.a = 0; R.sb.s = 0; R.ref.arms = false;
+      R.pl.forEach(function (p, i) { p.x = p.x0; p.y = p.y0; p.a = 1; D.drop(p, i * 60, 50, 480); });
+      D.drop(R.ref, 500, 50, 480);
+      D.to(R.ball, { x: 4.8, y: 3.0 }, 700, 300, D.constructor.E.inOut);
+      D.after(1000, function () { R.ref.arms = true; });
+      D.pop(R.bub, 1000); D.show(R.lref, 1200);
+      D.hop(R.ref, 1100);
+    },
+    function (D, R) {
+      D.hide(R.lref); D.to(R.bub, { a: 0 }, 300, 0);
+      R.pl.forEach(function (p, i) {
+        D.walk(p, 5.5 + (i % 4) * .35, .6 + Math.floor(i / 4) * .45, i * 90, 1500, 4);
+        D.to(p, { a: 0 }, 300, 1500 + i * 90);
+      });
+      D.walk(R.ref, 6.6, .9, 600, 1500, 4);
+      D.show(R.l2, 1200);
+    },
+    function (D, R) {
+      R.pl.forEach(function (p) { p.a = 0; }); R.ref.a = 1; R.ref.arms = false;
+      D.to(R.sb, { s: 1, a: 1 }, 600, 0, D.constructor.E.back);
+      D.show(R.l3a, 500); D.show(R.l3b, 900);
+    }
+  ]
+};
+})();
+
+</script>
+<script src="../dio.js"></script>
 </body>
 </html>

@@ -32,6 +32,24 @@
 @keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
 @keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
 </style>
+<style>
+/* 이 페이지의 판 그림(dio.js) */
+.infog .dio + .dio { margin-top: 14px; }
+.infog .dio-name { font-size: .9rem; font-weight: 800; color: var(--ink); margin: 0 0 2px; }
+.infog .dio-stage { cursor: pointer; }
+.infog .dio-stage canvas { display: block; width: 100%; height: auto; }
+.infog .dio-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; counter-reset: dio; }
+.infog .dio-steps li { position: relative; padding: 6px 10px 6px 32px; border-radius: 10px; font-size: .9rem; font-weight: 600; line-height: 1.5; color: var(--ink); background: rgba(15,21,36,.045); }
+.infog .dio-steps li::before { counter-increment: dio; content: counter(dio); position: absolute; left: 9px; top: 8px; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 800; line-height: 17px; text-align: center; }
+.infog .dio-steps li b { color: var(--brand); font-weight: 800; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .dio-steps li { transition: opacity .3s, background .3s; }
+  .infog .dio.play .dio-steps li { opacity: .4; }
+  .infog .dio.play .dio-steps li.done { opacity: .75; }
+  .infog .dio.play .dio-steps li.on { opacity: 1; background: #fff1ec; }
+  .infog .dio.play .dio-steps li.on::before { background: var(--brand); }
+}
+</style>
 </head>
 <body>
 
@@ -61,25 +79,8 @@
 
     <figure class="infog">
       <div class="ig-head"><span class="ig-title">공수 교대, 선수들의 발걸음</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
-      <svg viewBox="0 0 400 286" role="img" aria-label="공수 교대 때 선수가 흰 파울라인을 밟지 않고 훌쩍 넘어 더그아웃으로 가는 모습을 위에서 본 그림">
-        <path d="M200 250 L48 98 Q200 -20 352 98 Z" fill="rgba(15,21,36,.05)"/>
-        <path d="M200 250 L48 98 M200 250 L352 98" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-        <path d="M200 250 L48 98 M200 250 L352 98" stroke="rgba(15,21,36,.25)" stroke-width="1" fill="none" stroke-dasharray="1 0"/>
-        <path d="M200 240 L210 250 L200 260 L190 250 Z" fill="#fff" stroke="rgba(15,21,36,.4)"/>
-        <text x="200" y="160" text-anchor="middle" class="tm">경기장 안</text>
-        <rect class="box dark" x="14" y="200" width="96" height="36" rx="6"/>
-        <text x="62" y="223" text-anchor="middle" class="tw">더그아웃</text>
-        <g class="after" style="--t:0.2s"><path class="arr" d="M334 146 L306 146"/>
-        <text x="338" y="151" class="tb">파울라인</text>
-        </g>
-        <path class="line brand draw" pathLength="1" style="stroke-width:2.5" d="M170 120 C150 140 130 140 112 156 Q100 132 86 150 C78 170 70 184 64 198"/>
-        <circle class="bdot pop" style="--t:0s" cx="170" cy="120" r="7"/>
-        <g class="after" style="--t:1.6s">
-        <text x="60" y="128" text-anchor="middle" class="tbrand">훌쩍!</text>
-        </g>
-        <text x="200" y="278" text-anchor="middle" class="tm">밟으면 불운이 따른다는 징크스</text>
-      </svg>
-      <figcaption>위에서 내려다본 야구장을 단순하게 그렸습니다. 더그아웃의 위치와 선수가 지나는 길은 예시입니다. KBO 리그에서도 대부분의 선수가 공수 교대 때 파울라인을 밟지 않고 지나갑니다.</figcaption>
+      <div class="dio" data-scene="f16" data-label="야구장 1루 쪽. 수비를 마친 선수들이 더그아웃으로 걸어가다 하얀 파울라인 앞에서 훌쩍 뛰어넘는다. 이어서 한 투수가 라인을 밟고 마운드에 오른다"><div class="dio-stage"></div><ol class="dio-steps"><li>공수 교대 때 선수들은 하얀 <b>파울라인을 밟지 않고</b> 훌쩍 넘거나 피해 간다</li><li>양키스 투수 스토틀마이어는 일부러 밟고 마운드에 올랐다가 <b>연속 5안타, 5점</b>을 내줬다는 일화가 있다</li></ol></div>
+      <figcaption>야구장을 단순하게 그렸고, 더그아웃의 위치와 선수가 지나는 길은 예시입니다. KBO 리그에서도 대부분의 선수가 공수 교대 때 파울라인을 밟지 않고 지나갑니다. 스토틀마이어 이야기는 본문에 소개된 일화입니다.</figcaption>
     </figure>
 
     <h2>이 징크스는 어디서 시작됐을까?</h2>
@@ -159,5 +160,74 @@ document.querySelectorAll('.infog').forEach(function (f) {
   });
 });
 </script>
+<script>
+(function () {
+var S = window.DIO_SCENES = window.DIO_SCENES || {};
+var GRASS = '#a3d27f', DIRT = '#d8ac76', NAVY = '#1d3a8a';
+var KIT = { c: '#f6f6f2', legs: '#e1e5ee', cap: NAVY, num: NAVY };
+function k(o) { var r = {}; for (var a in KIT) r[a] = KIT[a]; for (var b in o) r[b] = o[b]; return r; }
+function jump(D, o, d, x0, x1) {
+  D.to(o, { x: x1 }, 360, d, D.constructor.E.inOut);
+  D.to(o, { z: 12 }, 180, d, D.constructor.E.out);
+  D.to(o, { z: 0 }, 180, d + 180, D.constructor.E.in);
+}
+/* 공수 교대: 파울라인을 훌쩍 넘는 발걸음 */
+S.f16 = {
+  nx: 11, ny: 9, boardColor: GRASS, grid: false, top: 60, beatMs: 3200,
+  caps: ['공수 교대 때 선수들은 하얀 <b>파울라인을 밟지 않고</b> 훌쩍 넘거나 피해 간다',
+         '양키스 투수 스토틀마이어는 일부러 밟고 마운드에 올랐다가 <b>연속 5안타, 5점</b>을 내줬다는 일화가 있다'],
+  setup: function (D, R) {
+    D.deco({ type: 'tile', x0: 0, y0: 0, x1: 7, y1: 9, fill: '#97c972' });
+    D.deco({ type: 'tile', x0: 3.2, y0: 3.6, x1: 7, y1: 9, fill: DIRT });
+    D.deco({ type: 'tile', x0: 4.0, y0: 4.6, x1: 6.2, y1: 8.0, fill: GRASS });
+    D.deco({ type: 'disc', x: 5.1, y: 6.3, r: .55, fill: '#c99a62' });
+    D.deco({ type: 'tile', x0: 7, y0: 0, x1: 11, y1: 9, fill: '#c9cdbf' });
+    R.fl = D.deco({ type: 'line', pts: [[7, 8.6], [7, 0]], color: '#ffffff', w: 4 });
+    D.deco({ type: 'tile', x0: 6.82, y0: 8.42, x1: 7.18, y1: 8.78, fill: '#fff' });
+    D.deco({ type: 'tile', x0: 6.82, y0: 3.82, x1: 7.18, y1: 4.18, fill: '#fff' });
+    // 더그아웃
+    D.deco({ type: 'tile', x0: 9.2, y0: 2.4, x1: 10.8, y1: 6.4, fill: '#8d8678' });
+    D.obj('block', 10.62, 4.4, { w: .38, d: 4, h: 4, c: '#5a6274', bias: -.3 });
+    D.obj('block', 10.3, 4.4, { w: .3, d: 3.6, h: 6, c: '#3a4152', bias: -.2 });
+    R.p = [];
+    [[3.6, 2.2], [4.4, 5.4], [2.4, 4.8], [5.6, 3.2]].forEach(function (s, i) {
+      var o = D.obj('person', s[0], s[1], k({ face: 1 })); o.s0 = s; o.t = [9.6, 3 + i * .9]; R.p.push(o);
+    });
+    R.st = D.obj('person', 10.0, 7.4, k({ face: -1, a: 0 }));
+    R.lf = D.label({ text: '파울라인', x: 7, y: .2, dy: 22, dx: 24, tone: 'mute' });
+    R.ld = D.label({ text: '더그아웃', x: 10.8, y: 2.4, dy: 22, dx: 18, tone: 'mute' });
+    R.bub = D.bubble({ text: '훌쩍!', o: R.p[1], oz: 30 });
+    R.ring = D.deco({ type: 'ring', x: 7, y: 7.2, r: .5, color: '#ff5a3c', a: 0 });
+    R.l2 = D.label({ text: '일부러 밟은 날', x: 7, y: 7.2, oz: 0, dy: -40, dx: -30, tone: 'brand' });
+    R.l3 = D.label({ text: '연속 5안타, 5점', o: R.st, oz: 32, dy: 30, dx: -30, tone: 'brand' });
+  },
+  beats: [
+    function (D, R) {
+      R.st.a = 0; R.ring.a = 0;
+      R.p.forEach(function (o, i) {
+        o.x = o.s0[0]; o.y = o.s0[1]; o.a = 1; o.z = 0; var d = 200 + i * 380;
+        D.walk(o, 6.55, o.t[1], d, 800, 3);
+        jump(D, o, d + 820, 6.55, 7.45);
+        D.walk(o, o.t[0], o.t[1], d + 1200, 700, 2);
+      });
+      D.pop(R.bub, 1250); D.to(R.bub, { a: 0 }, 300, 2200);
+      D.show(R.lf, 300); D.show(R.ld, 500);
+    },
+    function (D, R) {
+      R.p.forEach(function (o) { o.x = o.t[0]; o.y = o.t[1]; o.z = 0; });
+      R.st.x = 10.0; R.st.y = 7.4;
+      D.fadeIn(R.st, 0, 300);
+      D.walk(R.st, 7, 7.2, 300, 900, 3);
+      D.to(R.ring, { a: 1 }, 300, 1200); D.show(R.l2, 1250);
+      D.walk(R.st, 5.1, 6.3, 1600, 900, 3);
+      D.to(R.st, { z: 1.5 }, 300, 2400);
+      D.show(R.l3, 2500);
+    }
+  ]
+};
+})();
+
+</script>
+<script src="../dio.js"></script>
 </body>
 </html>

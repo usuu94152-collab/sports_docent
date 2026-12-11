@@ -32,6 +32,24 @@
 @keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
 @keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
 </style>
+<style>
+/* 이 페이지의 판 그림(dio.js) */
+.infog .dio + .dio { margin-top: 14px; }
+.infog .dio-name { font-size: .9rem; font-weight: 800; color: var(--ink); margin: 0 0 2px; }
+.infog .dio-stage { cursor: pointer; }
+.infog .dio-stage canvas { display: block; width: 100%; height: auto; }
+.infog .dio-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; counter-reset: dio; }
+.infog .dio-steps li { position: relative; padding: 6px 10px 6px 32px; border-radius: 10px; font-size: .9rem; font-weight: 600; line-height: 1.5; color: var(--ink); background: rgba(15,21,36,.045); }
+.infog .dio-steps li::before { counter-increment: dio; content: counter(dio); position: absolute; left: 9px; top: 8px; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 800; line-height: 17px; text-align: center; }
+.infog .dio-steps li b { color: var(--brand); font-weight: 800; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .dio-steps li { transition: opacity .3s, background .3s; }
+  .infog .dio.play .dio-steps li { opacity: .4; }
+  .infog .dio.play .dio-steps li.done { opacity: .75; }
+  .infog .dio.play .dio-steps li.on { opacity: 1; background: #fff1ec; }
+  .infog .dio.play .dio-steps li.on::before { background: var(--brand); }
+}
+</style>
 </head>
 <body>
 
@@ -106,45 +124,8 @@
 
     <figure class="infog">
       <div class="ig-head"><span class="ig-title">경기장 이름 네 가지, 한눈에</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
-      <svg viewBox="0 0 400 312" role="img" aria-label="스타디움, 파크, 필드, 아레나 네 가지 경기장 이름의 뜻과 대표적인 쓰임을 2×2로 정리한 그림">
-        <g class="after" style="--t:0.2s">
-        <rect class="box" x="10" y="6" width="185" height="144" rx="10"/>
-        <text x="22" y="34" class="tbrand">스타디움</text>
-        <text x="22" y="54" class="tm">Stadium</text>
-        <ellipse cx="160" cy="36" rx="22" ry="15" fill="none" stroke="#0f1524" stroke-width="5"/>
-        <text x="22" y="86">축구·미식축구·육상</text>
-        <text x="22" y="107" class="tm">관중석이 빙 둘러싼 구조</text>
-        <text x="22" y="128" class="tm">고대 그리스 ‘스타디온’</text>
-        </g>
-        <g class="after" style="--t:0.6s">
-        <rect class="box" x="205" y="6" width="185" height="144" rx="10"/>
-        <text x="217" y="34" class="tbrand">파크</text>
-        <text x="217" y="54" class="tm">Park</text>
-        <path d="M355 52 L335 32 Q355 12 375 32 Z" fill="#0f1524"/>
-        <text x="217" y="86">야구장</text>
-        <text x="217" y="107" class="tm">공원처럼 탁 트인 분위기</text>
-        <text x="217" y="128" class="tm">예: 펜웨이 파크</text>
-        </g>
-        <g class="after" style="--t:1.0s">
-        <rect class="box" x="10" y="160" width="185" height="144" rx="10"/>
-        <text x="22" y="188" class="tbrand">필드</text>
-        <text x="22" y="208" class="tm">Field</text>
-        <rect x="138" y="177" width="44" height="26" fill="none" stroke="#0f1524" stroke-width="3"/><path d="M160 177 L160 203" stroke="#0f1524" stroke-width="2"/>
-        <text x="22" y="240">경기하는 땅 자체를 강조</text>
-        <text x="22" y="261" class="tm">예: 광주-기아</text>
-        <text x="22" y="282" class="tm">챔피언스 필드</text>
-        </g>
-        <g class="after" style="--t:1.4s">
-        <rect class="box" x="205" y="160" width="185" height="144" rx="10"/>
-        <text x="217" y="188" class="tbrand">아레나</text>
-        <text x="217" y="208" class="tm">Arena</text>
-        <path d="M333 204 L333 186 L355 174 L377 186 L377 204 Z" fill="#0f1524"/>
-        <text x="217" y="240">농구 등 실내 경기장</text>
-        <text x="217" y="261" class="tm">라틴어 harena</text>
-        <text x="217" y="282" class="tm">(바닥에 깐 모래)</text>
-        </g>
-      </svg>
-      <figcaption>본문의 설명을 네 칸으로 정리했고, 오른쪽 위 아이콘은 이해를 돕는 단순한 그림입니다. 예외도 있지만 대체로 이렇게 나뉘어 쓰입니다.</figcaption>
+      <div class="dio" data-scene="f19" data-label="한 판 위에 경기장 네 개가 차례로 나타난다. 관중석이 사방을 막은 스타디움, 나무가 보이는 탁 트인 파크, 땅에 테두리를 친 필드, 지붕을 덮은 아레나"><div class="dio-stage"></div><ol class="dio-steps"><li><b>스타디움</b>: 관중석이 경기장을 빙 둘러싼 닫힌 구조 (축구·미식축구·육상)</li><li><b>파크</b>: 공원처럼 탁 트인 야구장</li><li><b>필드</b>: 건물보다 경기하는 땅 자체를 강조하는 이름</li><li><b>아레나</b>: 농구 같은 실내 경기장 (라틴어 harena는 바닥에 깐 모래)</li></ol></div>
+      <figcaption>본문의 설명을 한 판에 나란히 그린 단순한 그림입니다. 예외도 있지만 대체로 이렇게 나뉘어 쓰입니다.</figcaption>
     </figure>
 
     <div class="summary3">
@@ -203,5 +184,66 @@ document.querySelectorAll('.infog').forEach(function (f) {
   });
 });
 </script>
+<script>
+(function () {
+var S = window.DIO_SCENES = window.DIO_SCENES || {};
+var GRASS = '#a3d27f', DIRT = '#d8ac76', STAND = '#a7aebc', STAND2 = '#b9bfcb';
+/* 경기장 이름 네 가지 */
+S.f19 = {
+  nx: 17, ny: 5, grid: false, top: 80, beatMs: 2300, bottom: 40,
+  caps: ['<b>스타디움</b>: 관중석이 경기장을 빙 둘러싼 닫힌 구조 (축구·미식축구·육상)',
+         '<b>파크</b>: 공원처럼 탁 트인 야구장',
+         '<b>필드</b>: 건물보다 경기하는 땅 자체를 강조하는 이름',
+         '<b>아레나</b>: 농구 같은 실내 경기장 (라틴어 harena는 바닥에 깐 모래)'],
+  setup: function (D, R) {
+    var V = R.v = [[], [], [], []];
+    function add(i, o) { o.a = 0; V[i].push(o); return o; }
+    // 1 스타디움
+    D.deco({ type: 'tile', x0: .4, y0: .4, x1: 4.2, y1: 4.6, fill: '#ddd6c6' });
+    add(0, D.deco({ type: 'tile', x0: 1.2, y0: 1.2, x1: 3.4, y1: 3.8, fill: GRASS }));
+    add(0, D.obj('block', 2.3, .75, { w: 3, d: .5, h: 14, c: STAND, bias: -1 }));
+    add(0, D.obj('block', .75, 2.5, { w: .5, d: 3.4, h: 14, c: STAND2, bias: -1 }));
+    add(0, D.obj('block', 3.85, 2.5, { w: .5, d: 3.4, h: 10, c: STAND2, bias: 1 }));
+    add(0, D.obj('block', 2.3, 4.25, { w: 3, d: .5, h: 10, c: STAND, bias: 1 }));
+    // 2 파크
+    D.deco({ type: 'tile', x0: 4.6, y0: .4, x1: 8.4, y1: 4.6, fill: '#ddd6c6' });
+    add(1, D.deco({ type: 'tile', x0: 4.8, y0: .6, x1: 8.2, y1: 4.4, fill: GRASS }));
+    add(1, D.deco({ type: 'tile', x0: 6.4, y0: 2.4, x1: 7.8, y1: 3.8, fill: DIRT }));
+    add(1, D.obj('block', 8.0, 3.4, { w: .45, d: 1.6, h: 10, c: STAND, bias: 1 }));
+    add(1, D.obj('block', 7.2, 4.2, { w: 1.6, d: .45, h: 10, c: STAND2, bias: 1 }));
+    [[5.0, .9], [5.8, .8], [5.0, 1.8], [6.6, .8]].forEach(function (p) { add(1, D.obj('mount', p[0], p[1], { w: .55, h: 14, c: '#4f9a52', snow: 0 })); });
+    // 3 필드
+    D.deco({ type: 'tile', x0: 8.8, y0: .4, x1: 12.6, y1: 4.6, fill: '#ddd6c6' });
+    add(2, D.deco({ type: 'tile', x0: 9.1, y0: .7, x1: 12.3, y1: 4.3, fill: GRASS }));
+    add(2, D.deco({ type: 'tile', x0: 9.1, y0: .7, x1: 12.3, y1: 4.3, stroke: '#ff5a3c', dash: [6, 4], lw: 2.5 }));
+    add(2, D.obj('person', 10.2, 2.0, { c: '#ff5a3c', legs: '#fff', s: .8 }));
+    add(2, D.obj('person', 11.2, 3.1, { c: '#1d3a8a', legs: '#1d3a8a', s: .8 }));
+    // 4 아레나
+    D.deco({ type: 'tile', x0: 13, y0: .4, x1: 16.8, y1: 4.6, fill: '#ddd6c6' });
+    add(3, D.deco({ type: 'tile', x0: 13.6, y0: 1.2, x1: 16.2, y1: 3.8, fill: '#e3c48c' }));
+    add(3, D.obj('block', 14.9, 1.0, { w: 2.8, d: .3, h: 16, c: '#8e96a6', bias: -1 }));
+    add(3, D.obj('block', 13.4, 2.5, { w: .3, d: 2.9, h: 16, c: '#9aa2b2', bias: -1 }));
+    R.roof = add(3, D.obj('block', 14.9, 2.5, { w: 3.1, d: 3.1, h: 4, z: 16, c: '#b6bdca', bias: 3 }));
+    add(3, D.obj('block', 16.35, 2.5, { w: .3, d: 2.9, h: 16, c: '#9aa2b2', bias: 1.5 }));
+    add(3, D.obj('block', 14.9, 4.0, { w: 2.8, d: .3, h: 16, c: '#8e96a6', bias: 1.5 }));
+    R.L = [
+      D.label({ text: '스타디움', x: .75, y: 1.2, oz: 14, dy: 40, dx: -20, tone: 'brand' }),
+      D.label({ text: '파크', x: 5.8, y: .8, oz: 16, dy: 34, dx: 16, tone: 'brand' }),
+      D.label({ text: '필드', x: 12.3, y: 4.3, oz: 0, dy: -24, dx: -20, tone: 'brand' }),
+      D.label({ text: '아레나', x: 16.35, y: 4.0, oz: 10, dy: -34, dx: 18, tone: 'brand' })
+    ];
+  },
+  beats: [0, 1, 2, 3].map(function (i) {
+    return function (D, R) {
+      R.v.forEach(function (g, j) { if (j < i) g.forEach(function (o) { o.a = 1; }); });
+      R.v[i].forEach(function (o, n) { if (o.type) D.drop(o, n * 70, 40, 450); else D.to(o, { a: 1 }, 400, n * 70); });
+      D.show(R.L[i], 500);
+    };
+  })
+};
+})();
+
+</script>
+<script src="../dio.js"></script>
 </body>
 </html>
