@@ -9,6 +9,29 @@
 <meta property="og:description" content="팬은 왜 선수 이름이 새겨진 유니폼을 입을까? 유니폼의 의미와 색상, 그리고 야구 유니폼의 역사를 살펴봅니다.">
 <meta property="og:image" content="slide_01.jpg">
 <link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 인포그래픽 스타일(style.css)에 더하는 것 */
+.infog svg .tm { fill: var(--ink-soft); }
+.infog svg .tbig { font-size: 20px; font-weight: 800; }
+.infog .box { fill: #fff; stroke: rgba(15,21,36,.3); stroke-width: 1.3; }
+.infog .box.hi { fill: #ffe9e3; stroke: var(--brand); }
+.infog .box.dark { fill: var(--ink); stroke: var(--ink); }
+.infog .box.soft { fill: rgba(15,21,36,.05); stroke: none; }
+.infog .arr { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.infog .arrh { fill: var(--ink-soft); }
+.infog .bdot { fill: var(--brand); }
+.infog .gdot { fill: #d6d6d1; }
+.infog .idot { fill: var(--ink); }
+.infog .ring { fill: #fff; stroke: var(--brand); stroke-width: 2; }
+.infog .thick { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .pop { animation: igx-pop .4s ease-out both paused; animation-delay: var(--t, 0s); transform-box: fill-box; transform-origin: center; }
+  .infog .dim { animation: igx-dim .6s ease-out both paused; animation-delay: var(--t, 1.2s); }
+  .infog.on .pop, .infog.on .dim { animation-play-state: running; }
+}
+@keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
+</style>
 </head>
 <body>
 
@@ -53,6 +76,57 @@
     <figure class="photo wide">
       <img src="photo/06.webp" alt="아르헨티나, 독일, 일본 축구 대표팀 유니폼을 모은 그림" loading="lazy">
       <figcaption>아르헨티나의 하늘색 줄무늬, 독일의 흰색, 일본의 파란색.</figcaption>
+    </figure>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">국기 색을 따를까, 다른 색을 고를까</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 292" role="img" aria-label="대한민국과 아르헨티나는 국기 색을 유니폼에 쓰고, 독일은 프로이센 상징색인 흰색, 일본은 행운의 색인 파랑을 입는다는 비교표">
+        <text x="96" y="18" class="tm">국기 색</text>
+        <text x="200" y="18" class="tm">유니폼</text>
+        <g class="after" style="--t:0.20s">
+        <text x="10" y="54" class="tb">대한민국</text>
+        <rect x="96" y="40" width="16" height="16" rx="2" fill="#ffffff" stroke="rgba(15,21,36,.3)"/>
+        <rect x="116" y="40" width="16" height="16" rx="2" fill="#cd2e3a" stroke="rgba(15,21,36,.3)"/>
+        <rect x="136" y="40" width="16" height="16" rx="2" fill="#0047a0" stroke="rgba(15,21,36,.3)"/>
+        <rect x="156" y="40" width="16" height="16" rx="2" fill="#111111" stroke="rgba(15,21,36,.3)"/>
+        <text x="186" y="54" text-anchor="middle" class="tb">=</text>
+        <rect x="200" y="38" width="30" height="20" rx="2" fill="#cd2e3a" stroke="rgba(15,21,36,.3)"/>
+        <text x="240" y="54" class="tb">빨강</text>
+        <text x="96" y="78" class="tm">태극기의 빨간색</text>
+        </g>
+        <g class="after" style="--t:0.65s">
+        <text x="10" y="118" class="tb">아르헨티나</text>
+        <rect x="96" y="104" width="16" height="16" rx="2" fill="#75aadb" stroke="rgba(15,21,36,.3)"/>
+        <rect x="116" y="104" width="16" height="16" rx="2" fill="#ffffff" stroke="rgba(15,21,36,.3)"/>
+        <text x="186" y="118" text-anchor="middle" class="tb">=</text>
+        <rect x="200" y="102" width="30" height="20" rx="2" fill="#fff" stroke="rgba(15,21,36,.3)"/>
+        <rect x="203" y="102" width="5" height="20" fill="#75aadb"/>
+        <rect x="212" y="102" width="5" height="20" fill="#75aadb"/>
+        <rect x="221" y="102" width="5" height="20" fill="#75aadb"/>
+        <text x="240" y="118" class="tb">하늘색·흰색 줄무늬</text>
+        <text x="96" y="142" class="tm">국기와 같은 색</text>
+        </g>
+        <g class="after" style="--t:1.10s">
+        <text x="10" y="182" class="tb">독일</text>
+        <rect x="96" y="168" width="16" height="16" rx="2" fill="#111111" stroke="rgba(15,21,36,.3)"/>
+        <rect x="116" y="168" width="16" height="16" rx="2" fill="#dd0000" stroke="rgba(15,21,36,.3)"/>
+        <rect x="136" y="168" width="16" height="16" rx="2" fill="#ffce00" stroke="rgba(15,21,36,.3)"/>
+        <text x="186" y="182" text-anchor="middle" class="tbrand">≠</text>
+        <rect x="200" y="166" width="30" height="20" rx="2" fill="#ffffff" stroke="rgba(15,21,36,.3)"/>
+        <text x="240" y="182" class="tb">흰색</text>
+        <text x="96" y="206" class="tm">옛 프로이센 왕국의 상징색</text>
+        </g>
+        <g class="after" style="--t:1.55s">
+        <text x="10" y="246" class="tb">일본</text>
+        <rect x="96" y="232" width="16" height="16" rx="2" fill="#ffffff" stroke="rgba(15,21,36,.3)"/>
+        <rect x="116" y="232" width="16" height="16" rx="2" fill="#bc002d" stroke="rgba(15,21,36,.3)"/>
+        <text x="186" y="246" text-anchor="middle" class="tbrand">≠</text>
+        <rect x="200" y="230" width="30" height="20" rx="2" fill="#1d3f8f" stroke="rgba(15,21,36,.3)"/>
+        <text x="240" y="246" class="tb">파랑</text>
+        <text x="96" y="270" class="tm">첫 국제대회 승리 뒤 ‘행운의 색’</text>
+        </g>
+      </svg>
+      <figcaption>유니폼 색과 그 이유는 본문 내용입니다. 국기 색 칸은 각 나라 국기에 쓰인 색을 단순한 색 조각으로 보여 준 것으로, 태극기의 네 가지 색(흰색 바탕, 빨강·파랑, 검정)은 본문 밖의 일반 지식입니다.</figcaption>
     </figure>
 
     <h2>유니폼 색상의 의미 ② 팀의 상징색</h2>
@@ -136,5 +210,17 @@
 <footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
 
 <script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+</script>
 </body>
 </html>
