@@ -32,6 +32,33 @@
 @keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
 @keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
 </style>
+<style>
+/* 이 페이지의 설명 그림 — 그림 속 움직임(공용 style.css에 더하는 것) */
+.infog svg .tw2 { fill: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .mv { animation: igx-mv var(--d, 1.6s) ease-in-out both paused; animation-delay: var(--t, 0s); }
+  .infog .fade { animation: igx-fade var(--d, .6s) ease-out both paused; animation-delay: var(--t, 0s); }
+  .infog .grow { animation: igx-grow var(--d, 1.2s) ease-out both paused; animation-delay: var(--t, 0s); }
+  .infog .turn { animation: igx-turn var(--d, .8s) ease-in-out both paused; animation-delay: var(--t, 0s); }
+  .infog .sw { animation: igx-sw var(--sd, .3s) ease-in-out paused alternate; animation-iteration-count: var(--n, 6); animation-delay: var(--t, 0s); }
+  .infog .wk1 { animation: igx-wk1 calc(var(--sd, .3s) * 2) linear both paused; animation-iteration-count: var(--n, 4); animation-delay: var(--t, 0s); }
+  .infog .wk2 { animation: igx-wk2 calc(var(--sd, .3s) * 2) linear both paused; animation-iteration-count: var(--n, 4); animation-delay: var(--t, 0s); }
+  .infog .endshow { animation: igx-end var(--d, 1.6s) linear both paused; animation-delay: var(--t, 0s); }
+  .infog.on .wk1, .infog.on .wk2, .infog.on .endshow { animation-play-state: running; }
+  .infog .flash { animation: igx-flash var(--d, 1.2s) ease-in-out both paused; animation-delay: var(--t, 0s); }
+  .infog.on .mv, .infog.on .fade, .infog.on .grow, .infog.on .turn, .infog.on .sw, .infog.on .flash { animation-play-state: running; }
+}
+@keyframes igx-mv { from { transform: translate(var(--dx), var(--dy)); } to { transform: none; } }
+@keyframes igx-fade { from { opacity: 1; } to { opacity: var(--o); } }
+@keyframes igx-grow { from { transform: scale(1, 0); } to { transform: none; } }
+@keyframes igx-turn { from { transform: none; } to { transform: rotate(var(--a)); } }
+@keyframes igx-sw { from { transform: rotate(var(--a)); } to { transform: rotate(calc(var(--a) * -1)); } }
+@keyframes igx-wk1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes igx-wk2 { 0%, 49.9% { opacity: 0; } 50%, 99.9% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes igx-end { 0%, 99.9% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes igx-flash { 0% { opacity: 0; } 30%, 70% { opacity: 1; } 100% { opacity: 0; } }
+</style>
+
 </head>
 <body>
 
@@ -80,37 +107,40 @@
 
     <figure class="infog">
       <div class="ig-head"><span class="ig-title">무엇이 바뀌었나: 넘는 자세와 떨어지는 곳</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
-      <svg viewBox="0 0 400 300" role="img" aria-label="포스베리 이전 기술과 포스베리 플롭의 차이, 그리고 모래 구덩이에서 푹신한 매트로 바뀐 착지 장소 비교">
-        <text x="100" y="18" text-anchor="middle" class="tb">이전 기술</text>
-        <text x="100" y="37" text-anchor="middle" class="tm">가위뛰기 · 스트래들</text>
-        <text x="300" y="18" text-anchor="middle" class="tbrand">포스베리 플롭</text>
-        <text x="300" y="37" text-anchor="middle" class="tm">배면뛰기</text>
-        <g class="after" style="--t:0.2s">
-        <rect class="box" x="10" y="52" width="180" height="48" rx="10"/>
-        <rect class="box hi" x="210" y="52" width="180" height="48" rx="10"/>
-        <text x="100" y="82" text-anchor="middle">앞을 보고 도약</text>
-        <text x="300" y="82" text-anchor="middle" class="tb">도약하며 몸을 돌림</text>
+      <svg viewBox="0 0 400 304" role="img" aria-label="옆에서 본 높이뛰기 두 장면. 이전 기술은 얼굴과 배를 아래로 향한 채 바를 넘고 모래·톱밥 구덩이로 떨어지며, 포스베리 플롭은 도약하며 몸을 돌려 등을 아래로 하고 머리부터 넘은 뒤 푹신한 매트에 떨어진다">
+        <g class="after" style="--t:0.00s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:0.0}">
+        <text x="95" y="18" text-anchor="middle" class="tb">이전 기술</text>
+        <text x="95" y="38" text-anchor="middle" class="tm">얼굴과 배가 아래로</text>
         </g>
-        <g class="after" style="--t:0.7s">
-        <rect class="box" x="10" y="114" width="180" height="48" rx="10"/>
-        <rect class="box hi" x="210" y="114" width="180" height="48" rx="10"/>
-        <text x="100" y="144" text-anchor="middle">얼굴과 배가 아래로</text>
-        <text x="300" y="144" text-anchor="middle" class="tb">등이 아래, 머리부터</text>
+        <rect x="0" y="222" width="190" height="6" rx="3" fill="#c9cbc4"/>
+        <path d="M102 222 Q146 196 190 222Z" fill="#e3c590"/><circle cx="118" cy="216" r="1.6" fill="#b8955a"/><circle cx="127" cy="212" r="1.6" fill="#b8955a"/><circle cx="136" cy="208" r="1.6" fill="#b8955a"/><circle cx="145" cy="216" r="1.6" fill="#b8955a"/><circle cx="154" cy="212" r="1.6" fill="#b8955a"/><circle cx="163" cy="208" r="1.6" fill="#b8955a"/><circle cx="172" cy="216" r="1.6" fill="#b8955a"/><circle cx="181" cy="212" r="1.6" fill="#b8955a"/>
+        <rect x="98" y="114" width="4" height="108" fill="#8a8f99"/><rect x="86" y="118" width="28" height="4" rx="2" fill="#ff5a3c"/>
+        <g class="after" style="--t:0.30s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:0.3}"><g class="fade" style="--t:1.00s;--d:0.30s;--o:0.35" data-a="{&quot;k&quot;:&quot;fade&quot;,&quot;t&quot;:1.0,&quot;d&quot;:0.3,&quot;o&quot;:0.35}" opacity=".35"><g><path d="M56.8 183.3L64.4 189.6" stroke="#666d7b" stroke-width="5.5" stroke-linecap="round"/><path d="M64.4 189.6L73.5 188.0" stroke="#c6a483" stroke-width="5.0" stroke-linecap="round"/><circle cx="73.5" cy="188.0" r="3.0" fill="#c6a483"/><path d="M54.0 196.5L45.7 208.3" stroke="#666d7b" stroke-width="6.1" stroke-linecap="round"/><path d="M45.7 208.3L31.4 210.9" stroke="#c6a483" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="33.3" cy="211.7" rx="4.1" ry="2.3" fill="#1b1b1b"/><path d="M54.0 196.5L65.1 205.8" stroke="#7d8696" stroke-width="6.1" stroke-linecap="round"/><path d="M65.1 205.8L62.6 220.1" stroke="#f2c8a0" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="64.5" cy="220.9" rx="4.1" ry="2.3" fill="#222"/><path d="M54.0 196.5L57.3 181.2" stroke="#7d8696" stroke-width="11.6" stroke-linecap="round"/><path d="M57.3 181.2L58.1 173.8" stroke="#d4b08c" stroke-width="5.1"/><circle cx="58.1" cy="173.8" r="6.4" fill="#f2c8a0"/><path d="M51.5 174.5a6.5 6.5 0 0 1 13.0 0q-5.7 -3.5 -13.0 0z" fill="#0f1524"/><circle cx="61.2" cy="174.5" r="0.8" fill="#0f1524"/><path d="M56.8 183.3L49.8 190.3" stroke="#7d8696" stroke-width="5.5" stroke-linecap="round"/><path d="M49.8 190.3L55.8 197.4" stroke="#f2c8a0" stroke-width="5.0" stroke-linecap="round"/><circle cx="55.8" cy="197.4" r="3.0" fill="#f2c8a0"/></g></g></g>
+        <g class="after" style="--t:1.00s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:1.0}"><g><g transform="rotate(90 100 108)"><g><path d="M100.0 92.7L97.9 102.4" stroke="#666d7b" stroke-width="5.5" stroke-linecap="round"/><path d="M97.9 102.4L97.0 111.6" stroke="#c6a483" stroke-width="5.0" stroke-linecap="round"/><circle cx="97.0" cy="111.6" r="3.0" fill="#c6a483"/><path d="M100.0 106.2L98.5 120.6" stroke="#666d7b" stroke-width="6.1" stroke-linecap="round"/><path d="M98.5 120.6L97.5 135.1" stroke="#c6a483" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="99.4" cy="135.9" rx="4.1" ry="2.3" fill="#1b1b1b"/><path d="M100.0 106.2L101.5 120.6" stroke="#7d8696" stroke-width="6.1" stroke-linecap="round"/><path d="M101.5 120.6L102.5 135.1" stroke="#f2c8a0" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="104.5" cy="135.9" rx="4.1" ry="2.3" fill="#222"/><path d="M100.0 106.2L100.0 90.5" stroke="#7d8696" stroke-width="11.6" stroke-linecap="round"/><path d="M100.0 90.5L100.0 83.2" stroke="#d4b08c" stroke-width="5.1"/><circle cx="100.0" cy="83.2" r="6.4" fill="#f2c8a0"/><path d="M93.5 83.8a6.5 6.5 0 0 1 13.0 0q-5.7 -3.5 -13.0 0z" fill="#0f1524"/><circle cx="103.2" cy="83.8" r="0.8" fill="#0f1524"/><path d="M100.0 92.7L102.1 102.4" stroke="#7d8696" stroke-width="5.5" stroke-linecap="round"/><path d="M102.1 102.4L103.0 111.6" stroke="#f2c8a0" stroke-width="5.0" stroke-linecap="round"/><circle cx="103.0" cy="111.6" r="3.0" fill="#f2c8a0"/></g></g></g></g>
+        <g class="after" style="--t:1.00s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:1.0}">
+        <text x="95" y="246" text-anchor="middle" class="tm">모래·톱밥 구덩이</text>
         </g>
-        <g class="after" style="--t:1.2s">
-        <rect class="box" x="10" y="176" width="180" height="48" rx="10"/>
-        <rect class="box hi" x="210" y="176" width="180" height="48" rx="10"/>
-        <text x="100" y="206" text-anchor="middle">모래·톱밥 구덩이</text>
-        <text x="300" y="206" text-anchor="middle" class="tbrand">푹신한 매트</text>
+        <g class="after" style="--t:1.20s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:1.2}">
+        <text x="305" y="18" text-anchor="middle" class="tbrand">포스베리 플롭</text>
+        <text x="305" y="38" text-anchor="middle" class="tm">등이 아래, 머리부터</text>
         </g>
-        <g class="after" style="--t:1.9s">
-        <path class="axis" style="stroke-width:2" d="M40 262 L360 262"/>
-        <circle class="idot" cx="60" cy="262" r="6"/><circle class="bdot" cx="340" cy="262" r="6"/>
-        <text x="60" y="290" class="tm">1963 새 기술 연구 시작</text>
-        <text x="340" y="250" text-anchor="end" class="tbrand">1968 올림픽 금메달</text>
+        <rect x="210" y="222" width="190" height="6" rx="3" fill="#c9cbc4"/>
+        <rect x="314" y="192" width="84" height="30" rx="6" fill="#3b7fd0"/><rect x="314" y="192" width="84" height="8" rx="4" fill="#5f9ae0"/>
+        <rect x="308" y="114" width="4" height="108" fill="#8a8f99"/><rect x="296" y="118" width="28" height="4" rx="2" fill="#ff5a3c"/>
+        <g class="after" style="--t:1.50s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:1.5}"><g class="fade" style="--t:2.20s;--d:0.30s;--o:0.35" data-a="{&quot;k&quot;:&quot;fade&quot;,&quot;t&quot;:2.2,&quot;d&quot;:0.3,&quot;o&quot;:0.35}" opacity=".35"><g><path d="M266.8 183.3L274.4 189.6" stroke="#d14931" stroke-width="5.5" stroke-linecap="round"/><path d="M274.4 189.6L283.5 188.0" stroke="#c6a483" stroke-width="5.0" stroke-linecap="round"/><circle cx="283.5" cy="188.0" r="3.0" fill="#c6a483"/><path d="M264.0 196.5L255.7 208.3" stroke="#d14931" stroke-width="6.1" stroke-linecap="round"/><path d="M255.7 208.3L241.4 210.9" stroke="#c6a483" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="243.3" cy="211.7" rx="4.1" ry="2.3" fill="#1b1b1b"/><path d="M264.0 196.5L275.1 205.8" stroke="#ff5a3c" stroke-width="6.1" stroke-linecap="round"/><path d="M275.1 205.8L272.6 220.1" stroke="#f2c8a0" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="274.5" cy="220.9" rx="4.1" ry="2.3" fill="#222"/><path d="M264.0 196.5L267.3 181.2" stroke="#ff5a3c" stroke-width="11.6" stroke-linecap="round"/><path d="M267.3 181.2L268.1 173.8" stroke="#d4b08c" stroke-width="5.1"/><circle cx="268.1" cy="173.8" r="6.4" fill="#f2c8a0"/><path d="M261.5 174.5a6.5 6.5 0 0 1 13.0 0q-5.7 -3.5 -13.0 0z" fill="#0f1524"/><circle cx="271.2" cy="174.5" r="0.8" fill="#0f1524"/><path d="M266.8 183.3L259.8 190.3" stroke="#ff5a3c" stroke-width="5.5" stroke-linecap="round"/><path d="M259.8 190.3L265.8 197.4" stroke="#f2c8a0" stroke-width="5.0" stroke-linecap="round"/><circle cx="265.8" cy="197.4" r="3.0" fill="#f2c8a0"/></g></g></g>
+        <g class="after" style="--t:2.20s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:2.2}"><g><g transform="rotate(102 310 108)"><g><path d="M310.0 92.8L306.6 83.5" stroke="#d14931" stroke-width="5.5" stroke-linecap="round"/><path d="M306.6 83.5L305.0 74.4" stroke="#c6a483" stroke-width="5.0" stroke-linecap="round"/><circle cx="305.0" cy="74.4" r="3.0" fill="#c6a483"/><path d="M310.0 106.2L312.0 120.6" stroke="#d14931" stroke-width="6.1" stroke-linecap="round"/><path d="M312.0 120.6L313.0 135.1" stroke="#c6a483" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="311.1" cy="135.9" rx="4.1" ry="2.3" fill="#1b1b1b"/><path d="M310.0 106.2L308.0 120.6" stroke="#ff5a3c" stroke-width="6.1" stroke-linecap="round"/><path d="M308.0 120.6L307.0 135.1" stroke="#f2c8a0" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="305.0" cy="135.9" rx="4.1" ry="2.3" fill="#222"/><path d="M310.0 106.2L310.0 90.6" stroke="#ff5a3c" stroke-width="11.6" stroke-linecap="round"/><path d="M310.0 90.6L310.0 83.3" stroke="#d4b08c" stroke-width="5.1"/><circle cx="310.0" cy="83.3" r="6.4" fill="#f2c8a0"/><path d="M303.5 83.9a6.5 6.5 0 0 1 13.0 0q-5.7 -3.5 -13.0 0z" fill="#0f1524"/><circle cx="306.8" cy="83.9" r="0.8" fill="#0f1524"/><path d="M310.0 92.8L306.6 83.5" stroke="#ff5a3c" stroke-width="5.5" stroke-linecap="round"/><path d="M306.6 83.5L305.0 74.4" stroke="#f2c8a0" stroke-width="5.0" stroke-linecap="round"/><circle cx="305.0" cy="74.4" r="3.0" fill="#f2c8a0"/></g></g></g></g>
+        <g class="after" style="--t:2.90s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:2.9}"><g transform="rotate(90 356 183)"><g><path d="M356.0 167.8L352.6 158.5" stroke="#d14931" stroke-width="5.5" stroke-linecap="round"/><path d="M352.6 158.5L351.0 149.4" stroke="#c6a483" stroke-width="5.0" stroke-linecap="round"/><circle cx="351.0" cy="149.4" r="3.0" fill="#c6a483"/><path d="M356.0 181.2L358.0 195.6" stroke="#d14931" stroke-width="6.1" stroke-linecap="round"/><path d="M358.0 195.6L359.0 210.1" stroke="#c6a483" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="357.1" cy="210.9" rx="4.1" ry="2.3" fill="#1b1b1b"/><path d="M356.0 181.2L354.0 195.6" stroke="#ff5a3c" stroke-width="6.1" stroke-linecap="round"/><path d="M354.0 195.6L353.0 210.1" stroke="#f2c8a0" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="351.0" cy="210.9" rx="4.1" ry="2.3" fill="#222"/><path d="M356.0 181.2L356.0 165.6" stroke="#ff5a3c" stroke-width="11.6" stroke-linecap="round"/><path d="M356.0 165.6L356.0 158.3" stroke="#d4b08c" stroke-width="5.1"/><circle cx="356.0" cy="158.3" r="6.4" fill="#f2c8a0"/><path d="M349.5 158.9a6.5 6.5 0 0 1 13.0 0q-5.7 -3.5 -13.0 0z" fill="#0f1524"/><circle cx="352.8" cy="158.9" r="0.8" fill="#0f1524"/><path d="M356.0 167.8L352.6 158.5" stroke="#ff5a3c" stroke-width="5.5" stroke-linecap="round"/><path d="M352.6 158.5L351.0 149.4" stroke="#f2c8a0" stroke-width="5.0" stroke-linecap="round"/><circle cx="351.0" cy="149.4" r="3.0" fill="#f2c8a0"/></g></g></g>
+        <g class="after" style="--t:2.90s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:2.9}">
+        <text x="305" y="246" text-anchor="middle" class="tb">푹신한 매트</text>
+        </g>
+        <path d="M200 6 V250" stroke="#e3e3dd" stroke-width="1.5"/>
+        <g class="after" style="--t:3.40s" data-a="{&quot;k&quot;:&quot;after&quot;,&quot;t&quot;:3.4}">
+        <rect x="0" y="262" width="400" height="38" rx="10" fill="#f4f3ef"/>
+        <text x="14" y="286" class="tm">1963 새 기술 연구 시작</text>
+        <text x="386" y="286" text-anchor="end" class="tbrand">1968 올림픽 금메달</text>
         </g>
       </svg>
-      <figcaption>본문의 설명을 나란히 비교했습니다. 등과 머리로 떨어지는 기술은 착지 장소가 푹신한 매트로 바뀐 뒤에야 안전해졌습니다. 아래 줄은 포스베리가 연구를 시작한 해와 금메달을 딴 해입니다.</figcaption>
+      <figcaption>본문의 설명을 옆에서 본 장면으로 그렸습니다. 흐린 사람은 도약하는 순간입니다. 등과 머리로 떨어지는 기술은 착지 장소가 푹신한 매트로 바뀐 뒤에야 안전해졌습니다. 자세와 높이는 단순하게 그렸습니다.</figcaption>
     </figure>
 
     <figure class="photo wide">
