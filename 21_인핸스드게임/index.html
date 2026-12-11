@@ -9,6 +9,29 @@
 <meta property="og:description" content="약물을 공식 허용하는 스포츠 대회 인핸스드 게임(Enhanced Games). 의학적 관리와 5년 추적 모니터링, '스포츠의 보디빌딩화' 논쟁, 그리고 2026년 첫 대회의 결과.">
 <meta property="og:image" content="인핸스드게임_01.jpg">
 <link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 인포그래픽 스타일(style.css)에 더하는 것 */
+.infog svg .tm { fill: var(--ink-soft); }
+.infog svg .tbig { font-size: 20px; font-weight: 800; }
+.infog .box { fill: #fff; stroke: rgba(15,21,36,.3); stroke-width: 1.3; }
+.infog .box.hi { fill: #ffe9e3; stroke: var(--brand); }
+.infog .box.dark { fill: var(--ink); stroke: var(--ink); }
+.infog .box.soft { fill: rgba(15,21,36,.05); stroke: none; }
+.infog .arr { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.infog .arrh { fill: var(--ink-soft); }
+.infog .bdot { fill: var(--brand); }
+.infog .gdot { fill: #d6d6d1; }
+.infog .idot { fill: var(--ink); }
+.infog .ring { fill: #fff; stroke: var(--brand); stroke-width: 2; }
+.infog .thick { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .pop { animation: igx-pop .4s ease-out both paused; animation-delay: var(--t, 0s); transform-box: fill-box; transform-origin: center; }
+  .infog .dim { animation: igx-dim .6s ease-out both paused; animation-delay: var(--t, 1.2s); }
+  .infog.on .pop, .infog.on .dim { animation-play-state: running; }
+}
+@keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
+</style>
 </head>
 <body>
 
@@ -54,6 +77,38 @@
     <h2>대회가 끝나도 5년간 추적</h2>
     <p>눈여겨볼 부분은 <strong>모니터링 시스템</strong>입니다. 선수들은 참가 전 기본 검사를 시작으로 대회 중, 그리고 대회가 끝난 뒤 <strong>5년 동안 심장 MRI·혈액 검사 같은 정기 검진</strong>을 받습니다. 선수의 건강을 지키는 동시에, 약물이 사람의 몸에 미치는 영향을 연구하고 데이터를 쌓겠다는 목적입니다. 음지에서 벌어지던 일을 양지로 끌어내 연구한다는 발상 자체는 의학적으로 의미 있는 시도가 될 수도 있습니다.</p>
 
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">대회가 끝나도 5년 동안 이어지는 검진</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 222" role="img" aria-label="인핸스드 게임 선수들이 참가 전 기본 검사, 대회 중 검사, 대회 뒤 5년간 정기 검진을 받는 과정과 그 목적">
+        <path class="axis" style="stroke-width:2" d="M30 60 L370 60"/>
+        <circle class="idot pop" style="--t:0.2s" cx="40" cy="60" r="7"/>
+        <g class="after" style="--t:0.2s">
+        <text x="32" y="34" class="tb">참가 전</text>
+        <text x="32" y="92" class="tm">기본 검사</text>
+        </g>
+        <circle class="idot pop" style="--t:0.6s" cx="130" cy="60" r="7"/>
+        <g class="after" style="--t:0.6s">
+        <text x="130" y="34" text-anchor="middle" class="tb">대회 중</text>
+        <text x="130" y="92" text-anchor="middle" class="tm">검사</text>
+        </g>
+        <path class="line brand draw" pathLength="1" style="stroke-width:8;animation-delay:1s" d="M170 60 L370 60"/>
+        <g class="after" style="--t:2.6s">
+        <text x="270" y="34" text-anchor="middle" class="tbrand">대회 뒤 5년</text>
+        <text x="270" y="92" text-anchor="middle" class="tm">심장 MRI·혈액 검사 등</text>
+        <text x="270" y="111" text-anchor="middle" class="tm">정기 검진</text>
+        </g>
+        <g class="after" style="--t:3.2s">
+        <text x="10" y="148" class="tb">목적</text>
+        <rect class="box" x="10" y="160" width="185" height="50" rx="10"/>
+        <text x="102" y="190" text-anchor="middle">선수의 건강 지키기</text>
+        <rect class="box" x="205" y="160" width="185" height="50" rx="10"/>
+        <text x="297" y="182" text-anchor="middle">약물이 몸에 미치는</text>
+        <text x="297" y="201" text-anchor="middle">영향을 연구</text>
+        </g>
+      </svg>
+      <figcaption>대회 측이 밝힌 모니터링 계획을 시간 순서로 정리했습니다. 주황 선의 길이는 이해를 돕기 위한 것으로 실제 기간에 비례하지 않습니다.</figcaption>
+    </figure>
+
     <h2>스포츠의 ‘보디빌딩화’</h2>
     <p>인터뷰에서는 이런 말도 나옵니다. <em>“올림픽은 올림픽대로 있고, 인핸스드 게임 같은 대회도 따로 있으면 왜 안 되나요?”</em></p>
 
@@ -75,6 +130,42 @@
     </figure>
 
     <p>인핸스드 게임이 노리는 것도 결국 이것 아닐까요. 올림픽은 깨끗한 스포츠의 순수함을, 인핸스드 게임은 의학적 관리 아래 인간 능력의 극한을. 서로 다른 철학이 ‘스포츠’라는 한 지붕 아래 공존하는 구조 말입니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">‘한 지붕 두 철학’이라는 구상</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 270" role="img" aria-label="스포츠라는 한 지붕 아래 내추럴 보디빌딩과 오픈 보디빌딩이 함께 있듯, 올림픽과 인핸스드 게임도 함께 있게 하겠다는 대회 측의 구상">
+        <path class="box dark" d="M10 66 L200 8 L390 66 Z"/>
+        <text x="200" y="54" text-anchor="middle" class="tw">스포츠</text>
+        <rect class="box soft" x="10" y="72" width="380" height="190" rx="4"/>
+        <text x="24" y="98" class="tm">이미 있는 구조</text>
+        <g class="after" style="--t:0.3s">
+        <g>
+        <rect class="box" x="22" y="108" width="172" height="52" rx="10"/>
+        <text x="108" y="129.5" text-anchor="middle" class="tb">내추럴 보디빌딩</text>
+        <text x="108" y="148.5" text-anchor="middle" class="tm">도핑 검사 통과</text>
+        </g>
+        <g>
+        <rect class="box" x="206" y="108" width="172" height="52" rx="10"/>
+        <text x="292" y="129.5" text-anchor="middle" class="tb">오픈 보디빌딩</text>
+        <text x="292" y="148.5" text-anchor="middle" class="tm">약물 사용 묻지 않음</text>
+        </g>
+        </g>
+        <text x="24" y="190" class="tm">대회 측이 그리는 구조</text>
+        <g class="after" style="--t:1.3s">
+        <g>
+        <rect class="box" x="22" y="200" width="172" height="52" rx="10"/>
+        <text x="108" y="221.5" text-anchor="middle" class="tb">올림픽</text>
+        <text x="108" y="240.5" text-anchor="middle" class="tm">깨끗한 스포츠</text>
+        </g>
+        <g>
+        <rect class="box hi" x="206" y="200" width="172" height="52" rx="10"/>
+        <text x="292" y="221.5" text-anchor="middle" class="tbrand">인핸스드 게임</text>
+        <text x="292" y="240.5" text-anchor="middle" class="tm">의학적 관리 아래 극한</text>
+        </g>
+        </g>
+      </svg>
+      <figcaption>본문이 빗댄 구조를 그림으로 옮겼습니다. 대회 측의 구상일 뿐이며, 세계반도핑기구와 IOC 등은 이 대회를 강하게 비판하고 기록을 인정하지 않겠다고 밝혔습니다.</figcaption>
+    </figure>
     <p>다만 이 대회를 주관하는 인핸스드 그룹이 미국 나스닥에 상장된 영리 기업이라는 점에서, ‘선수의 건강’과 ‘상업적 이익’ 가운데 무엇이 먼저인지에 대한 걱정도 함께 나옵니다.</p>
 
     <figure class="photo wide">
@@ -130,5 +221,17 @@
 <footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
 
 <script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+</script>
 </body>
 </html>
