@@ -9,6 +9,29 @@
 <meta property="og:description" content="삼성 라이온즈 디아즈 선수의 가족을 향한 협박 사건. 응원과 폭력의 경계, 그리고 팬심을 가장한 행동은 어디까지 허용되어야 하는가.">
 <meta property="og:image" content="팬심을가장한폭력_01.png">
 <link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 인포그래픽 스타일(style.css)에 더하는 것 */
+.infog svg .tm { fill: var(--ink-soft); }
+.infog svg .tbig { font-size: 20px; font-weight: 800; }
+.infog .box { fill: #fff; stroke: rgba(15,21,36,.3); stroke-width: 1.3; }
+.infog .box.hi { fill: #ffe9e3; stroke: var(--brand); }
+.infog .box.dark { fill: var(--ink); stroke: var(--ink); }
+.infog .box.soft { fill: rgba(15,21,36,.05); stroke: none; }
+.infog .arr { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.infog .arrh { fill: var(--ink-soft); }
+.infog .bdot { fill: var(--brand); }
+.infog .gdot { fill: #d6d6d1; }
+.infog .idot { fill: var(--ink); }
+.infog .ring { fill: #fff; stroke: var(--brand); stroke-width: 2; }
+.infog .thick { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .pop { animation: igx-pop .4s ease-out both paused; animation-delay: var(--t, 0s); transform-box: fill-box; transform-origin: center; }
+  .infog .dim { animation: igx-dim .6s ease-out both paused; animation-delay: var(--t, 1.2s); }
+  .infog.on .pop, .infog.on .dim { animation-play-state: running; }
+}
+@keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
+</style>
 </head>
 <body>
 
@@ -45,6 +68,37 @@
     <h2>낯설지 않은 일</h2>
     <p>이런 일이 처음은 아닙니다. 과거 삼성 라이온즈 <strong>김헌곤</strong> 선수도 가족을 위협하는 메시지를 받고 악질적인 악성 댓글 작성자들을 고소한 적이 있습니다. 선수의 일상을 몰래 찍어 온라인에 올리는 사람들도 있습니다.</p>
     <p>경기장에서 선수를 응원하는 것은 좋은 일입니다. 하지만 경기가 없는 날의 사생활, 누구와 밥을 먹고 누구를 만나는지까지 가십처럼 소비하는 것은 다른 문제입니다. 선수의 몸 관리는 프로로서 스스로 책임질 몫입니다. 팬으로서 아쉬운 마음을 가질 수는 있지만, <strong>가족을 향한 비난과 위협은 명백한 폭력</strong>입니다. 그 선을 넘었다면 멈춰야 합니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">응원과 폭력 사이, 어디에 선이 있을까</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 300" role="img" aria-label="경기장 응원은 좋은 일, 아쉬운 마음은 가질 수 있음, 사생활 가십 소비는 다른 문제, 가족을 향한 비난과 위협은 명백한 폭력이라는 단계 그림">
+        <g class="after" style="--t:0.2s">
+        <rect class="box" x="10" y="8" width="380" height="48" rx="10"/>
+        <text x="24" y="38">경기장에서 선수를 응원하기</text>
+        <text x="376" y="38" text-anchor="end" class="tb">좋은 일</text>
+        </g>
+        <g class="after" style="--t:0.7s">
+        <rect class="box" x="10" y="70" width="380" height="48" rx="10"/>
+        <text x="24" y="100">경기 결과에 아쉬운 마음 갖기</text>
+        <text x="376" y="100" text-anchor="end" class="tb">가질 수 있어요</text>
+        </g>
+        <g class="after" style="--t:1.2s">
+        <rect class="box soft" x="10" y="132" width="380" height="48" rx="10"/>
+        <text x="24" y="162">사생활을 가십처럼 소비하기</text>
+        <text x="376" y="162" text-anchor="end" class="tm">다른 문제</text>
+        </g>
+        <g class="after" style="--t:1.7s">
+        <rect class="box dark" x="10" y="220" width="380" height="48" rx="10"/>
+        <text x="24" y="250" class="tw">가족을 향한 비난·위협</text>
+        <text x="376" y="250" text-anchor="end" class="tbrand">명백한 폭력</text>
+        </g>
+        <g class="after" style="--t:1.8s">
+        <path class="line brand" style="stroke-width:2.5;stroke-dasharray:6 5" d="M10 210 L390 210"/>
+        <text x="200" y="201" text-anchor="middle" class="tbrand">이 선을 넘었다면 멈춰야 합니다</text>
+        </g>
+      </svg>
+      <figcaption>본문 마지막 문단의 기준을 차례로 놓은 그림입니다. 위에서 아래로 갈수록 선수와 가족에게 주는 피해가 커집니다.</figcaption>
+    </figure>
 
     <div class="summary3">
       <span class="s-title">📌 3줄 요약</span>
@@ -84,5 +138,17 @@
 <footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
 
 <script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+</script>
 </body>
 </html>

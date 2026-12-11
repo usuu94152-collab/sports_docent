@@ -9,6 +9,29 @@
 <meta property="og:description" content="'합법적 도핑'이라 불리는 음악. 즐거움 28%↑, 산소섭취 7%↓의 과학을 살펴봅니다.">
 <meta property="og:image" content="CtptSbdP9L-_01.webp">
 <link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 인포그래픽 스타일(style.css)에 더하는 것 */
+.infog svg .tm { fill: var(--ink-soft); }
+.infog svg .tbig { font-size: 20px; font-weight: 800; }
+.infog .box { fill: #fff; stroke: rgba(15,21,36,.3); stroke-width: 1.3; }
+.infog .box.hi { fill: #ffe9e3; stroke: var(--brand); }
+.infog .box.dark { fill: var(--ink); stroke: var(--ink); }
+.infog .box.soft { fill: rgba(15,21,36,.05); stroke: none; }
+.infog .arr { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.infog .arrh { fill: var(--ink-soft); }
+.infog .bdot { fill: var(--brand); }
+.infog .gdot { fill: #d6d6d1; }
+.infog .idot { fill: var(--ink); }
+.infog .ring { fill: #fff; stroke: var(--brand); stroke-width: 2; }
+.infog .thick { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .pop { animation: igx-pop .4s ease-out both paused; animation-delay: var(--t, 0s); transform-box: fill-box; transform-origin: center; }
+  .infog .dim { animation: igx-dim .6s ease-out both paused; animation-delay: var(--t, 1.2s); }
+  .infog.on .pop, .infog.on .dim { animation-play-state: running; }
+}
+@keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
+</style>
 </head>
 <body>
 
@@ -40,6 +63,15 @@
     <h2>숫자로 보는 음악의 힘</h2>
     <p>영국 브루넬대(Brunel University London)의 스포츠심리학자 <em>코스타스 카라게오르기스</em> 교수 연구팀은 음악의 효과를 숫자로 보여 주었습니다. 음악을 들으며 운동한 사람은 아무것도 듣지 않은 사람보다 운동하며 느끼는 <strong>즐거움이 약 28% 높았습니다.</strong> 팟캐스트를 들을 때는 15% 높아지는 데 그쳤죠. 같은 운동이라도 음악과 함께하면 더 즐겁다는 뜻입니다.</p>
 
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">아무것도 안 들을 때보다 커진 운동의 즐거움</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="bars">
+        <div class="bar-row"><span>팟캐스트</span><div class="bar" style="--w:46%;--t:0s"><i></i><em>+15%</em></div></div>
+        <div class="bar-row"><span>음악</span><div class="bar best" style="--w:86%;--t:0.3s"><i></i><em>+28%</em></div></div>
+      </div>
+      <figcaption>영국 브루넬대 코스타스 카라게오르기스 교수 연구팀의 결과입니다. 아무것도 듣지 않고 운동할 때를 기준으로, 운동하며 느끼는 즐거움이 얼마나 커졌는지 비교했습니다.</figcaption>
+    </figure>
+
     <figure class="photo wide">
       <img src="photo/04.webp" alt="해 질 녘 거리를 나란히 달리는 두 여성" loading="lazy">
       <figcaption>음악을 들으며 운동하면 즐거움이 약 28% 커진다.</figcaption>
@@ -70,6 +102,47 @@
 
     <h2>어떤 음악을 들어야 할까?</h2>
     <p>무조건 빠른 비트가 정답은 아닙니다. 여러 연구에서는 운동할 때 <strong>분당 120~140bpm</strong>의 음악을 권하고, 100bpm 정도의 느린 음악에서도 긍정적인 심리 효과가 나타났습니다. 참고로 뉴진스의 ‘Ditto’가 134bpm으로, 딱 이 범위에 들어갑니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">언제, 어떤 음악이 도움이 될까?</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 262" role="img" aria-label="낮거나 중간 강도의 운동에서는 음악 효과가 크고 매우 높은 강도에서는 작으며, 운동에는 120~140bpm 음악이 권장된다는 그림">
+        <text x="10" y="20" class="tb">운동 강도</text>
+        <g class="after" style="--t:0.2s"><rect class="box" x="10" y="32" width="122" height="32" rx="6"/>
+        <text x="71" y="53" text-anchor="middle" class="tb">낮음</text>
+        </g>
+        <g class="after" style="--t:0.5s"><rect class="box" x="136" y="32" width="122" height="32" rx="6"/>
+        <text x="197" y="53" text-anchor="middle" class="tb">중간</text>
+        </g>
+        <g class="after" style="--t:0.8s"><rect class="box soft" x="262" y="32" width="122" height="32" rx="6"/>
+        <text x="323" y="53" text-anchor="middle" class="tm">매우 높음</text>
+        </g>
+        <g class="after" style="--t:1.2s">
+        <path class="line brand" style="stroke-width:2" d="M14 74 L14 80 L254 80 L254 74"/>
+        <text x="134" y="100" text-anchor="middle" class="tbrand">힘든 느낌을 잊고 더 오래</text>
+        <text x="323" y="100" text-anchor="middle" class="tb">효과가 작아요</text>
+        <text x="323" y="119" text-anchor="middle" class="tm">소음처럼 느낄 수도</text>
+        </g>
+        <text x="10" y="154" class="tb">음악 템포 (bpm)</text>
+        <g class="after" style="--t:1.8s"><rect class="box hi" x="200.0" y="178" width="85.0" height="26" rx="4"/>
+        <text x="242.5" y="196" text-anchor="middle" class="tbrand">권장</text>
+        </g>
+        <path class="axis" style="stroke-width:2" d="M30.0 191 L200.0 191 M285.0 191 L370.0 191"/>
+        <text x="30" y="224" text-anchor="middle" class="tm">80</text>
+        <path class="axis" d="M30.0 186 L30.0 196"/>
+        <text x="115" y="224" text-anchor="middle" class="tm">100</text>
+        <path class="axis" d="M115.0 186 L115.0 196"/>
+        <text x="200" y="224" text-anchor="middle" class="tm">120</text>
+        <text x="285" y="224" text-anchor="middle" class="tm">140</text>
+        <text x="370" y="224" text-anchor="middle" class="tm">160</text>
+        <path class="axis" d="M370.0 186 L370.0 196"/>
+        <g class="after" style="--t:2.4s">
+        <path class="dot" d="M259.5 176 l-6 -9 h12 z"/>
+        <text x="259.5" y="160" text-anchor="middle" class="tbrand">뉴진스 ‘Ditto’ 134</text>
+        </g>
+        <text x="10" y="252" class="tm">100bpm 정도의 느린 음악에서도 긍정적인 심리 효과</text>
+      </svg>
+      <figcaption>강도는 이해를 돕기 위해 세 단계로 단순하게 나눴습니다. 낮거나 중간 강도에서는 음악이 힘든 느낌에서 마음을 돌려 주지만, 숨이 턱까지 차는 고강도 운동에서는 효과가 작다는 것이 운동 심리학자 레이턴 존스 박사의 설명입니다. 권장 템포는 여러 연구에서 제시한 값입니다.</figcaption>
+    </figure>
 
     <figure class="photo wide">
       <img src="photo/08.webp" alt="겨울옷을 입은 걸그룹 뉴진스 멤버들" loading="lazy">
@@ -123,5 +196,17 @@
 <footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
 
 <script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+</script>
 </body>
 </html>

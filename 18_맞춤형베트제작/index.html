@@ -9,6 +9,29 @@
 <meta property="og:description" content="모션 캡처와 트랙맨 등 최첨단 기술로 선수의 신체에 꼭 맞는 야구 배트를 설계·제작하는 과정. 스위치 히터를 위한 좌우 맞춤형 배트까지.">
 <meta property="og:image" content="맞춤형베트제작_01.png">
 <link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 인포그래픽 스타일(style.css)에 더하는 것 */
+.infog svg .tm { fill: var(--ink-soft); }
+.infog svg .tbig { font-size: 20px; font-weight: 800; }
+.infog .box { fill: #fff; stroke: rgba(15,21,36,.3); stroke-width: 1.3; }
+.infog .box.hi { fill: #ffe9e3; stroke: var(--brand); }
+.infog .box.dark { fill: var(--ink); stroke: var(--ink); }
+.infog .box.soft { fill: rgba(15,21,36,.05); stroke: none; }
+.infog .arr { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.infog .arrh { fill: var(--ink-soft); }
+.infog .bdot { fill: var(--brand); }
+.infog .gdot { fill: #d6d6d1; }
+.infog .idot { fill: var(--ink); }
+.infog .ring { fill: #fff; stroke: var(--brand); stroke-width: 2; }
+.infog .thick { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .pop { animation: igx-pop .4s ease-out both paused; animation-delay: var(--t, 0s); transform-box: fill-box; transform-origin: center; }
+  .infog .dim { animation: igx-dim .6s ease-out both paused; animation-delay: var(--t, 1.2s); }
+  .infog.on .pop, .infog.on .dim { animation-play-state: running; }
+}
+@keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
+</style>
 </head>
 <body>
 
@@ -66,6 +89,51 @@
       <figcaption>설계가 끝나면 나무를 깎아 실제 배트를 만든다.</figcaption>
     </figure>
 
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">데이터로 배트를 만드는 4단계</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 332" role="img" aria-label="모션 캡처와 포스 플레이트로 몸 재기, 여러 배트로 쳐 보기, CAD 모델링, 나무를 깎아 제작하는 맞춤형 배트 제작 4단계와 스위치 히터의 좌우 배트">
+        <g class="after" style="--t:0.2s">
+        <rect class="box" x="10" y="8" width="250" height="48" rx="10"/>
+        <text x="24" y="29" class="tb">① 몸 재기</text>
+        <text x="24" y="48" class="tm">모션 캡처 · 포스 플레이트</text>
+        <g><path class="arr" d="M135 57 L135.0 63.0"/><path class="arrh" d="M135 69 L131.4 63.0 L138.6 63.0 Z"/></g>
+        </g>
+        <g class="after" style="--t:0.7s">
+        <rect class="box" x="10" y="70" width="250" height="48" rx="10"/>
+        <text x="24" y="91" class="tb">② 여러 배트로 쳐 보기</text>
+        <text x="24" y="110" class="tm">타구 속도·각도를 기록</text>
+        <g><path class="arr" d="M135 119 L135.0 125.0"/><path class="arrh" d="M135 131 L131.4 125.0 L138.6 125.0 Z"/></g>
+        </g>
+        <g class="after" style="--t:1.2s">
+        <rect class="box" x="10" y="132" width="250" height="48" rx="10"/>
+        <text x="24" y="153" class="tb">③ 설계</text>
+        <text x="24" y="172" class="tm">CAD 모델링</text>
+        <g><path class="arr" d="M135 181 L135.0 187.0"/><path class="arrh" d="M135 193 L131.4 187.0 L138.6 187.0 Z"/></g>
+        </g>
+        <g class="after" style="--t:1.7s">
+        <rect class="box hi" x="10" y="194" width="250" height="48" rx="10"/>
+        <text x="24" y="215" class="tbrand">④ 제작</text>
+        <text x="24" y="234" class="tm">나무를 깎아 배트 완성</text>
+        </g>
+        <g class="after" style="--t:2.4s">
+        <rect class="box soft" x="276" y="8" width="114" height="234" rx="10"/>
+        <text x="333" y="34" text-anchor="middle" class="tb">스위치</text>
+        <text x="333" y="53" text-anchor="middle" class="tb">히터라면</text>
+        <rect class="box hi" x="288" y="74" width="90" height="62" rx="8"/>
+        <text x="333" y="100" text-anchor="middle" class="tbrand">왼쪽 타석</text>
+        <text x="333" y="120" text-anchor="middle" class="tm">배트</text>
+        <rect class="box hi" x="288" y="148" width="90" height="62" rx="8"/>
+        <text x="333" y="174" text-anchor="middle" class="tbrand">오른쪽 타석</text>
+        <text x="333" y="194" text-anchor="middle" class="tm">배트</text>
+        <text x="333" y="232" text-anchor="middle" class="tb">따로</text>
+        </g>
+        <text x="10" y="274" class="tb">선수마다 다른 것</text>
+        <text x="10" y="296" class="tm">팔 길이 · 키 · 손목에서 바닥까지의 거리</text>
+        <text x="10" y="318" class="tm">그래서 배트도 선수에게 맞춰 달라진다</text>
+      </svg>
+      <figcaption>본문에 소개된 미국 한 연구소의 맞춤형 배트 제작 과정을 단계로 정리했습니다. 양쪽 타석에 서는 선수는 좌우 스윙이 달라 타석별 배트가 필요했습니다.</figcaption>
+    </figure>
+
     <div class="summary3">
       <span class="s-title">📌 3줄 요약</span>
       <ol>
@@ -108,5 +176,17 @@
 <footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
 
 <script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+</script>
 </body>
 </html>

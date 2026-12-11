@@ -9,6 +9,29 @@
 <meta property="og:description" content="중학생 85%가 참여하는 '부카츠', 오타니를 만든 인성교육과 '블랙 부카츠'의 그늘.">
 <meta property="og:image" content="DOwzurEk_hA_01.jpg">
 <link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 인포그래픽 스타일(style.css)에 더하는 것 */
+.infog svg .tm { fill: var(--ink-soft); }
+.infog svg .tbig { font-size: 20px; font-weight: 800; }
+.infog .box { fill: #fff; stroke: rgba(15,21,36,.3); stroke-width: 1.3; }
+.infog .box.hi { fill: #ffe9e3; stroke: var(--brand); }
+.infog .box.dark { fill: var(--ink); stroke: var(--ink); }
+.infog .box.soft { fill: rgba(15,21,36,.05); stroke: none; }
+.infog .arr { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.infog .arrh { fill: var(--ink-soft); }
+.infog .bdot { fill: var(--brand); }
+.infog .gdot { fill: #d6d6d1; }
+.infog .idot { fill: var(--ink); }
+.infog .ring { fill: #fff; stroke: var(--brand); stroke-width: 2; }
+.infog .thick { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .pop { animation: igx-pop .4s ease-out both paused; animation-delay: var(--t, 0s); transform-box: fill-box; transform-origin: center; }
+  .infog .dim { animation: igx-dim .6s ease-out both paused; animation-delay: var(--t, 1.2s); }
+  .infog.on .pop, .infog.on .dim { animation-play-state: running; }
+}
+@keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
+</style>
 </head>
 <body>
 
@@ -30,6 +53,15 @@
     <h2>부카츠란 무엇인가</h2>
     <p>부카츠는 정규 교육과정 밖에서 이뤄지는 <strong>학교 동아리 활동</strong>으로, 우리나라의 동아리 활동에 해당합니다. 의무는 아니지만 참여율이 놀랍습니다. 일본 <strong>중학생의 약 85%, 고등학생의 약 70%</strong>가 부카츠에 참여합니다. 방과 후 활동이지만 매우 전문적이고, 일주일에 15시간 이상 운영되기도 합니다.</p>
 
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">일본 학생 10명 중 7~8명이 부카츠에</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="bars">
+        <div class="bar-row"><span>중학생</span><div class="bar best" style="--w:68%;--t:0s"><i></i><em>약 85%</em></div></div>
+        <div class="bar-row"><span>고등학생</span><div class="bar" style="--w:56%;--t:0.3s"><i></i><em>약 70%</em></div></div>
+      </div>
+      <figcaption>본문에 나온 일본 학생의 부카츠 참여율입니다. 막대 길이는 두 비율의 크기를 비교할 수 있게 같은 비율로 줄였습니다.</figcaption>
+    </figure>
+
     <figure class="photo wide">
       <img src="photo/02.webp" alt="야구부·검도부·취주악부 등의 부원 모집 포스터가 붙은 학교 게시판" loading="lazy">
       <figcaption>부카츠 부원 모집 포스터가 붙은 학교 게시판.</figcaption>
@@ -45,6 +77,13 @@
 
     <h2>90%는 취미로 시작한다</h2>
     <p>부카츠 학생의 <strong>약 90%는 전문 선수를 목표로 하지 않고</strong> 순수하게 취미로 참여합니다. 나머지 10% 정도가 전문 선수를 목표로 전문 코치의 지도를 받죠. 그런데 취미로 시작한 90% 가운데서도 시드니 올림픽 메달리스트 <em>다나카 마사미</em> 같은 선수가 나옵니다. 그래서 부카츠는 엘리트 체육과 생활 체육이 자연스럽게 하나로 이어진 시스템이라는 평가를 받습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">부카츠 학생 10명 중 9명은 취미로</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="waffle"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i class="lean" style="--i:9"></i></div>
+      <div class="legend"><span><b></b>취미로 참여 약 90%</span><span><b class="lean"></b>전문 선수를 목표 약 10%</span></div>
+      <figcaption>한 칸이 부카츠 학생의 약 10%입니다. 취미로 시작한 90% 가운데서도 올림픽 메달리스트가 나왔습니다.</figcaption>
+    </figure>
 
     <figure class="photo wide">
       <img src="photo/04.webp" alt="학교 체육관에서 농구를 하는 일본 중학생들" loading="lazy">
@@ -84,6 +123,29 @@
     </figure>
 
     <p>이 움직임은 이제 본격적인 제도 개혁이 되었습니다. 일본 문부과학성과 스포츠청은 2023~2025년을 ‘개혁 추진 기간’으로 정하고 부카츠를 지역으로 옮기는 일을 시작했습니다. 이어 2025년 12월 새 가이드라인을 내고, <strong>2026년도부터 6년을 ‘개혁 실행 기간’</strong>으로 정했습니다. 이 기간 안에 <strong>공립 중학교의 휴일 부활동을 원칙적으로 모두 지역 클럽으로 옮기는 것</strong>이 목표입니다. 하지만 활동을 맡을 단체를 마련하는 일, 활동 장소까지 오가는 일, 학생 안전을 지키는 일 같은 과제도 함께 지적되고 있습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">블랙 부카츠를 줄이기 위한 개혁 일정</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 188" role="img" aria-label="2023~2025년 개혁 추진 기간, 2025년 12월 새 가이드라인, 2026년도부터 6년의 개혁 실행 기간으로 이어지는 일본 부카츠 개혁 일정">
+        <g class="after" style="--t:0.2s"><rect class="box soft" x="20" y="40" width="120" height="34" rx="4"/>
+        <text x="28" y="62" class="tb">개혁 추진 기간</text>
+        </g>
+        <g class="after" style="--t:1.2s"><rect class="box hi" x="140" y="40" width="240" height="34" rx="4"/>
+        <text x="150" y="62" class="tbrand">개혁 실행 기간 6년</text>
+        </g>
+        <g class="after" style="--t:0.8s"><path class="arr" d="M137 30 L137 40"/>
+        <text x="137" y="22" text-anchor="middle" class="tm">2025년 12월 새 가이드라인</text>
+        </g>
+        <text x="20" y="96" class="tm">2023</text>
+        <text x="140" y="96" class="tm">2026</text>
+        <g class="after" style="--t:2s">
+        <rect class="box" x="10" y="118" width="380" height="60" rx="10"/>
+        <text x="200" y="143" text-anchor="middle">목표: 공립 중학교의 휴일 부활동을</text>
+        <text x="200" y="164" text-anchor="middle" class="tb">원칙적으로 모두 지역 클럽으로</text>
+        </g>
+      </svg>
+      <figcaption>일본 문부과학성과 스포츠청이 정한 일정입니다. 맡을 단체, 오가는 길, 학생 안전 같은 과제도 함께 지적됩니다.</figcaption>
+    </figure>
 
     <h2>대한민국의 학교스포츠클럽</h2>
     <p>우리나라의 학교스포츠클럽도 만만치 않습니다. 2012년 <strong>학교체육진흥법</strong>이 제정되면서 학교스포츠클럽은 법적 근거를 바탕으로 발전하기 시작했습니다. 많은 체육 전문가와 현장 체육 교사들의 헌신과 연구, 교육 당국의 정책 덕분에 다양한 성과를 만들어 내고 있습니다. 지금 학교스포츠클럽 현장에서도 부카츠만큼 열정적이고 뛰어난 학생들을 흔히 볼 수 있습니다.</p>
@@ -150,5 +212,17 @@
 <footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
 
 <script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+</script>
 </body>
 </html>
