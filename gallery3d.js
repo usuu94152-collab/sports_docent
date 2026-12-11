@@ -15,9 +15,9 @@ const GAP = 0.12;        // 액자가 벽에서 떠 있는 거리
 const DIR = 1;           // 걷는 방향: 작품 벽이 오른쪽, 앞으로 갈수록 작품이 왼쪽 안쪽으로 멀어진다
 const AHEAD = THREE.MathUtils.degToRad(32);  // 복도 앞쪽을 바라볼 때의 각도
 const R_AHEAD = 15;                           // 그 점의 반지름(바깥 벽 가까이)
-// 왼쪽(안쪽) 벽 앞에 세운 섹션 안내판: 폭·높이(m), 중심 높이, 반지름, 섹션 자리 기준 각도,
-// 다가오는 사람 쪽으로 비스듬히 돌린 각도(멀리서도 읽히게)
-const SEC = { w: 2.0, h: 2.8, y: 1.6, r: 12.0, off: THREE.MathUtils.degToRad(-9), face: THREE.MathUtils.degToRad(40) };
+// 왼쪽(안쪽) 벽에 붙인 섹션 안내판: 폭·높이(m), 중심 높이,
+// 섹션 자리에 섰을 때 몇 도 앞 벽에 걸릴지(볼록한 벽이라 가까이 있어야 읽힌다)
+const SEC = { w: 2.0, h: 2.8, y: 1.6, ahead: THREE.MathUtils.degToRad(14) };
 // 걸음: 최고 속도(칸/초)·가속(칸/초²)·멈출 때 감속, 보폭(m), 눈높이 흔들림(m)
 const WALK = { v: 1.4, a: 5, b: 3 };
 const STRIDE = 1.3;
@@ -122,7 +122,7 @@ function plaqueTexture(item, reuse) {
   return c;
 }
 
-// 왼쪽 벽 앞 섹션 안내판(세로형)
+// 왼쪽 벽 섹션 안내판(세로형)
 const SECTEX = { w: 800, h: 1120 };
 function sectionTexture(slot, total, list, reuse) {
   const [c, g] = reuse ? [reuse, reuse.getContext('2d')] : makeCanvas(SECTEX.w, SECTEX.h);
@@ -314,25 +314,20 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     slot.group = g;
 
     if (slot.type === 'sign') {
-      // 섹션 안내판은 왼쪽(안쪽) 벽 앞에 세우고, 다가오는 사람을 향해 비스듬히 돌려 둔다.
-      // 오른쪽 벽의 그 자리는 비워 섹션 사이 쉼표로 둔다
+      // 섹션 안내판은 왼쪽(안쪽) 벽에 붙인다. 오른쪽 벽의 그 자리는 비워 섹션 사이 쉼표로 둔다.
+      // 벽 위 위치는 화면 비율(카메라가 서는 자리)에 따라 resize에서 정한다
       const list = arts.filter((a) => a.cat === slot.cat).map((a) => a.item);
-      const a = th + SEC.off * DIR;
-      const pos = new THREE.Vector3(SEC.r * Math.sin(a), SEC.y, SEC.r * Math.cos(a));
-      const back = new THREE.Vector3(-DIR * Math.cos(a), 0, DIR * Math.sin(a));   // 걷는 방향의 반대
-      const out = new THREE.Vector3(Math.sin(a), 0, Math.cos(a));                 // 복도 바깥쪽
-      const face = back.multiplyScalar(Math.cos(SEC.face)).add(out.multiplyScalar(Math.sin(SEC.face)));
-      const panel = new THREE.Mesh(new THREE.BoxGeometry(SEC.w, SEC.h, 0.06), [
+      const sg = new THREE.Group();
+      const shadow = new THREE.Mesh(unitPlane, shadowMat); shadow.renderOrder = 2;
+      shadow.scale.set(SEC.w + 0.45, SEC.h + 0.45, 1); shadow.position.set(0.04, -0.08, 0);
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(SEC.w, SEC.h, 0.04), [
         frameMat, frameMat, frameMat, frameMat,
         new THREE.MeshBasicMaterial({ map: textTex((cnv) => sectionTexture(slot, sections, list, cnv)) }), frameMat,
       ]);
-      panel.position.copy(pos);
-      panel.lookAt(pos.clone().add(face));
-      const shadow = new THREE.Mesh(unitPlane, shadowMat); shadow.renderOrder = 2;
-      shadow.scale.set(SEC.w + 0.6, 0.9, 1);
-      shadow.rotation.set(-Math.PI / 2, Math.atan2(face.x, face.z), 0, 'YXZ');
-      shadow.position.set(pos.x, 0.01, pos.z);
-      scene.add(panel, shadow);
+      panel.position.z = 0.05;
+      sg.add(shadow, panel);
+      scene.add(sg);
+      slot.secGroup = sg;
       return;
     }
 
@@ -409,8 +404,8 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     // 복도 뒤쪽에서 앞을 바라본다: 오른쪽 벽의 지금 작품과 왼쪽 벽의 섹션 글씨 사이를 겨눈다
     // (고개를 돌리지 않고 늘 같은 방향을 보므로, 벽이 아니라 내가 걷는 것처럼 보인다)
     frameP.set(R_OUT * Math.sin(th), ART_Y - 0.1, R_OUT * Math.cos(th));
-    const ith = th + SEC.off * DIR;
-    aheadP.set(SEC.r * Math.sin(ith), SEC.y, SEC.r * Math.cos(ith));
+    const ith = phi + SEC.ahead * DIR;
+    aheadP.set(R_IN * Math.sin(ith), SEC.y, R_IN * Math.cos(ith));
     const yawF = Math.atan2(DIR * Math.cos(phi), -DIR * Math.sin(phi));
     const rel = (p) => mod(Math.atan2(p.x - walkPos.x, p.z - walkPos.z) - yawF + Math.PI, TAU) - Math.PI;
     const yaw = yawF + rel(frameP) * (1 - mix) + rel(aheadP) * mix;
@@ -443,8 +438,15 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     // t: 0(세로 휴대폰) ~ 1(넓은 모니터)
     const t = Math.min(1, Math.max(0, (camera.aspect - 0.6) / 1.1));
     camR = 13.5;              // 복도 가운데쯤에 선다
-    lead = deg(38 - 16 * t);  // 지금 작품보다 몇 걸음 뒤에 선다(세로 화면은 더 뒤에서)
-    mix = 0.5;                // 오른쪽 작품과 왼쪽 섹션 안내판의 한가운데를 본다
+    lead = deg(30 - 8 * t);   // 지금 작품보다 몇 걸음 뒤에 선다(세로 화면은 더 뒤에서)
+    mix = 0.64 - 0.14 * t;    // 오른쪽 작품과 왼쪽 섹션 안내판 사이를 본다(세로 화면은 안내판 쪽으로 조금 더)
+    // 섹션 안내판: 섹션 자리에 섰을 때 조금 앞 왼쪽 벽에 오도록 다시 건다
+    slots.forEach((g) => {
+      if (!g.secGroup) return;
+      const a = g.theta - lead * DIR + SEC.ahead * DIR, r = R_IN + 0.02;
+      g.secGroup.position.set(r * Math.sin(a), SEC.y, r * Math.cos(a));
+      g.secGroup.lookAt(2 * r * Math.sin(a), SEC.y, 2 * r * Math.cos(a));   // +Z가 복도 쪽을 향한다
+    });
     camera.updateProjectionMatrix();
     dirty = true;
   }
