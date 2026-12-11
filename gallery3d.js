@@ -392,14 +392,14 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
   let shift = { x: 0, y: 0 };
   // 화면 비율에 따라 정한다(resize): 세로 화면은 조금 더 뒤에서, 더 넓은 화각으로 본다
   let camR = 13.5, lead = deg(22), mix = 0.5;
-  let vel = 0, travel = 0, gait = 0, lastStep = 0;
+  let vel = 0, travel = 0, gait = 0, lastStep = 0, hiddenLabel = null;
   const frameP = new THREE.Vector3(), aheadP = new THREE.Vector3();
 
   function walkPose(sv) {
     const th = sv * STEP;
     const phi = th - lead * DIR;
     // 걸음마다 눈높이가 살짝 내려앉는다(발이 닿는 순간이 가장 낮다)
-    const bob = -BOB * gait * (1 + Math.cos((TAU * travel) / STRIDE)) / 2;
+    const bob = reduceMotion ? 0 : -BOB * gait * (1 + Math.cos((TAU * travel) / STRIDE)) / 2;
     walkPos.set(camR * Math.sin(phi), EYE_Y + bob, camR * Math.cos(phi));
     // 복도 뒤쪽에서 앞을 바라본다: 오른쪽 벽의 지금 작품과 왼쪽 벽의 섹션 글씨 사이를 겨눈다
     // (고개를 돌리지 않고 늘 같은 방향을 보므로, 벽이 아니라 내가 걷는 것처럼 보인다)
@@ -415,11 +415,12 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
   function focusPose(slot) {
     const lay = layout();
     const { w, h } = slot.size;
+    // 액자 앞에서는 명패가 정보 패널과 겹치므로 명패를 숨기고(update), 그림만 크게 채운다
     const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const dist = Math.max(
-      (h * lay.vh) / (0.84 * lay.availH * 2 * tanH),
-      (w * lay.vh) / (0.88 * lay.availW * 2 * tanH),
-      2.2
+      (h * lay.vh) / (0.94 * lay.availH * 2 * tanH),
+      (w * lay.vh) / (0.94 * lay.availW * 2 * tanH),
+      1.6
     );
     const rF = R_OUT - GAP - 0.1;
     const rC = Math.max(R_IN + 0.6, rF - dist);
@@ -604,30 +605,35 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     return audio;
   }
   function footstep(strength = 1) {
-    if (!soundOn || !audio || audio.state !== 'running') return;
+    if (!soundOn || !audio) return;
+    if (audio.state !== 'running') { audio.resume(); return; }
     const t = audio.currentTime + 0.005;
-    const vol = (0.16 + Math.random() * 0.05) * Math.min(1, 0.55 + strength * 0.45);
+    // 노트북 스피커로도 들리게: 낮은 울림 대신 중음역의 '또각' 소리를 중심으로
+    const vol = (0.5 + Math.random() * 0.1) * Math.min(1, 0.6 + strength * 0.4);
     foot = 1 - foot;
     const out = audio.createGain(); out.gain.value = vol;
     let dest = audio.destination;
-    if (audio.createStereoPanner) { const pan = audio.createStereoPanner(); pan.pan.value = foot ? 0.12 : -0.12; pan.connect(dest); dest = pan; }
+    if (audio.createStereoPanner) { const pan = audio.createStereoPanner(); pan.pan.value = foot ? 0.15 : -0.15; pan.connect(dest); dest = pan; }
     out.connect(dest);
-    // 뒤꿈치가 닿는 낮은 소리
+    // 뒤꿈치: 짧게 떨어지는 음(220→110Hz)
     const o = audio.createOscillator(), og = audio.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.09);
-    og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.9, t + 0.006); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
-    o.connect(og).connect(out); o.start(t); o.stop(t + 0.13);
-    // 바닥을 스치는 짧은 소리
-    const n = audio.createBufferSource(); n.buffer = noise; n.playbackRate.value = 0.85 + Math.random() * 0.3;
-    const bp = audio.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900 + Math.random() * 500; bp.Q.value = 0.9;
+    o.type = 'triangle'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(110, t + 0.06);
+    og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.8, t + 0.004); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    o.connect(og).connect(out); o.start(t); o.stop(t + 0.1);
+    // 딱딱한 바닥에 닿는 소리: 1.5~2.5kHz 잡음
+    const n = audio.createBufferSource(); n.buffer = noise; n.playbackRate.value = 0.9 + Math.random() * 0.2;
+    const bp = audio.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500 + Math.random() * 1000; bp.Q.value = 1.2;
     const ng = audio.createGain();
-    ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(0.7, t + 0.004); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-    n.connect(bp).connect(ng).connect(out); n.start(t); n.stop(t + 0.09);
+    ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(1.0, t + 0.003); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+    n.connect(bp).connect(ng).connect(out); n.start(t); n.stop(t + 0.1);
+    footstep.count = (footstep.count || 0) + 1;
   }
   function setSound(on) {
     soundOn = !!on;
-    if (soundOn && initAudio()) setTimeout(() => footstep(1), 30);
-    else if (!soundOn && audio && audio.state === 'running') audio.suspend();
+    if (soundOn && initAudio()) {
+      // 켜자마자 한 번 들려준다(브라우저가 소리를 켜는 데 걸리는 시간을 기다린 뒤)
+      Promise.resolve(audio.resume()).then(() => footstep(1)).catch(() => {});
+    } else if (!soundOn && audio && audio.state === 'running') audio.suspend();
     return soundOn;
   }
 
@@ -640,9 +646,9 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     }
     const prev = s;
     const diff = sTarget - s;
-    if (dragging || reduceMotion) {
-      // 손가락을 따라가거나(드래그) 움직임 줄이기 설정일 때는 예전처럼 바로 따라간다
-      if (Math.abs(diff) > 0.0005) s += diff * (1 - Math.exp(-dt * (dragging ? 14 : 6.5)));
+    if (dragging) {
+      // 손가락을 따라갈 때는 바로 따라간다
+      if (Math.abs(diff) > 0.0005) s += diff * (1 - Math.exp(-dt * 14));
       else s = sTarget;
       vel = dt > 0 ? (s - prev) / dt : 0;
     } else if (Math.abs(diff) < 0.0008 && Math.abs(vel) < 0.05) {
@@ -659,9 +665,10 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     if (s !== prev) moving = true;
     // 걸음 리듬: 지나온 거리로 발걸음을 센다
     travel += Math.abs(s - prev) * Math.abs(STEP) * camR;
-    const gTarget = reduceMotion ? 0 : Math.min(1, Math.abs(vel) / 0.9);
-    gait += (gTarget - gait) * (1 - Math.exp(-dt * 6));
-    if (gait < 0.002 && gTarget === 0) gait = 0; else moving = true;
+    // 걷는 세기(0~1): 발소리 크기에 쓰고, 눈높이 흔들림은 '동작 줄이기' 설정이면 끈다
+    const pace = Math.min(1, Math.abs(vel) / 0.9);
+    gait += (pace - gait) * (1 - Math.exp(-dt * 6));
+    if (gait < 0.002 && pace === 0) gait = 0; else moving = true;
     const stepNo = Math.floor(travel / STRIDE + 0.5);
     if (stepNo !== lastStep) { lastStep = stepNo; if (gait > 0.3) footstep(gait); }
 
@@ -674,6 +681,13 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
 
     walkPose(s);
     const e = ease(k);
+    // 액자 앞에 가까이 가면 그 작품의 명패는 숨긴다(오른쪽 정보 패널과 같은 내용)
+    const hide = focusSlot && e > 0.5 ? focusSlot : null;
+    if (hiddenLabel !== hide) {
+      if (hiddenLabel) hiddenLabel.label.visible = true;
+      if (hide) hide.label.visible = false;
+      hiddenLabel = hide;
+    }
     if (focusSlot && e > 0) {
       focusPose(focusSlot);
       polarLerp(walkPos, focPos, e, camera.position);
@@ -739,7 +753,7 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     cancelAnimationFrame(raf);
   }
   resume();
-  if (/[?&]debug/.test(location.search)) window.__sd = { scene, camera, renderer, THREE, render: () => { dirty = true; } };
+  if (/[?&]debug/.test(location.search)) window.__sd = { scene, camera, renderer, THREE, render: () => { dirty = true; }, get audio() { return audio; }, get steps() { return footstep.count || 0; } };
 
   return {
     pause, resume,
