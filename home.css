@@ -119,6 +119,14 @@ html.gv-walked .gv-hint { opacity: .35; }
   transition: background .2s, border-color .2s, color .2s; font-family: inherit;
 }
 .gv-arrow:hover { background: var(--gv-ink); color: #fff; border-color: var(--gv-ink); }
+.gv-sound {
+  height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(20,20,20,.3);
+  background: transparent; color: var(--gv-ink); cursor: pointer; font-family: var(--gv-mono);
+  font-size: .66rem; letter-spacing: .12em; transition: background .2s, border-color .2s, color .2s;
+}
+.gv-sound .ico { font-size: .85rem; letter-spacing: 0; margin-right: 2px; }
+.gv-sound:hover { border-color: var(--gv-ink); }
+.gv-sound[aria-pressed="true"] { background: var(--gv-ink); color: #fff; border-color: var(--gv-ink); }
 
 /* 작품 위에 마우스를 올리면 따라다니는 작은 알약 */
 .gv-look {
@@ -295,6 +303,9 @@ html.is-list body { background: var(--gv-bg); color: var(--gv-ink); }
   html.gv-walked .gv-hint { opacity: 0; }
   .gv-arrows { justify-content: space-between; }
   .gv-arrow { pointer-events: auto; width: 48px; height: 48px; }
+  .gv-sound { pointer-events: auto; position: absolute; right: 0; bottom: 60px; width: 48px; height: 48px; padding: 0; background: rgba(255,255,255,.6); }
+  .gv-sound .lbl { display: none; }
+  .gv-sound .ico { margin: 0; font-size: 1rem; }
 
   #listView .hero { padding: 44px 18px 28px; }
   .lv-sec + .lv-sec { margin-top: 52px; }

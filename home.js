@@ -271,6 +271,13 @@ $('gvEnter').addEventListener('click', () => {
   if (curCat) location.hash = `list/${curCat}`;
 });
 $('gvPrev').addEventListener('click', () => gallery && gallery.step(-1));
+$('gvSound').addEventListener('click', (e) => {
+  if (!gallery || !gallery.setSound) return;
+  const on = gallery.setSound(!gallery.sound);   // 소리는 이 클릭(사용자 동작) 안에서 켜야 브라우저가 허락한다
+  const btn = e.currentTarget;
+  btn.setAttribute('aria-pressed', String(on));
+  btn.querySelector('.ico').textContent = on ? '🔊' : '🔇';
+});
 $('gvNext').addEventListener('click', () => gallery && gallery.step(1));
 $('gvPPrev').addEventListener('click', () => gallery && gallery.step(-1));
 $('gvPNext').addEventListener('click', () => gallery && gallery.step(1));

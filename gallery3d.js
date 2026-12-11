@@ -15,6 +15,13 @@ const GAP = 0.12;        // 액자가 벽에서 떠 있는 거리
 const DIR = 1;           // 걷는 방향: 작품 벽이 오른쪽, 앞으로 갈수록 작품이 왼쪽 안쪽으로 멀어진다
 const AHEAD = THREE.MathUtils.degToRad(32);  // 복도 앞쪽을 바라볼 때의 각도
 const R_AHEAD = 15;                           // 그 점의 반지름(바깥 벽 가까이)
+// 왼쪽(안쪽) 벽 앞에 세운 섹션 안내판: 폭·높이(m), 중심 높이, 반지름, 섹션 자리 기준 각도,
+// 다가오는 사람 쪽으로 비스듬히 돌린 각도(멀리서도 읽히게)
+const SEC = { w: 2.0, h: 2.8, y: 1.6, r: 12.0, off: THREE.MathUtils.degToRad(-9), face: THREE.MathUtils.degToRad(40) };
+// 걸음: 최고 속도(칸/초)·가속(칸/초²)·멈출 때 감속, 보폭(m), 눈높이 흔들림(m)
+const WALK = { v: 1.4, a: 5, b: 3 };
+const STRIDE = 1.3;
+const BOB = 0.035;
 const deg = THREE.MathUtils.degToRad;
 
 // 색: 기본은 화이트. 주소에 ?bg=beige 를 붙이면 베이지 톤으로 비교해 볼 수 있다
@@ -27,6 +34,7 @@ const PALETTES = {
     ceiling: '#e9e9e6', base: '#e4e4e0',
     arch: '#ffffff', frame: '#d4d4cf', placeholder: '#e6e6e2', plaque: '#ececea', panel: '#e9e9e6',
     ink: '#141414', soft: '#7a7a75', brand: '#ff5a3c',
+    seam: '#c3c3be', lamp: '#fbfbf9',
   },
   beige: {
     bg: '#e9e3d8',
@@ -36,6 +44,7 @@ const PALETTES = {
     ceiling: '#e6e0d5', base: '#d9d1c3',
     arch: '#fffdf8', frame: '#cfc6b8', placeholder: '#ddd5c8', plaque: '#e8e1d5', panel: '#e6dfd3',
     ink: '#14161c', soft: '#857c6e', brand: '#ff5a3c',
+    seam: '#c7bdae', lamp: '#fffdf8',
   },
 };
 const C = PALETTES[document.documentElement.getAttribute('data-gv')] || PALETTES.white;
@@ -113,22 +122,31 @@ function plaqueTexture(item, reuse) {
   return c;
 }
 
-// 컬렉션 경계의 큰 안내판
-const PANEL = { w: 768, h: 960 };
-function signTexture(slot, total, reuse) {
-  const [c, g] = reuse ? [reuse, reuse.getContext('2d')] : makeCanvas(PANEL.w, PANEL.h);
-  const p = 76;
-  g.fillStyle = C.panel; g.fillRect(0, 0, PANEL.w, PANEL.h);
-  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-  g.fillStyle = C.soft; g.font = `700 28px ${FONT}`;
-  spaced(g, `SECTION ${String(slot.section).padStart(2, '0')} / ${String(total).padStart(2, '0')}`, p, p + 40, 7);
-  g.fillStyle = C.brand; g.fillRect(p, p + 76, 64, 7);
-  g.fillStyle = C.ink; fitFont(g, slot.cat, 900, 168, PANEL.w - p * 2);
-  g.fillText(slot.cat, p - 6, 400);
-  g.fillStyle = C.soft; g.font = `500 30px ${FONT}`;
-  g.fillText('스포츠 도슨트 상설전', p, 462);
-  g.fillStyle = C.ink; g.font = `700 40px ${FONT}`;
-  spaced(g, `${slot.count} TOPICS`, p, PANEL.h - p, 10);
+// 왼쪽 벽 앞 섹션 안내판(세로형)
+const SECTEX = { w: 800, h: 1120 };
+function sectionTexture(slot, total, list, reuse) {
+  const [c, g] = reuse ? [reuse, reuse.getContext('2d')] : makeCanvas(SECTEX.w, SECTEX.h);
+  const p = 64, no = String(slot.section).padStart(2, '0'), maxW = SECTEX.w - p * 2;
+  g.fillStyle = C.panel; g.fillRect(0, 0, SECTEX.w, SECTEX.h);
+  g.textBaseline = 'alphabetic';
+  // 아래에 크게 깔리는 섹션 번호
+  g.textAlign = 'right'; g.font = `900 420px ${FONT}`;
+  g.fillStyle = C.ink; g.globalAlpha = 0.06; g.fillText(no, SECTEX.w - 30, SECTEX.h - 50); g.globalAlpha = 1;
+  g.textAlign = 'left';
+  g.fillStyle = C.soft; g.font = `700 30px ${FONT}`;
+  spaced(g, `SECTION ${no} / ${String(total).padStart(2, '0')}`, p, p + 50, 7);
+  g.fillStyle = C.brand; g.fillRect(p, p + 84, 64, 7);
+  g.fillStyle = C.ink; fitFont(g, slot.cat, 900, 170, maxW);
+  g.fillText(slot.cat, p - 6, 370);
+  g.fillStyle = C.soft; g.font = `500 32px ${FONT}`;
+  g.fillText(`스포츠 도슨트 상설전 · ${slot.count} TOPICS`, p, 440);
+  list.slice(0, 6).forEach((item, i) => {
+    const y = 545 + i * 56;
+    g.fillStyle = C.brand; g.font = `700 28px ${FONT}`;
+    g.fillText(item.num, p, y);
+    g.fillStyle = C.ink; fitFont(g, item.title, 600, 32, maxW - 60);
+    g.fillText(item.title, p + 60, y);
+  });
   return c;
 }
 
@@ -239,6 +257,43 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
   const baseIn = new THREE.Mesh(new THREE.CylinderGeometry(R_IN + 0.01, R_IN + 0.01, 0.14, 180, 1, true), new THREE.MeshBasicMaterial({ color: C.base }));
   baseIn.position.y = 0.07; scene.add(baseIn);
 
+  /* ----- 걷는 느낌을 주는 반복 무늬: 바닥 이음매·천장 조명 ----- */
+  {
+    const seams = [], lamps = [];
+    const quad = (out, a, b, c2, d) => out.push(...a, ...b, ...c2, ...a, ...c2, ...d);
+    const P = (r, th, y) => [r * Math.sin(th), y, r * Math.cos(th)];
+    const rows = [R_IN, 12.25, 13.5, 14.75, R_OUT], fy = 0.006, hw = 0.014;
+    // 줄눈(동심원)
+    for (let i = 1; i < rows.length - 1; i++) {
+      const r = rows[i], n = 240;
+      for (let j = 0; j < n; j++) {
+        const a = (j / n) * TAU, b = ((j + 1) / n) * TAU;
+        quad(seams, P(r - hw, a, fy), P(r + hw, a, fy), P(r + hw, b, fy), P(r - hw, b, fy));
+      }
+    }
+    // 줄눈(가로): 줄마다 반 칸씩 엇갈리게
+    const M = 64;
+    for (let i = 0; i < rows.length - 1; i++) {
+      for (let j = 0; j < M; j++) {
+        const th = ((j + (i % 2) * 0.5) / M) * TAU, r0 = rows[i], r1 = rows[i + 1];
+        const d = hw / ((r0 + r1) / 2);
+        quad(seams, P(r0, th - d, fy), P(r1, th - d, fy), P(r1, th + d, fy), P(r0, th + d, fy));
+      }
+    }
+    // 천장 조명: 복도를 따라 일정한 간격
+    const L = 30, half = 0.8 / 13.5, ly = WALL_H - 0.01;
+    for (let j = 0; j < L; j++) {
+      const th = ((j + 0.5) / L) * TAU;
+      quad(lamps, P(13.3, th - half, ly), P(13.7, th - half, ly), P(13.7, th + half, ly), P(13.3, th + half, ly));
+    }
+    const mk = (arr, color) => {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+      return new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
+    };
+    scene.add(mk(seams, C.seam), mk(lamps, C.lamp));
+  }
+
   /* ----- 공용 재료 ----- */
   const unitPlane = new THREE.PlaneGeometry(1, 1);
   const unitBox = new THREE.BoxGeometry(1, 1, 0.04);
@@ -259,16 +314,25 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     slot.group = g;
 
     if (slot.type === 'sign') {
-      const sw = 1.95, sh = sw * PANEL.h / PANEL.w, sy = ART_Y + 0.25;
-      const shadow = new THREE.Mesh(unitPlane, shadowMat); shadow.renderOrder = 2;
-      shadow.scale.set(sw + 0.5, sh + 0.5, 1); shadow.position.set(0.04, sy - 0.08, 0);
-      const sign = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 0.04), [
+      // 섹션 안내판은 왼쪽(안쪽) 벽 앞에 세우고, 다가오는 사람을 향해 비스듬히 돌려 둔다.
+      // 오른쪽 벽의 그 자리는 비워 섹션 사이 쉼표로 둔다
+      const list = arts.filter((a) => a.cat === slot.cat).map((a) => a.item);
+      const a = th + SEC.off * DIR;
+      const pos = new THREE.Vector3(SEC.r * Math.sin(a), SEC.y, SEC.r * Math.cos(a));
+      const back = new THREE.Vector3(-DIR * Math.cos(a), 0, DIR * Math.sin(a));   // 걷는 방향의 반대
+      const out = new THREE.Vector3(Math.sin(a), 0, Math.cos(a));                 // 복도 바깥쪽
+      const face = back.multiplyScalar(Math.cos(SEC.face)).add(out.multiplyScalar(Math.sin(SEC.face)));
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(SEC.w, SEC.h, 0.06), [
         frameMat, frameMat, frameMat, frameMat,
-        new THREE.MeshBasicMaterial({ map: textTex((cnv) => signTexture(slot, sections, cnv)) }), frameMat,
+        new THREE.MeshBasicMaterial({ map: textTex((cnv) => sectionTexture(slot, sections, list, cnv)) }), frameMat,
       ]);
-      sign.scale.set(sw, sh, 1); sign.position.set(0, sy, 0.05);
-      g.add(shadow, sign);
-      slot.size = { w: sw, h: sh };
+      panel.position.copy(pos);
+      panel.lookAt(pos.clone().add(face));
+      const shadow = new THREE.Mesh(unitPlane, shadowMat); shadow.renderOrder = 2;
+      shadow.scale.set(SEC.w + 0.6, 0.9, 1);
+      shadow.rotation.set(-Math.PI / 2, Math.atan2(face.x, face.z), 0, 'YXZ');
+      shadow.position.set(pos.x, 0.01, pos.z);
+      scene.add(panel, shadow);
       return;
     }
 
@@ -294,7 +358,7 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
   if (document.fonts && document.fonts.load) {
     // 명패·안내판에 쓰는 글자만 모아 그 조각만 받는다
     const text = slots.map((s) => (s.type === 'sign'
-      ? `${s.cat} SECTION 0123456789/ TOPICS 스포츠 도슨트 상설전`
+      ? `${s.cat} SECTION 0123456789/ TOPICS 스포츠 도슨트 상설전 ·`
       : `${s.item.num} ${s.item.cats.join(' / ')} · ${s.item.title} ${s.item.date} NO.`)).join(' ');
     document.fonts.load(`700 40px "Pretendard Variable"`, text)
       .then(() => { redraws.forEach((fn) => fn()); dirty = true; })
@@ -331,18 +395,27 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
   const focPos = new THREE.Vector3(), focTgt = new THREE.Vector3();
   const tmp = new THREE.Vector3();
   let shift = { x: 0, y: 0 };
-  // 화면 비율에 따라 정한다(resize): 넓은 화면은 복도를 따라 멀리, 세로 화면은 지금 작품을 정면에 가깝게
-  let camR = 13, lead = deg(16), along = 0.7;
+  // 화면 비율에 따라 정한다(resize): 세로 화면은 조금 더 뒤에서, 더 넓은 화각으로 본다
+  let camR = 13.5, lead = deg(22), mix = 0.5;
+  let vel = 0, travel = 0, gait = 0, lastStep = 0;
   const frameP = new THREE.Vector3(), aheadP = new THREE.Vector3();
 
   function walkPose(sv) {
     const th = sv * STEP;
     const phi = th - lead * DIR;
-    walkPos.set(camR * Math.sin(phi), EYE_Y, camR * Math.cos(phi));
+    // 걸음마다 눈높이가 살짝 내려앉는다(발이 닿는 순간이 가장 낮다)
+    const bob = -BOB * gait * (1 + Math.cos((TAU * travel) / STRIDE)) / 2;
+    walkPos.set(camR * Math.sin(phi), EYE_Y + bob, camR * Math.cos(phi));
+    // 복도 뒤쪽에서 앞을 바라본다: 오른쪽 벽의 지금 작품과 왼쪽 벽의 섹션 글씨 사이를 겨눈다
+    // (고개를 돌리지 않고 늘 같은 방향을 보므로, 벽이 아니라 내가 걷는 것처럼 보인다)
     frameP.set(R_OUT * Math.sin(th), ART_Y - 0.1, R_OUT * Math.cos(th));
-    const ath = phi + AHEAD * DIR;
-    aheadP.set(R_AHEAD * Math.sin(ath), ART_Y - 0.1, R_AHEAD * Math.cos(ath));
-    walkTgt.lerpVectors(frameP, aheadP, along);
+    const ith = th + SEC.off * DIR;
+    aheadP.set(SEC.r * Math.sin(ith), SEC.y, SEC.r * Math.cos(ith));
+    const yawF = Math.atan2(DIR * Math.cos(phi), -DIR * Math.sin(phi));
+    const rel = (p) => mod(Math.atan2(p.x - walkPos.x, p.z - walkPos.z) - yawF + Math.PI, TAU) - Math.PI;
+    const yaw = yawF + rel(frameP) * (1 - mix) + rel(aheadP) * mix;
+    const dist = 8;
+    walkTgt.set(walkPos.x + Math.sin(yaw) * dist, ART_Y - 0.15, walkPos.z + Math.cos(yaw) * dist);
   }
   function focusPose(slot) {
     const lay = layout();
@@ -366,12 +439,12 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = camera.aspect < 0.8 ? 70 : camera.aspect < 1.25 ? 60 : 56;
+    camera.fov = camera.aspect < 0.8 ? 88 : camera.aspect < 1.25 ? 70 : 60;
     // t: 0(세로 휴대폰) ~ 1(넓은 모니터)
     const t = Math.min(1, Math.max(0, (camera.aspect - 0.6) / 1.1));
-    camR = 13;
-    lead = deg(4 + 12 * t);
-    along = 0.7 * t;
+    camR = 13.5;              // 복도 가운데쯤에 선다
+    lead = deg(38 - 16 * t);  // 지금 작품보다 몇 걸음 뒤에 선다(세로 화면은 더 뒤에서)
+    mix = 0.5;                // 오른쪽 작품과 왼쪽 섹션 안내판의 한가운데를 본다
     camera.updateProjectionMatrix();
     dirty = true;
   }
@@ -514,6 +587,48 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     on.focus && on.focus(null);
   }
 
+  /* ----- 발소리: 파일 없이 브라우저에서 합성한다(기본은 꺼짐) ----- */
+  let audio = null, noise = null, soundOn = false, foot = 0;
+  function initAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audio) {
+      audio = new AC();
+      noise = audio.createBuffer(1, Math.floor(audio.sampleRate * 0.25), audio.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (audio.state === 'suspended') audio.resume();
+    return audio;
+  }
+  function footstep(strength = 1) {
+    if (!soundOn || !audio || audio.state !== 'running') return;
+    const t = audio.currentTime + 0.005;
+    const vol = (0.16 + Math.random() * 0.05) * Math.min(1, 0.55 + strength * 0.45);
+    foot = 1 - foot;
+    const out = audio.createGain(); out.gain.value = vol;
+    let dest = audio.destination;
+    if (audio.createStereoPanner) { const pan = audio.createStereoPanner(); pan.pan.value = foot ? 0.12 : -0.12; pan.connect(dest); dest = pan; }
+    out.connect(dest);
+    // 뒤꿈치가 닿는 낮은 소리
+    const o = audio.createOscillator(), og = audio.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.09);
+    og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.9, t + 0.006); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+    o.connect(og).connect(out); o.start(t); o.stop(t + 0.13);
+    // 바닥을 스치는 짧은 소리
+    const n = audio.createBufferSource(); n.buffer = noise; n.playbackRate.value = 0.85 + Math.random() * 0.3;
+    const bp = audio.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900 + Math.random() * 500; bp.Q.value = 0.9;
+    const ng = audio.createGain();
+    ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(0.7, t + 0.004); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    n.connect(bp).connect(ng).connect(out); n.start(t); n.stop(t + 0.09);
+  }
+  function setSound(on) {
+    soundOn = !!on;
+    if (soundOn && initAudio()) setTimeout(() => footstep(1), 30);
+    else if (!soundOn && audio && audio.state === 'running') audio.suspend();
+    return soundOn;
+  }
+
   /* ----- 루프 (움직일 때만 그린다) ----- */
   function update(dt, now) {
     let moving = false;
@@ -521,9 +636,32 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
       const snapped = Math.round(sTarget);
       if (snapped !== sTarget) sTarget = snapped;
     }
+    const prev = s;
     const diff = sTarget - s;
-    if (Math.abs(diff) > 0.0005) { s += diff * (1 - Math.exp(-dt * (dragging ? 14 : 6.5))); moving = true; }
-    else if (diff !== 0) { s = sTarget; moving = true; }
+    if (dragging || reduceMotion) {
+      // 손가락을 따라가거나(드래그) 움직임 줄이기 설정일 때는 예전처럼 바로 따라간다
+      if (Math.abs(diff) > 0.0005) s += diff * (1 - Math.exp(-dt * (dragging ? 14 : 6.5)));
+      else s = sTarget;
+      vel = dt > 0 ? (s - prev) / dt : 0;
+    } else if (Math.abs(diff) < 0.0008 && Math.abs(vel) < 0.05) {
+      s = sTarget; vel = 0;
+    } else {
+      // 사람 걸음처럼: 일정한 속도로 걷다가 다가가며 천천히 멈춘다
+      const dist = Math.abs(diff), dir = Math.sign(diff);
+      const vmax = Math.min(3.5, WALK.v + 0.6 * Math.max(0, dist - 1));
+      const want = dir * Math.min(vmax, Math.sqrt(2 * WALK.b * dist));
+      vel += Math.max(-WALK.a * dt, Math.min(WALK.a * dt, want - vel));
+      s += vel * dt;
+      if (Math.sign(sTarget - s) !== dir) { s = sTarget; vel = 0; }
+    }
+    if (s !== prev) moving = true;
+    // 걸음 리듬: 지나온 거리로 발걸음을 센다
+    travel += Math.abs(s - prev) * Math.abs(STEP) * camR;
+    const gTarget = reduceMotion ? 0 : Math.min(1, Math.abs(vel) / 0.9);
+    gait += (gTarget - gait) * (1 - Math.exp(-dt * 6));
+    if (gait < 0.002 && gTarget === 0) gait = 0; else moving = true;
+    const stepNo = Math.floor(travel / STRIDE + 0.5);
+    if (stepNo !== lastStep) { lastStep = stepNo; if (gait > 0.3) footstep(gait); }
 
     if (k !== kTarget) {
       const sp = dt / (reduceMotion ? 0.35 : 0.85);
@@ -611,5 +749,7 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     },
     get focused() { return kTarget === 1; },
     relayout() { dirty = true; },
+    setSound,
+    get sound() { return soundOn; },
   };
 }
