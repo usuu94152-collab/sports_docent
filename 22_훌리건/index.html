@@ -9,6 +9,29 @@
 <meta property="og:description" content="평소라면 입에 담지 않을 말을 경기장에서는 함께 노래한다. 소속감과 응집력이 어떻게 훌리건 같은 집단 폭력으로 번지는지, K리그와 KBO, 그리고 온라인의 사례로 살펴본다.">
 <meta property="og:image" content="photo/cover.webp">
 <link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 인포그래픽 스타일(style.css)에 더하는 것 */
+.infog svg .tm { fill: var(--ink-soft); }
+.infog svg .tbig { font-size: 20px; font-weight: 800; }
+.infog .box { fill: #fff; stroke: rgba(15,21,36,.3); stroke-width: 1.3; }
+.infog .box.hi { fill: #ffe9e3; stroke: var(--brand); }
+.infog .box.dark { fill: var(--ink); stroke: var(--ink); }
+.infog .box.soft { fill: rgba(15,21,36,.05); stroke: none; }
+.infog .arr { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.infog .arrh { fill: var(--ink-soft); }
+.infog .bdot { fill: var(--brand); }
+.infog .gdot { fill: #d6d6d1; }
+.infog .idot { fill: var(--ink); }
+.infog .ring { fill: #fff; stroke: var(--brand); stroke-width: 2; }
+.infog .thick { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .pop { animation: igx-pop .4s ease-out both paused; animation-delay: var(--t, 0s); transform-box: fill-box; transform-origin: center; }
+  .infog .dim { animation: igx-dim .6s ease-out both paused; animation-delay: var(--t, 1.2s); }
+  .infog.on .pop, .infog.on .dim { animation-play-state: running; }
+}
+@keyframes igx-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes igx-dim { from { fill: var(--brand); } to { fill: #d6d6d1; } }
+</style>
 </head>
 <body>
 
@@ -52,6 +75,40 @@
     <h2>‘우리’가 생기면 ‘그들’도 생긴다</h2>
     <p>문제는 ‘우리’가 생기는 순간 ‘그들’도 함께 생긴다는 점입니다. 1970년대 초, 영국의 사회심리학자 <strong>헨리 타지펠</strong>은 흥미로운 실험을 했습니다. 학생들에게 화가 클레와 칸딘스키의 그림을 보여 주고, ‘클레를 좋아하는 집단’과 ‘칸딘스키를 좋아하는 집단’으로 나눈다고 알려 주었습니다. 사실 이 구분은 아무렇게나 정한 것이었고, 학생들은 같은 집단에 누가 있는지도 몰랐습니다.</p>
     <p>그런데도 학생들은 점수를 나눠 줄 때 자기 집단에 더 많이 주었습니다. 심지어 자기 집단이 받는 점수가 조금 줄더라도, <strong>상대 집단과의 차이를 벌리는 쪽</strong>을 고르기도 했습니다. 그림 취향 같은 사소한 기준으로 나뉘어도 사람은 금세 ‘우리 편’을 챙기고 ‘저쪽’을 견제한다는 것입니다. 이것이 <strong>사회정체성 이론</strong>의 출발점입니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">그림 취향만으로도 ‘우리 편’이 생긴다</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 268" role="img" aria-label="타지펠 실험에서 아무렇게나 클레 집단과 칸딘스키 집단으로 나뉜 학생들이 점수를 자기 집단에 더 많이 주고, 상대와의 차이를 벌리는 쪽을 고르기도 했다는 그림">
+        <g class="after" style="--t:0.20s">
+        <rect class="box" x="100" y="6" width="200" height="40" rx="10"/>
+        <text x="200" y="31" text-anchor="middle" class="tb">학생들</text>
+        </g>
+        <g><path class="arr" d="M130 48 L104.7 68.3"/><path class="arrh" d="M100 72 L102.4 65.4 L106.9 71.1 Z"/></g>
+        <g><path class="arr" d="M270 48 L295.3 68.3"/><path class="arrh" d="M300 72 L293.1 71.1 L297.6 65.4 Z"/></g>
+        <text x="200" y="64" text-anchor="middle" class="tm">아무렇게나 나눔</text>
+        <g class="after" style="--t:0.60s">
+        <rect class="box hi" x="10" y="74" width="185" height="44" rx="10"/>
+        <text x="102.5" y="101" text-anchor="middle" class="tbrand">‘클레’ 집단</text>
+        </g>
+        <g class="after" style="--t:0.60s">
+        <rect class="box" x="205" y="74" width="185" height="44" rx="10"/>
+        <text x="297.5" y="101" text-anchor="middle" class="tb">‘칸딘스키’ 집단</text>
+        </g>
+        <text x="200" y="146" text-anchor="middle" class="tb">점수를 나눠 줄 때</text>
+        <g class="after" style="--t:1.4s">
+        <rect class="bdot" x="60" y="166" width="70" height="70"/>
+        <rect class="gdot" x="270" y="196" width="70" height="40"/>
+        <path class="axis" d="M20 236 L380 236"/>
+        <text x="95" y="258" text-anchor="middle" class="tb">우리 집단</text>
+        <text x="305" y="258" text-anchor="middle" class="tm">상대 집단</text>
+        </g>
+        <g class="after" style="--t:2.2s">
+        <text x="200" y="186" text-anchor="middle" class="tm">우리 점수가 줄어도</text>
+        <text x="200" y="205" text-anchor="middle" class="tbrand">차이를 벌리는 쪽</text>
+        </g>
+      </svg>
+      <figcaption>1970년대 초 헨리 타지펠의 실험을 단순하게 그렸습니다. 학생들은 같은 집단에 누가 있는지도 몰랐습니다. 막대 높이는 경향을 보여 주는 예시이며 실제 점수가 아닙니다.</figcaption>
+    </figure>
     <p>그림 취향으로도 이런데, 몇 년, 몇십 년 함께 울고 웃은 팀이라면 어떨까요? ‘우리 팀’을 사랑하는 마음이 클수록 ‘상대 팀’은 단순한 경쟁자가 아니라 <strong>미워해도 되는 적</strong>으로 보이기 쉽습니다.</p>
 
     <h2>군중 속에서 ‘나’는 흐려진다</h2>
@@ -86,6 +143,182 @@
     <p>2025년 5월 11일, 수원에서 열린 KT와 롯데의 경기에서 KT 투수들의 공이 롯데 타자의 머리를 두 번이나 맞혔습니다. 한 선수는 구급차에 실려 병원으로 옮겨졌다가 다행히 큰 이상 없다는 진단을 받았습니다. 롯데 팬들이 화가 난 것은 당연했습니다. 그런데 분노는 거기서 멈추지 않았습니다. 일부 팬들이 KT 선수들의 SNS를 찾아가 악성 댓글을 달았고, 롯데 홈 경기에서 KT를 향해 맥주 캔을 던지겠다는 듯한 글까지 올라왔습니다.</p>
     <p>정작 그라운드의 선수들은 달랐습니다. 경기 뒤 KT 고참 선수들이 롯데 더그아웃을 찾아가 사과했고, 롯데의 베테랑 전준우는 사과하러 온 KT의 젊은 투수를 안아 주었습니다. 서로 몸을 부딪치며 경쟁하는 당사자들은 화해했는데, 화면 너머의 ‘응원석’에서는 상대 팀을 향한 미움이 계속 불타고 있었던 셈입니다.</p>
     <p>이런 일은 한두 번이 아닙니다. 프로야구선수협회가 2025년 8월 선수 163명에게 물었더니, <strong>104명(약 64%)이 SNS로 피해를 입었다</strong>고 답했습니다. 가족을 해치겠다는 협박, 가족이 사고로 죽었으면 좋겠다는 저주까지 있었습니다. 선수협은 이를 ‘사이버 테러’로 규정하고 법적 대응을 예고했고, KBO도 경찰과 협의하겠다고 밝혔습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">선수 163명 중 104명이 SNS로 피해</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 218" role="img" aria-label="프로야구 선수 163명 가운데 104명이 SNS로 피해를 입었다고 답한 설문 결과를 점으로 나타낸 그림">
+        <circle class="bdot pop" style="--t:0.020s" cx="20.0" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.032s" cx="38.9" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.044s" cx="57.8" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.056s" cx="76.7" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.068s" cx="95.6" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.080s" cx="114.5" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.092s" cx="133.4" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.104s" cx="152.3" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.116s" cx="171.2" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.128s" cx="190.1" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.140s" cx="209.0" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.152s" cx="227.9" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.164s" cx="246.8" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.176s" cx="265.7" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.188s" cx="284.6" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.200s" cx="303.5" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.212s" cx="322.4" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.224s" cx="341.3" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.236s" cx="360.2" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.248s" cx="379.1" cy="14" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.260s" cx="20.0" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.272s" cx="38.9" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.284s" cx="57.8" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.296s" cx="76.7" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.308s" cx="95.6" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.320s" cx="114.5" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.332s" cx="133.4" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.344s" cx="152.3" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.356s" cx="171.2" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.368s" cx="190.1" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.380s" cx="209.0" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.392s" cx="227.9" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.404s" cx="246.8" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.416s" cx="265.7" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.428s" cx="284.6" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.440s" cx="303.5" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.452s" cx="322.4" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.464s" cx="341.3" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.476s" cx="360.2" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.488s" cx="379.1" cy="32" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.500s" cx="20.0" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.512s" cx="38.9" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.524s" cx="57.8" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.536s" cx="76.7" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.548s" cx="95.6" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.560s" cx="114.5" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.572s" cx="133.4" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.584s" cx="152.3" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.596s" cx="171.2" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.608s" cx="190.1" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.620s" cx="209.0" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.632s" cx="227.9" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.644s" cx="246.8" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.656s" cx="265.7" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.668s" cx="284.6" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.680s" cx="303.5" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.692s" cx="322.4" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.704s" cx="341.3" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.716s" cx="360.2" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.728s" cx="379.1" cy="50" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.740s" cx="20.0" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.752s" cx="38.9" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.764s" cx="57.8" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.776s" cx="76.7" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.788s" cx="95.6" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.800s" cx="114.5" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.812s" cx="133.4" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.824s" cx="152.3" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.836s" cx="171.2" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.848s" cx="190.1" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.860s" cx="209.0" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.872s" cx="227.9" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.884s" cx="246.8" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.896s" cx="265.7" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.908s" cx="284.6" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.920s" cx="303.5" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.932s" cx="322.4" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.944s" cx="341.3" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.956s" cx="360.2" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.968s" cx="379.1" cy="68" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.980s" cx="20.0" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:0.992s" cx="38.9" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.004s" cx="57.8" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.016s" cx="76.7" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.028s" cx="95.6" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.040s" cx="114.5" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.052s" cx="133.4" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.064s" cx="152.3" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.076s" cx="171.2" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.088s" cx="190.1" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.100s" cx="209.0" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.112s" cx="227.9" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.124s" cx="246.8" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.136s" cx="265.7" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.148s" cx="284.6" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.160s" cx="303.5" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.172s" cx="322.4" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.184s" cx="341.3" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.196s" cx="360.2" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.208s" cx="379.1" cy="86" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.220s" cx="20.0" cy="104" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.232s" cx="38.9" cy="104" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.244s" cx="57.8" cy="104" r="6.5"/>
+        <circle class="bdot pop" style="--t:1.256s" cx="76.7" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.268s" cx="95.6" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.280s" cx="114.5" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.292s" cx="133.4" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.304s" cx="152.3" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.316s" cx="171.2" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.328s" cx="190.1" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.340s" cx="209.0" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.352s" cx="227.9" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.364s" cx="246.8" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.376s" cx="265.7" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.388s" cx="284.6" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.400s" cx="303.5" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.412s" cx="322.4" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.424s" cx="341.3" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.436s" cx="360.2" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.448s" cx="379.1" cy="104" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.460s" cx="20.0" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.472s" cx="38.9" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.484s" cx="57.8" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.496s" cx="76.7" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.508s" cx="95.6" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.520s" cx="114.5" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.532s" cx="133.4" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.544s" cx="152.3" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.556s" cx="171.2" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.568s" cx="190.1" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.580s" cx="209.0" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.592s" cx="227.9" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.604s" cx="246.8" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.616s" cx="265.7" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.628s" cx="284.6" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.640s" cx="303.5" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.652s" cx="322.4" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.664s" cx="341.3" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.676s" cx="360.2" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.688s" cx="379.1" cy="122" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.700s" cx="20.0" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.712s" cx="38.9" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.724s" cx="57.8" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.736s" cx="76.7" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.748s" cx="95.6" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.760s" cx="114.5" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.772s" cx="133.4" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.784s" cx="152.3" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.796s" cx="171.2" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.808s" cx="190.1" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.820s" cx="209.0" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.832s" cx="227.9" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.844s" cx="246.8" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.856s" cx="265.7" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.868s" cx="284.6" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.880s" cx="303.5" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.892s" cx="322.4" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.904s" cx="341.3" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.916s" cx="360.2" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.928s" cx="379.1" cy="140" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.940s" cx="20.0" cy="158" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.952s" cx="38.9" cy="158" r="6.5"/>
+        <circle class="gdot pop" style="--t:1.964s" cx="57.8" cy="158" r="6.5"/>
+        <g class="after" style="--t:2.2s">
+        <circle class="bdot" cx="22" cy="186" r="7"/>
+        <text x="36" y="191" class="tb">SNS 피해 104명 (약 64%)</text>
+        <circle class="gdot" cx="22" cy="208" r="7"/>
+        <text x="36" y="213">나머지 59명</text>
+        </g>
+      </svg>
+      <figcaption>점 하나가 선수 한 명입니다. 프로야구선수협회가 2025년 8월 선수 163명에게 물은 결과입니다.</figcaption>
+    </figure>
     <p>앞서 다룬 <a href="../20_팬심을가장한폭력/index.html">팬심을 가장한 폭력</a>의 디아즈 선수 사례도 같은 흐름에 있습니다. 경기장에서라면 감히 하지 못했을 말이, 익명의 화면 앞에서는 너무 쉽게 쏟아집니다.</p>
 
     <figure class="photo-slot"><span>사진 자리<br><small>예: 스마트폰 속 댓글 창이나 SNS 화면(개인 정보가 보이지 않게)</small></span></figure>
@@ -121,5 +354,17 @@
 <footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
 
 <script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+</script>
 </body>
 </html>
