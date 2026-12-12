@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>같은 우승, 다른 상금 · 스포츠 도슨트</title>
+<meta name="description" content="같은 월드컵 우승인데 상금은 열 배 가까이 달랐다. 미국 여자축구 대표팀의 동일 임금 소송과 합의, 테니스가 같은 상금을 주기까지의 과정, 여자 대회 상금이 더 큰 한국 골프까지 살펴보고, 상금은 무엇을 기준으로 정해야 하는지 토론해 본다.">
+<meta property="og:title" content="같은 우승, 다른 상금 · 스포츠 도슨트">
+<meta property="og:description" content="미국 여자축구 대표팀의 동일 임금 소송에서 출발해 종목마다 다른 남녀 상금 차이를 살펴보고, 상금은 무엇을 기준으로 정해야 하는지 토론해 본다.">
+<meta property="og:image" content="photo/cover.webp">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 그림 속 움직임(공용 style.css에 더하는 것) */
+.infog svg .coin { fill: #f4b740; stroke: #c98f20; stroke-width: 1.2; }
+.infog svg .coin.m { fill: #3d5a99; stroke: #2a3f6e; }
+.infog svg .coin.w { fill: var(--brand); stroke: #c9442b; }
+.infog svg .pl.m { fill: #3d5a99; }
+.infog svg .pl.w { fill: var(--brand); }
+.infog svg .box { fill: #fbfaf7; stroke: var(--line); stroke-width: 1.2; }
+.infog svg .box.dark { fill: var(--ink); stroke: var(--ink); }
+.infog svg .tw2 { fill: #fff; font-size: 12px; }
+.infog svg .pot { fill: #fff3d6; stroke: #c98f20; stroke-width: 1.5; }
+.infog svg .bar-m { fill: #3d5a99; }
+.infog svg .bar-w { fill: var(--brand); }
+.infog svg .trophy { fill: #f4b740; stroke: #c98f20; stroke-width: 1.2; }
+.infog svg .tl { stroke: var(--line); stroke-width: 3; }
+.infog svg .tl-on { fill: none; stroke: var(--brand); stroke-width: 3; }
+.infog svg .tdot { fill: #fff; stroke: var(--brand); stroke-width: 2.6; }
+.infog svg .tdot.full { fill: var(--brand); }
+.infog svg .beam { fill: var(--ink); }
+.infog svg .string { stroke: #8c8577; stroke-width: 1.2; }
+.infog svg .pan { fill: #e6e0d2; stroke: #8c8577; stroke-width: 1.2; }
+.infog svg .wt { fill: #fff; stroke: var(--line); stroke-width: 1.2; }
+.infog svg .wt.b { fill: #ffe9e3; stroke: var(--brand); }
+.infog .bars.wide .bar-row { grid-template-columns: 96px 1fr; }
+.infog .bar.men i { background: #3d5a99; }
+.infog .bar.wom i { background: var(--brand); }
+.infog .bar em { top: 0; line-height: 26px; transform: none; }
+.infog .bar.in em { left: 8px; color: #fff; text-decoration: none; }
+.infog .bar-row small { display: block; font-weight: 500; font-size: .72rem; color: var(--ink-soft); }
+.infog .sub { font-size: .82rem; font-weight: 800; color: var(--ink-soft); letter-spacing: -.01em; margin: 18px 0 2px; }
+.infog .sub:first-of-type { margin-top: 2px; }
+.infog .legend b.m { background: #3d5a99; }
+.infog .legend b.w { background: var(--brand); }
+.debate { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 20px; }
+.debate > div { border: 1px solid var(--line); padding: 14px 14px 6px; background: #fbfaf7; }
+.debate > div.b { border-color: rgba(255, 90, 60, .5); background: #fff6f3; }
+.debate h3 { margin: 0 0 6px !important; font-size: 1rem !important; }
+.debate ul { padding-left: 18px !important; margin: 0 0 8px !important; font-size: .9rem; line-height: 1.6; }
+@media (max-width: 560px) { .debate { grid-template-columns: 1fr; } }
+.qlist { counter-reset: q; list-style: none; padding: 0 !important; }
+.qlist li { counter-increment: q; position: relative; padding: 10px 0 10px 40px; border-top: 1px solid var(--line); margin: 0 !important; }
+.qlist li:last-child { border-bottom: 1px solid var(--line); }
+.qlist li::before { content: "Q" counter(q); position: absolute; left: 0; top: 10px; font-weight: 900; color: var(--brand); }
+.refs { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 26px; }
+.refs b { color: var(--ink); }
+.refs a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.asof { font-size: .78rem; color: var(--ink-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .infog .mv { animation: igx-mv var(--d, 1.6s) ease-in-out both paused; animation-delay: var(--t, 0s); }
+  .infog .growx { transform-box: fill-box; transform-origin: left center; animation: igx-growx var(--d, 1.2s) cubic-bezier(.2,.7,.2,1) both paused; animation-delay: var(--t, 0s); }
+  .infog .sw { transform-box: view-box; transform-origin: 200px 46px; animation: igx-sw 1.6s ease-in-out paused alternate; animation-iteration-count: 6; animation-delay: var(--t, 0s); }
+  .infog.on .mv, .infog.on .growx, .infog.on .sw { animation-play-state: running; }
+}
+@keyframes igx-mv { from { transform: translate(var(--dx), var(--dy)); } to { transform: none; } }
+@keyframes igx-growx { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes igx-sw { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">스포츠 <span>도슨트</span></div>
+    <a class="back" href="../index.html">← 목록으로</a>
+  </div>
+</header>
+
+<article class="article">
+  <span class="kicker">29 · 스포츠와 젠더</span>
+  <h1>같은 우승, 다른 상금<br>남녀 상금 차이는 공정할까</h1>
+  <p class="lead">2018년 남자 월드컵에서 우승한 프랑스는 상금으로 3,800만 달러를 받았습니다. 이듬해 여자 월드컵에서 우승한 미국은 400만 달러를 받았습니다. 똑같이 ‘세계 챔피언’이 되었는데 상금은 열 배 가까이 차이가 났습니다. 이 차이는 당연한 걸까요, 고쳐야 할 차별일까요?</p>
+
+  <figure class="cover"><img src="photo/cover.webp" alt="왼쪽에는 금화가 조금 쌓인 여자 월드컵 우승, 오른쪽에는 금화가 높이 쌓인 남자 월드컵 우승을 나란히 그린 그림">
+    <figcaption>같은 월드컵 우승, 다른 상금. 금화 하나를 100만 달러로 쳐서 2019년 여자 월드컵과 2018년 남자 월드컵의 우승 상금을 나란히 놓았습니다. <span class="credit">그림: 스포츠 도슨트</span></figcaption></figure>
+
+  <div class="prose">
+    <h2>세계 챔피언의 상금, 열 배 차이</h2>
+    <p>월드컵 상금은 국제축구연맹(FIFA)이 대회에 나온 나라의 축구협회에 줍니다. 성적이 좋을수록 많이 받고, 협회는 이 돈을 선수들과 나눕니다. 그런데 남자 대회와 여자 대회의 상금은 처음부터 크게 달랐습니다.</p>
+    <p>2018년 러시아 남자 월드컵 우승팀 프랑스가 받은 상금은 <strong>3,800만 달러</strong>였습니다. 2019년 프랑스 여자 월드컵 우승팀 미국은 <strong>400만 달러</strong>를 받았습니다. 남자 우승 상금 하나가 이듬해 여자 대회에 나온 24개 팀 전체 상금보다도 많았습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">월드컵 우승 상금, 금화로 쌓아 보면</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 300" role="img" aria-label="금화 하나를 100만 달러로 쳤을 때, 2019년 여자 월드컵 우승 상금은 금화 4개, 2018년 남자 월드컵 우승 상금은 금화 38개">
+        <text x="200" y="20" text-anchor="middle" class="ts">● 금화 1개 = 100만 달러</text>
+        <line class="axis" x1="20" y1="246" x2="380" y2="246"/>
+        <g class="after" style="--t:0.25s"><ellipse cx="102" cy="236" rx="17" ry="5.5" class="coin w"/></g>
+        <g class="after" style="--t:0.29s"><ellipse cx="102" cy="228" rx="17" ry="5.5" class="coin w"/></g>
+        <g class="after" style="--t:0.34s"><ellipse cx="102" cy="220" rx="17" ry="5.5" class="coin w"/></g>
+        <g class="after" style="--t:0.39s"><ellipse cx="102" cy="212" rx="17" ry="5.5" class="coin w"/></g>
+        <g class="after" style="--t:0.25s"><ellipse cx="232" cy="236" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.29s"><ellipse cx="232" cy="228" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.34s"><ellipse cx="232" cy="220" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.39s"><ellipse cx="232" cy="212" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.43s"><ellipse cx="232" cy="204" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.47s"><ellipse cx="232" cy="196" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.52s"><ellipse cx="232" cy="188" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.56s"><ellipse cx="232" cy="180" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.61s"><ellipse cx="232" cy="172" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.66s"><ellipse cx="232" cy="164" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.70s"><ellipse cx="272" cy="236" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.74s"><ellipse cx="272" cy="228" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.79s"><ellipse cx="272" cy="220" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.83s"><ellipse cx="272" cy="212" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.88s"><ellipse cx="272" cy="204" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.92s"><ellipse cx="272" cy="196" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.97s"><ellipse cx="272" cy="188" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.02s"><ellipse cx="272" cy="180" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.06s"><ellipse cx="272" cy="172" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.10s"><ellipse cx="272" cy="164" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.15s"><ellipse cx="312" cy="236" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.19s"><ellipse cx="312" cy="228" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.24s"><ellipse cx="312" cy="220" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.28s"><ellipse cx="312" cy="212" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.33s"><ellipse cx="312" cy="204" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.38s"><ellipse cx="312" cy="196" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.42s"><ellipse cx="312" cy="188" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.46s"><ellipse cx="312" cy="180" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.51s"><ellipse cx="312" cy="172" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.55s"><ellipse cx="312" cy="164" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.60s"><ellipse cx="352" cy="236" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.65s"><ellipse cx="352" cy="228" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.69s"><ellipse cx="352" cy="220" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.73s"><ellipse cx="352" cy="212" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.78s"><ellipse cx="352" cy="204" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.82s"><ellipse cx="352" cy="196" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.87s"><ellipse cx="352" cy="188" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:1.92s"><ellipse cx="352" cy="180" rx="17" ry="5.5" class="coin"/></g>
+        <g class="after" style="--t:0.5s"><text x="102" y="270" text-anchor="middle" class="tb">400만 달러</text><text x="102" y="290" text-anchor="middle" class="ts">2019 여자 우승 · 미국</text></g>
+        <g class="after" style="--t:2.1s"><text x="292" y="270" text-anchor="middle" class="tb">3,800만 달러</text><text x="292" y="290" text-anchor="middle" class="ts">2018 남자 우승 · 프랑스</text></g>
+        <g class="after" style="--t:2.4s"><text x="102" y="150" text-anchor="middle" class="tbrand">약 9.5배</text><text x="102" y="168" text-anchor="middle" class="tbrand">차이</text></g>
+      </svg>
+      <figcaption>월드컵 우승팀이 FIFA에서 받은 상금입니다. 남자 대회는 32개 팀, 여자 대회는 24개 팀이 나왔습니다. 상금은 나라 축구협회가 받아 선수들과 나눕니다.</figcaption>
+    </figure>
+
+    <h2>“같은 일에 왜 덜 받나요?” 선수들의 소송</h2>
+    <p>이 차이에 가장 크게 맞선 팀은 미국 여자축구 대표팀이었습니다. 여자 대표팀은 여자 월드컵에서 여러 번 우승한 세계 최강팀이었지만, 선수들이 받는 돈은 남자 대표팀이 더 많았습니다.</p>
+    <p>2016년, 대표팀 선수 5명이 미국 정부의 고용 차별 담당 기관에 진정을 냈습니다. 2019년 3월에는 선수 28명이 미국축구협회를 상대로 <strong>“같은 일을 하는데 임금을 덜 받는다”</strong>며 소송을 걸었습니다. 그리고 소송이 진행 중이던 그해 여름, 미국은 여자 월드컵에서 우승했습니다. 뉴욕에서 열린 우승 축하 행진에서는 팬들이 “같은 임금(Equal pay)!”을 외쳤습니다.</p>
+    <p>선수들 편에 선 숫자도 있었습니다. 미국 경제신문 월스트리트저널이 미국축구협회의 회계 자료를 분석했더니, 2016~2018년 경기 수입이 <strong>여자 대표팀 경기 약 5,080만 달러, 남자 대표팀 경기 약 4,990만 달러</strong>로 여자 쪽이 오히려 조금 많았습니다. 다만 중계권과 후원은 두 팀을 묶어 팔기 때문에, 어느 팀이 얼마를 벌었는지 정확히 나누기는 어렵다는 지적도 함께 나왔습니다.</p>
+    <p>미국축구협회의 생각은 달랐습니다. 임금 차이는 성별 때문이 아니라 두 팀이 벌어들이는 수입의 차이 등 다른 이유 때문이라고 맞섰습니다. 2020년 5월, 법원도 선수들의 ‘같은 일, 적은 임금’ 주장을 받아들이지 않았습니다. 두 대표팀의 계약 구조가 서로 달랐고, 그 계약은 선수들이 협상해서 받아들인 것이라는 이유였습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">미국 여자축구 대표팀, 6년의 싸움</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 400" role="img" aria-label="2016년 진정, 2019년 3월 소송, 2019년 7월 월드컵 우승, 2020년 5월 법원 기각, 2022년 2월 2400만 달러 합의, 2022년 5월 남녀 같은 조건의 새 협약으로 이어진 타임라인">
+        <line class="tl" x1="30" y1="28" x2="30" y2="372"/>
+        <path class="tl-on draw" pathLength="1" d="M30 28 V372"/>
+        <g class="after" style="--t:0.1s"><circle cx="30" cy="28" r="8" class="tdot"/><text x="54" y="25" class="tbrand">2016</text><text x="54" y="45" class="tm">선수 5명, 정부 기관에 임금 차별 진정</text></g>
+        <g class="after" style="--t:0.5s"><circle cx="30" cy="96" r="8" class="tdot"/><text x="54" y="93" class="tbrand">2019년 3월</text><text x="54" y="113" class="tm">선수 28명, 미국축구협회에 소송</text></g>
+        <g class="after" style="--t:0.9s"><circle cx="30" cy="164" r="8" class="tdot"/><text x="54" y="161" class="tbrand">2019년 7월</text><text x="54" y="181" class="tm">소송 중 월드컵 우승, “같은 임금!”</text></g>
+        <g class="after" style="--t:1.3s"><circle cx="30" cy="232" r="8" class="tdot"/><text x="54" y="229" class="tb">2020년 5월</text><text x="54" y="249" class="tm">법원, 핵심 주장 받아들이지 않음</text></g>
+        <g class="after" style="--t:1.7s"><circle cx="30" cy="300" r="8" class="tdot full"/><text x="54" y="297" class="tbrand">2022년 2월</text><text x="54" y="317" class="tm">2,400만 달러 합의</text></g>
+        <g class="after" style="--t:2.1s"><circle cx="30" cy="368" r="8" class="tdot full"/><text x="54" y="365" class="tbrand">2022년 5월</text><text x="54" y="385" class="tm">남녀 대표팀 같은 조건의 새 협약</text></g>
+      </svg>
+      <figcaption>법원에서 진 뒤에도 선수들은 항소했고, 결국 미국축구협회와 합의에 이르렀습니다.</figcaption>
+    </figure>
+
+    <h2>2,400만 달러 합의, 그리고 ‘상금 합치기’</h2>
+    <p>2022년 2월, 미국축구협회와 선수들은 <strong>2,400만 달러</strong>에 합의했습니다. 2,200만 달러는 그동안 덜 받은 몫을 돌려주는 돈이고, 200만 달러는 선수들의 은퇴 뒤 진로와 자선 활동을 돕는 기금입니다. 선수들이 처음 요구한 6,600만 달러가 넘는 금액에는 못 미쳤지만, 협회는 앞으로 남녀 대표팀에 같은 돈을 주겠다고 약속했습니다.</p>
+    <p>석 달 뒤인 2022년 5월, 약속이 새 단체협약으로 나왔습니다. 남녀 대표팀은 친선경기 출전 수당과 승리 보너스를 똑같이 받고, 중계와 후원 수입도 같은 방식으로 나눕니다. 가장 눈에 띄는 것은 월드컵 상금입니다. FIFA가 남자 대회와 여자 대회에 주는 상금 차이는 미국축구협회가 바꿀 수 없습니다. 그래서 두 대표팀이 받은 월드컵 상금을 <strong>한 통에 합친 다음 똑같이 나누기로</strong> 했습니다. 미국축구협회는 월드컵 상금을 남녀 똑같이 맞춘 것은 세계에서 처음이라고 밝혔습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">미국의 해결법: 두 팀의 월드컵 상금을 한 통에</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 330" role="img" aria-label="남자 대표팀과 여자 대표팀이 받은 월드컵 상금이 한 통에 합쳐진 뒤, 90퍼센트는 두 대표팀 선수에게 똑같이, 10퍼센트는 협회로 나뉘는 그림">
+        <rect x="16" y="10" width="160" height="62" rx="8" class="box"/>
+        <text x="96" y="35" text-anchor="middle" class="tb">남자 대표팀</text><text x="96" y="55" text-anchor="middle" class="ts">월드컵 상금</text>
+        <rect x="224" y="10" width="160" height="62" rx="8" class="box"/>
+        <text x="304" y="35" text-anchor="middle" class="tbrand">여자 대표팀</text><text x="304" y="55" text-anchor="middle" class="ts">월드컵 상금</text>
+        <path d="M146 116 h108 v42 q0 20 -20 20 h-68 q-20 0 -20 -20 z" class="pot"/>
+        <text x="200" y="198" text-anchor="middle" class="tb">한 통에 합치기</text>
+        <rect x="14" y="200" width="290" height="100" rx="8" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <rect x="316" y="200" width="72" height="100" rx="8" class="box"/>
+        <text x="352" y="270" text-anchor="middle" class="ts">미국</text><text x="352" y="288" text-anchor="middle" class="ts">축구협회</text>
+        <g class="pl m"><circle cx="46" cy="258" r="7"/><path d="M35 292 q0 -24 11 -24 q11 0 11 24 z"/></g>
+        <g class="pl w"><circle cx="79" cy="258" r="7"/><path d="M68 292 q0 -24 11 -24 q11 0 11 24 z"/></g>
+        <g class="pl m"><circle cx="112" cy="258" r="7"/><path d="M101 292 q0 -24 11 -24 q11 0 11 24 z"/></g>
+        <g class="pl w"><circle cx="145" cy="258" r="7"/><path d="M134 292 q0 -24 11 -24 q11 0 11 24 z"/></g>
+        <g class="pl m"><circle cx="178" cy="258" r="7"/><path d="M167 292 q0 -24 11 -24 q11 0 11 24 z"/></g>
+        <g class="pl w"><circle cx="211" cy="258" r="7"/><path d="M200 292 q0 -24 11 -24 q11 0 11 24 z"/></g>
+        <g class="pl m"><circle cx="244" cy="258" r="7"/><path d="M233 292 q0 -24 11 -24 q11 0 11 24 z"/></g>
+        <g class="pl w"><circle cx="277" cy="258" r="7"/><path d="M266 292 q0 -24 11 -24 q11 0 11 24 z"/></g>
+        <g class="mv" style="--t:2.00s;--d:0.9s;--dx:128px;--dy:-72px"><g class="mv" style="--t:0.30s;--d:0.8s;--dx:-109px;--dy:-58px"><circle cx="36" cy="222" r="7" class="coin m"/></g></g>
+        <g class="mv" style="--t:2.09s;--d:0.9s;--dx:116px;--dy:-64px"><g class="mv" style="--t:0.40s;--d:0.8s;--dx:83px;--dy:-66px"><circle cx="66" cy="222" r="7" class="coin w"/></g></g>
+        <g class="mv" style="--t:2.18s;--d:0.9s;--dx:104px;--dy:-72px"><g class="mv" style="--t:0.50s;--d:0.8s;--dx:-125px;--dy:-58px"><circle cx="96" cy="222" r="7" class="coin m"/></g></g>
+        <g class="mv" style="--t:2.27s;--d:0.9s;--dx:92px;--dy:-64px"><g class="mv" style="--t:0.60s;--d:0.8s;--dx:67px;--dy:-66px"><circle cx="126" cy="222" r="7" class="coin w"/></g></g>
+        <g class="mv" style="--t:2.36s;--d:0.9s;--dx:80px;--dy:-72px"><g class="mv" style="--t:0.70s;--d:0.8s;--dx:-141px;--dy:-58px"><circle cx="156" cy="222" r="7" class="coin m"/></g></g>
+        <g class="mv" style="--t:2.45s;--d:0.9s;--dx:-13px;--dy:-82px"><g class="mv" style="--t:0.80s;--d:0.8s;--dx:132px;--dy:-48px"><circle cx="186" cy="222" r="7" class="coin w"/></g></g>
+        <g class="mv" style="--t:2.54s;--d:0.9s;--dx:-25px;--dy:-88px"><g class="mv" style="--t:0.90s;--d:0.8s;--dx:-76px;--dy:-42px"><circle cx="216" cy="222" r="7" class="coin m"/></g></g>
+        <g class="mv" style="--t:2.63s;--d:0.9s;--dx:-37px;--dy:-82px"><g class="mv" style="--t:1.00s;--d:0.8s;--dx:116px;--dy:-48px"><circle cx="246" cy="222" r="7" class="coin w"/></g></g>
+        <g class="mv" style="--t:2.72s;--d:0.9s;--dx:-49px;--dy:-88px"><g class="mv" style="--t:1.10s;--d:0.8s;--dx:-92px;--dy:-42px"><circle cx="276" cy="222" r="7" class="coin m"/></g></g>
+        <g class="mv" style="--t:2.81s;--d:0.9s;--dx:-107px;--dy:-96px"><g class="mv" style="--t:1.20s;--d:0.8s;--dx:100px;--dy:-48px"><circle cx="352" cy="236" r="7" class="coin w"/></g></g>
+        <g class="after" style="--t:3.2s"><text x="159" y="322" text-anchor="middle" class="tbrand">90% → 두 팀 선수가 똑같이</text><text x="352" y="322" text-anchor="middle" class="tb">10%</text></g>
+      </svg>
+      <div class="legend"><span><b class="m"></b>남자 대표팀 몫</span><span><b class="w"></b>여자 대표팀 몫</span></div>
+      <figcaption>2022년 남자 월드컵과 2023년 여자 월드컵 상금은 합친 뒤 90%를 두 대표팀 선수에게 똑같이, 10%를 협회에 나눕니다. 2026년 남자 월드컵과 2027년 여자 월드컵부터는 선수 80%, 협회 20%입니다. 이 협약은 2028년까지 이어집니다.</figcaption>
+    </figure>
+
+    <h2>그래도 월드컵 상금은 여전히 다르다</h2>
+    <p>미국은 나라 안에서 차이를 메웠지만, FIFA가 주는 상금 자체는 여전히 다릅니다. 2022년 카타르 남자 월드컵에서 32개 팀이 나눈 상금은 <strong>4억 4,000만 달러</strong>, 2023년 여자 월드컵 상금은 <strong>1억 1,000만 달러</strong>로 4분의 1이었습니다. 그래도 2019년 여자 월드컵보다는 세 배 넘게 늘어난 금액이었고, 잔니 인판티노 FIFA 회장은 2026년 남자 월드컵과 2027년 여자 월드컵에서 남녀 상금을 같게 만들겠다는 목표를 내놓았습니다.</p>
+    <p>그 목표는 이루어지지 않을 것으로 보입니다. 2026년 북중미 남자 월드컵의 상금은 전체 7억 2,700만 달러, 그 가운데 성적에 따라 팀에 나눈 돈이 6억 5,500만 달러였고 우승 상금은 5,000만 달러였습니다. 2027년 브라질 여자 월드컵은 상금을 2023년의 두 배인 약 2억 2,000만 달러로 늘리는 안이 보도되었습니다. 이 안은 2026년 12월 16일 FIFA 평의회에서 정해질 예정입니다. <span class="asof">(2026년 12월 12일 기준)</span></p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">FIFA 월드컵 팀 상금, 남자와 여자</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="bars wide">
+        <div class="bar-row"><span>남자 2022</span><div class="bar men in" style="--w:60%;--t:0s"><i></i><em>4억 4천만 달러</em></div></div>
+        <div class="bar-row"><span>여자 2023</span><div class="bar wom" style="--w:15%;--t:0.3s"><i></i><em>1억 1천만 달러</em></div></div>
+        <div class="bar-row"><span>남자 2026</span><div class="bar men in" style="--w:88%;--t:0.6s"><i></i><em>6억 5,500만 달러</em></div></div>
+        <div class="bar-row"><span>여자 2027<small>예정, 보도된 안</small></span><div class="bar wom" style="--w:30%;--t:0.9s"><i></i><em>약 2억 2천만</em></div></div>
+      </div>
+      <figcaption>2026년 남자 월드컵은 팀 수가 48개로 늘었고, 팀에 나눈 6억 5,500만 달러 말고도 다른 지원금을 더해 전체 7억 2,700만 달러를 썼습니다. 2027년 여자 월드컵 금액은 아직 확정되지 않았습니다.</figcaption>
+    </figure>
+    <p>FIFA는 여자 월드컵이 아직 돈을 벌지 못했다는 점을 들어 왔습니다. FIFA의 질 엘리스 축구 책임자는 2023년 여자 월드컵이 약 5억 7,000만 달러의 수입을 올려 겨우 손익을 맞췄고, 2027년 대회가 <strong>처음으로 이익을 내는 여자 월드컵</strong>이 될 것이라고 말했습니다. 이익이 나면 여자 축구에 다시 투자하겠다고도 했습니다.</p>
+
+    <h2>테니스는 어떻게 같아졌을까</h2>
+    <p>남녀 상금을 가장 먼저 맞춘 종목은 테니스입니다. 시작은 한 선수의 분노였습니다. 1970년 이탈리아오픈에서 남자 단식 우승자 일리에 너스타세는 3,500달러를 받았지만, 여자 단식 우승자 <strong>빌리 진 킹</strong>은 600달러를 받았습니다. 킹은 상금을 똑같이 나눠야 한다고 공개적으로 요구했고, 1973년 US오픈에 나가지 않겠다고 압박했습니다. 그해 US오픈은 남녀 우승자에게 똑같이 2만 5,000달러를 주었습니다.</p>
+    <p>다른 대회는 훨씬 오래 걸렸습니다. 호주오픈은 2001년, 프랑스오픈은 2006년부터 차례로 맞추었고, 가장 오래 버틴 윔블던은 2007년에야 같은 상금을 주겠다고 발표했습니다. 여기에는 비너스 윌리엄스가 2006년 영국 신문에 ‘윔블던은 나를 2등 챔피언으로 만든다’는 뜻의 글을 실으며 앞장선 것이 큰 힘이 되었습니다. 그리고 2007년 윔블던 여자 단식 우승자가 바로 비너스 윌리엄스였습니다. 그녀는 다음 날 남자 단식에서 우승한 로저 페더러와 똑같은 <strong>70만 파운드</strong>를 받았습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">600달러에서 같은 상금까지</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 300" role="img" aria-label="1970년 이탈리아오픈 우승 상금은 남자 3500달러, 여자 600달러였다. 이후 1973년 US오픈, 2001년 호주오픈, 2006년 프랑스오픈, 2007년 윔블던 순서로 남녀 상금이 같아졌다">
+        <text x="0" y="16" class="tb">1970 이탈리아오픈 우승 상금</text>
+        <text x="0" y="48" class="tm">남자 (너스타세)</text>
+        <rect x="118" y="32" width="220" height="24" class="bar-m growx" style="--t:0.2s"/>
+        <text x="344" y="49" class="tb after" style="--t:1.2s">$3,500</text>
+        <text x="0" y="84" class="tm">여자 (킹)</text>
+        <rect x="118" y="68" width="38" height="24" class="bar-w growx" style="--t:0.4s"/>
+        <text x="162" y="85" class="tbrand after" style="--t:1.2s">$600</text>
+        <text x="0" y="140" class="tb">4대 메이저 대회가 남녀 상금을 같게 한 해</text>
+        <line class="tl" x1="40" y1="190" x2="370" y2="190"/>
+        <path class="tl-on draw" pathLength="1" style="animation-delay:1.4s" d="M40 190 H370"/>
+        <g class="after" style="--t:1.6s"><circle cx="50" cy="190" r="9" class="tdot full"/><text x="50" y="172" text-anchor="middle" class="tbrand">1973</text><text x="50" y="216" text-anchor="middle" class="tm">US오픈</text></g>
+        <g class="after" style="--t:2.2s"><circle cx="150" cy="190" r="9" class="tdot full"/><text x="150" y="172" text-anchor="middle" class="tbrand">2001</text><text x="150" y="216" text-anchor="middle" class="tm">호주오픈</text></g>
+        <g class="after" style="--t:2.8s"><circle cx="250" cy="190" r="9" class="tdot full"/><text x="250" y="172" text-anchor="middle" class="tbrand">2006</text><text x="250" y="216" text-anchor="middle" class="tm">프랑스오픈</text></g>
+        <g class="after" style="--t:3.4s"><circle cx="350" cy="190" r="9" class="tdot full"/><text x="350" y="172" text-anchor="middle" class="tbrand">2007</text><text x="350" y="216" text-anchor="middle" class="tm">윔블던</text></g>
+        <g class="after" style="--t:4.0s"><rect x="60" y="246" width="280" height="40" rx="20" class="box dark"/><text x="200" y="271" text-anchor="middle" class="tw">2007년부터 네 대회 모두 같은 상금</text></g>
+      </svg>
+      <figcaption>US오픈은 빌리 진 킹의 요구로 1973년에 처음 남녀 상금을 같게 했습니다. 호주오픈은 한때 같았다가 다시 벌어진 뒤 2001년에 되돌렸고, 프랑스오픈은 2006년부터 맞추기 시작해 2007년 윔블던과 함께 완전히 같아졌습니다.</figcaption>
+    </figure>
+
+    <h2>여자 대회 상금이 더 큰 곳도 있다</h2>
+    <p>상금이 언제나 남자 쪽이 더 많은 것은 아닙니다. 가까운 예가 한국 프로골프입니다. 2026년 한국여자프로골프(KLPGA) 투어는 <strong>31개 대회, 총상금 약 347억 원</strong>으로 역대 가장 큰 규모입니다. 같은 해 한국프로골프(KPGA) 투어는 <strong>20개 대회, 총상금 약 244억 원</strong>으로 지난해보다 조금 줄었습니다. 여자 투어는 인기 선수가 많아 대회를 열겠다는 기업이 몰리는 반면, 남자 투어는 후원 기업을 찾기 어렵고 스타 선수들이 해외로 떠나 관심이 줄었다는 분석이 나옵니다.</p>
+    <p>크리켓도 바뀌고 있습니다. 국제크리켓평의회(ICC)는 남녀 대회 상금을 같게 하기로 결정했고, 2025년 여자 크리켓 월드컵 상금은 <strong>1,388만 달러</strong>로 2023년 남자 크리켓 월드컵의 1,000만 달러보다 많아졌습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">여자 쪽 상금이 더 큰 경우</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <p class="sub">한국 프로골프 2026 시즌 총상금</p>
+      <div class="bars wide">
+        <div class="bar-row"><span>여자 KLPGA<small>31개 대회</small></span><div class="bar wom in" style="--w:86%;--t:0s"><i></i><em>약 347억 원</em></div></div>
+        <div class="bar-row"><span>남자 KPGA<small>20개 대회</small></span><div class="bar men in" style="--w:61%;--t:0.3s"><i></i><em>약 244억 원</em></div></div>
+      </div>
+      <p class="sub">크리켓 월드컵 총상금</p>
+      <div class="bars wide">
+        <div class="bar-row"><span>여자 2025</span><div class="bar wom in" style="--w:86%;--t:0.6s"><i></i><em>1,388만 달러</em></div></div>
+        <div class="bar-row"><span>남자 2023</span><div class="bar men in" style="--w:62%;--t:0.9s"><i></i><em>1,000만 달러</em></div></div>
+      </div>
+      <figcaption>KLPGA는 시즌을 시작하기 전 발표한 총상금, KPGA는 2026년 3월 일정 발표 때 확정되지 않은 대회 하나를 뺀 총상금입니다. 막대 길이는 같은 종목끼리만 비교합니다.</figcaption>
+    </figure>
+    <p>한국 골프의 예는 상금을 정하는 힘이 성별보다 <strong>인기와 돈을 대는 기업</strong>에 있다는 것을 보여 줍니다. 그렇다면 축구에서 여자 대회 상금이 적은 것도 그저 ‘시장’의 결과일까요? 여기서부터는 생각이 갈립니다.</p>
+
+    <h2>상금은 무엇을 기준으로 정해야 할까</h2>
+    <p>남녀 상금을 둘러싼 생각은 크게 두 갈래로 나뉩니다. 어느 한쪽이 정답이라기보다, 무엇을 더 중요하게 보느냐의 차이입니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">두 가지 생각, 저울에 올려 보면</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 230" role="img" aria-label="저울의 왼쪽 접시에는 관중과 시청률, 광고와 중계 수입이 놓인 시장 논리, 오른쪽 접시에는 같은 노력과 성장을 위한 투자가 놓인 공정과 투자 논리가 있고 저울이 좌우로 흔들린다">
+        <rect x="196" y="46" width="8" height="150" class="beam"/>
+        <path d="M160 210 h80 l-10 -14 h-60 z" class="beam"/>
+        <g class="sw" style="--t:0.3s">
+          <rect x="84" y="42" width="232" height="8" rx="4" class="beam"/>
+          <line x1="90" y1="46" x2="26" y2="132" class="string"/><line x1="90" y1="46" x2="154" y2="132" class="string"/>
+          <line x1="310" y1="46" x2="246" y2="132" class="string"/><line x1="310" y1="46" x2="374" y2="132" class="string"/>
+          <rect x="34" y="84" width="112" height="22" rx="3" class="wt"/><text x="90" y="100" text-anchor="middle" class="ts">관중·시청률</text>
+          <rect x="34" y="108" width="112" height="22" rx="3" class="wt"/><text x="90" y="124" text-anchor="middle" class="ts">광고·중계 수입</text>
+          <rect x="254" y="84" width="112" height="22" rx="3" class="wt b"/><text x="310" y="100" text-anchor="middle" class="ts">같은 노력</text>
+          <rect x="254" y="108" width="112" height="22" rx="3" class="wt b"/><text x="310" y="124" text-anchor="middle" class="ts">성장에 투자</text>
+          <path d="M20 132 h140 q-8 16 -70 16 q-62 0 -70 -16 z" class="pan"/>
+          <path d="M240 132 h140 q-8 16 -70 16 q-62 0 -70 -16 z" class="pan"/>
+          <circle cx="200" cy="46" r="7" fill="#f4b740" stroke="#c98f20"/>
+        </g>
+        <text x="80" y="190" text-anchor="middle" class="tb">시장 논리</text>
+        <text x="320" y="190" text-anchor="middle" class="tbrand">공정·투자 논리</text>
+      </svg>
+      <figcaption>저울이 어느 쪽으로 기울지는 정해져 있지 않습니다. 아래 두 생각을 읽고, 여러분의 저울은 어느 쪽으로 기우는지 생각해 보세요.</figcaption>
+    </figure>
+
+    <div class="debate">
+      <div>
+        <h3>“수입이 다르면 상금도 다를 수 있다”</h3>
+        <ul>
+          <li>상금은 대회가 번 돈(중계권, 광고, 입장권)에서 나온다. 버는 돈이 다르면 나눌 돈도 다르다.</li>
+          <li>FIFA는 여자 월드컵이 2023년까지 이익을 내지 못했다고 말한다.</li>
+          <li>이 논리는 성별을 따지지 않는다. 한국 골프처럼 여자 대회가 더 인기 있으면 여자 상금이 더 크다.</li>
+          <li>테니스 메이저 대회에서 남자는 5세트 중 3세트, 여자는 3세트 중 2세트를 먼저 따야 이긴다. 경기 시간이 다른데 상금이 같아야 하느냐는 반론도 있다.</li>
+        </ul>
+      </div>
+      <div class="b">
+        <h3>“같은 노력에는 같은 대가를”</h3>
+        <ul>
+          <li>세계 1등이 되기까지 들인 훈련과 노력은 남녀가 다르지 않다.</li>
+          <li>여자 스포츠는 오랫동안 중계도 후원도 적었다. 투자가 적으니 시장이 작고, 시장이 작으니 투자가 적은 악순환이다.</li>
+          <li>미국 여자 대표팀처럼 경기 수입이 남자보다 많았던 경우도 있다.</li>
+          <li>상금은 메시지이기도 하다. 같은 상금은 운동하는 여학생들에게 ‘너희 경기도 똑같이 가치 있다’고 말해 준다.</li>
+        </ul>
+      </div>
+    </div>
+    <p>두 생각이 만나는 지점도 있습니다. 미국축구협회는 FIFA 상금이 다른 상황을 바꿀 수는 없었지만, 받은 돈을 합쳐 나누는 방법을 찾았습니다. 테니스와 크리켓은 대회를 여는 쪽이 나서서 같은 상금을 결정했습니다. 상금을 시장에 맡길지, 시장을 키우기 위해 먼저 맞출지가 토론의 핵심입니다. 기록으로 본 남녀 차이가 궁금하다면 <a href="../11_남녀기록격차/index.html">11번 글 ‘줄어드는 남녀 스포츠 기록 격차’</a>도 함께 읽어 보세요.</p>
+
+    <h2>토론해 보기</h2>
+    <ol class="qlist">
+      <li>대회 수입이 다르다면 남녀 상금이 달라도 될까요? 한국 골프처럼 여자 대회 수입이 더 크다면 여자 상금이 더 많은 것도 괜찮을까요?</li>
+      <li>테니스처럼 경기 시간(세트 수)이 다른데도 상금을 같게 하는 것은 공정할까요?</li>
+      <li>상금을 먼저 같게 하면 여자 스포츠 시장이 커질까요, 아니면 시장이 먼저 커져야 상금이 같아질까요?</li>
+    </ol>
+
+    <div class="summary3">
+      <span class="s-title">📌 3줄 요약</span>
+      <ol>
+        <li>2018년 남자 월드컵 우승 상금은 3,800만 달러, 2019년 여자 월드컵 우승 상금은 400만 달러로 열 배 가까이 차이가 났다.</li>
+        <li>미국 여자축구 대표팀은 소송 끝에 2022년 2,400만 달러에 합의했고, 남녀 대표팀의 월드컵 상금을 합쳐 똑같이 나누는 협약을 맺었다.</li>
+        <li>테니스 메이저 대회는 2007년부터 남녀 상금이 같고, 한국 골프와 크리켓처럼 여자 쪽이 더 큰 경우도 있다. 상금을 시장에 맡길지, 먼저 맞출지가 토론의 핵심이다.</li>
+      </ol>
+    </div>
+
+    <blockquote class="fact"><span class="q">생각해보기 ▸</span> 우리 학교 체육대회에서 남학생 축구와 여학생 피구의 우승 상품이 다르다면 어떨까요? 상품을 정하는 기준을 ‘참가 인원’, ‘경기 시간’, ‘노력’ 가운데 무엇으로 할지 모둠별로 정하고, 그 이유를 발표해 봅시다.</blockquote>
+
+    <p class="refs"><b>참고한 자료</b> · NPR, 미국 여자축구 대표팀 2,400만 달러 합의 보도(2022.2.22)와 남녀 동일 임금 협약 보도(2022.5.18) · Sports Illustrated, 미국축구협회 단체협약의 월드컵 상금 배분 보도(2022.5.18) · CNBC, 월스트리트저널의 미국 대표팀 경기 수입 분석 보도(2019.6.19) · CBC, FIFA 2023 여자 월드컵 상금 보도(2023.3) · ESPN, 2026 월드컵 상금 보도(2025.12) · The Irish Times, 2027 여자 월드컵 상금안 보도(2026.12.10) · Inside World Football, 질 엘리스 인터뷰 보도(2026.11.27) · ESPN, 테니스 메이저 대회 남녀 상금 역사 · Tennis.com, 비너스 윌리엄스와 2007 윔블던 · ICC, 2025 여자 크리켓 월드컵 상금 발표 · 아시아경제, 2026 국내 남녀 골프 투어 비교(2026.1.4) · 헤럴드경제, 2026 KPGA 투어 일정 발표(2026.3.5)</p>
+  </div>
+</article>
+
+<div class="source">
+  <div class="box">
+    <span>새로 쓴 글 ·</span> <b>스포츠 도슨트</b>
+    <span>· 작성 <b>2026년 12월</b></span>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" href="../28_응원문화/index.html"><span class="lbl">◂ 이전 주제</span><br><span class="ttl">야구장은 왜 노래방이 될까, 한국과 일본의 응원 문화</span></a>
+</nav>
+
+<footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
+
+<script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
