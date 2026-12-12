@@ -75,6 +75,7 @@
 .snd-grid li + li { margin-top: 2px; }
 .snd-grid .no { color: var(--ink-soft); text-decoration: line-through; }
 .article figure.photo.jp-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) { .infog .waffle i { animation-delay: calc(var(--i) * 22ms); } }
 .refs { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 26px; }
 .refs b { color: var(--ink); }
 @media (max-width: 520px) {
@@ -267,7 +268,7 @@
           <ul><li>트럼펫 직접 연주</li><li>큰북으로 박자</li><li>큰 깃발</li><li>선수별 구호와 노래</li></ul></div>
         <div class="after" style="--t:.7s"><b>🇺🇸 미국</b>
           <svg viewBox="0 0 120 64" aria-hidden="true"><rect x="12" y="20" width="96" height="30" rx="3" fill="#fff" stroke="#0f1524" stroke-width="2"/><g fill="#0f1524"><rect x="22" y="20" width="5" height="17"/><rect x="34" y="20" width="5" height="17"/><rect x="52" y="20" width="5" height="17"/><rect x="64" y="20" width="5" height="17"/><rect x="76" y="20" width="5" height="17"/><rect x="94" y="20" width="5" height="17"/></g><path d="M48 8 q12 -6 24 0" fill="none" stroke="#2f5bbf" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="10" r="2" fill="#2f5bbf"/></svg>
-          <ul><li>경기장 오르간과 음악</li><li>박수를 이끄는 짧은 곡</li><li class="no">응원단장·치어리더</li><li>저마다 자유롭게</li></ul></div>
+          <ul><li>경기장 오르간과 음악</li><li>박수를 이끄는 짧은 곡</li><li class="no">응원단장·치어리더</li><li>관중의 박수와 함성</li></ul></div>
       </div>
       <figcaption>한국은 녹음한 음악과 응원단, 일본은 직접 연주하는 악기, 미국 메이저리그는 경기장 오르간과 짧은 음악으로 분위기를 띄웁니다. 메이저리그 경기장에는 보통 응원단장이 없습니다.</figcaption>
     </figure>
@@ -287,7 +288,7 @@
 
     <figure class="infog">
       <div class="ig-head"><span class="ig-title">야구장에서 가장 기억에 남는 것은?</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
-      <div class="waffle" id="waffle"></div>
+      <div class="waffle" id="waffle" style="max-width:300px"></div>
       <div class="legend"><span><b class="lean"></b>응원 문화 43.2%</span><span><b></b>그 밖의 답</span></div>
       <figcaption>KBO가 2024년 7월 2~9일 관중 2,006명에게 물은 설문 결과입니다. 100칸 가운데 43칸이 응원 문화를 꼽은 사람입니다.</figcaption>
     </figure>
