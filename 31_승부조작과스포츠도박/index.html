@@ -43,17 +43,19 @@
 /* ④ 저울 */
 .infog svg .beam { transition: transform .9s cubic-bezier(.4,1.5,.5,1); transform-box: view-box; transform-origin: 200px 92px; }
 .infog svg .pan { transition: transform .9s cubic-bezier(.4,1.5,.5,1); }
+.infog .fade { opacity: .62; }
 .infog svg .coin { fill: #f4b740; stroke: #b98316; stroke-width: 1.5; transition: opacity .3s; }
 .sc-note { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 12px; min-height: 112px; }
 .sc-note b { display: block; font-size: .98rem; letter-spacing: -.02em; }
 .sc-note ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; line-height: 1.6; }
 
 /* ⑤ 숫자로 보기 */
+.infog .waffle { max-width: 300px; gap: 4px; }
 .infog .waffle i.gray { background: #e2e2de; }
 .infog .waffle i.hot { background: var(--brand); }
 .infog .legend b.gray { background: #e2e2de; }
 .infog .legend b.hot { background: var(--brand); }
-.infog .bars.why .bar-row { grid-template-columns: 110px 1fr; }
+.infog .bars.why .bar-row { grid-template-columns: 132px 1fr; font-size: .84rem; }
 .infog .subhead { font-weight: 800; font-size: .9rem; margin: 18px 0 8px; padding-top: 14px; border-top: 1px dashed var(--line); }
 
 /* ⑥ 신호 체크 */
@@ -78,7 +80,7 @@
   .mf-case { grid-template-columns: 48px 1fr; padding: 12px 12px 10px; min-height: 280px; }
   .mf-case svg { width: 48px; height: 48px; }
   .mf-case dl { grid-template-columns: 54px 1fr; font-size: .86rem; }
-  .infog .bars.why .bar-row { grid-template-columns: 92px 1fr; font-size: .82rem; }
+  .infog .bars.why .bar-row { grid-template-columns: 104px 1fr; font-size: .8rem; }
   .helpbox .row { grid-template-columns: 82px 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -89,7 +91,7 @@
   .infog.on .pop, .infog.on .dr, .infog.on .fade, .infog.on .mv { animation-play-state: running; }
 }
 @keyframes m-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
-@keyframes m-fade { from { opacity: 1; } to { opacity: .28; } }
+@keyframes m-fade { from { opacity: 0; } to { opacity: .62; } }
 @keyframes m-mv { 0% { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)); } 20% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 </style>
 </head>
@@ -123,11 +125,10 @@
         <g class="after" style="--t:.55s"><rect x="272" y="143" width="124" height="44" rx="22" fill="#fff" stroke="#0f1524" stroke-width="1.5"/><text x="334" y="163" text-anchor="middle" class="tb">관중·시청자</text><text x="334" y="179" text-anchor="middle" class="ts">결과가 궁금하다</text></g>
         <g class="after" style="--t:.9s"><rect x="130" y="262" width="140" height="44" rx="22" fill="#fff" stroke="#0f1524" stroke-width="1.5"/><text x="200" y="282" text-anchor="middle" class="tb">중계료·후원</text><text x="200" y="298" text-anchor="middle" class="ts">보는 사람이 많으니까</text></g>
         <g class="after" style="--t:1.25s"><rect x="4" y="143" width="124" height="44" rx="22" fill="#fff" stroke="#0f1524" stroke-width="1.5"/><text x="66" y="163" text-anchor="middle" class="tb">리그·구단</text><text x="66" y="179" text-anchor="middle" class="ts">선수를 키우고 연봉</text></g>
-        <g class="after" style="--t:1.5s" fill="#0f1524"><path d="M296 92 l10 -2 l-2 10z"/><path d="M300 240 l2 10 l-10 -2z"/><path d="M104 240 l-10 2 l2 -10z"/><path d="M100 90 l-2 -10 l10 2z"/></g>
-        <g class="after" style="--t:1.7s"><text x="200" y="152" text-anchor="middle" class="tbrand">결과는</text><text x="200" y="172" text-anchor="middle" class="tbrand">아무도 모른다</text><text x="200" y="190" text-anchor="middle" class="ts">= 모두가 믿는 약속</text></g>
-        <g class="pop" style="--t:2.8s"><path d="M244 4 L226 34 L240 36 L222 70 L262 30 L246 28 L262 4Z" fill="#e5392c"/></g>
-        <g class="pop" style="--t:3s"><rect x="270" y="4" width="104" height="26" rx="13" fill="#e5392c"/><text x="322" y="22" text-anchor="middle" class="tw">승부조작</text></g>
-        <g class="fade" style="--t:3.3s"><rect x="272" y="143" width="124" height="44" rx="22" fill="#efeee9"/><rect x="130" y="262" width="140" height="44" rx="22" fill="#efeee9"/><rect x="4" y="143" width="124" height="44" rx="22" fill="#efeee9"/></g>
+                <g class="after" style="--t:1.7s"><text x="200" y="152" text-anchor="middle" class="tbrand">결과는</text><text x="200" y="172" text-anchor="middle" class="tbrand">아무도 모른다</text><text x="200" y="190" text-anchor="middle" class="ts">= 모두가 믿는 약속</text></g>
+        <g class="pop" style="--t:2.8s"><path d="M300 0 L280 30 L294 32 L271 62 L318 24 L302 22 L320 0Z" fill="#e5392c"/></g>
+        <g class="pop" style="--t:3s"><rect x="300" y="64" width="96" height="26" rx="13" fill="#e5392c"/><text x="348" y="82" text-anchor="middle" class="tw">승부조작</text></g>
+        <g class="fade" style="--t:3.3s"><rect x="130" y="24" width="140" height="44" rx="22" fill="#efeee9"/><rect x="272" y="143" width="124" height="44" rx="22" fill="#efeee9"/><rect x="130" y="262" width="140" height="44" rx="22" fill="#efeee9"/><rect x="4" y="143" width="124" height="44" rx="22" fill="#efeee9"/></g>
         <g class="after" style="--t:3.4s" stroke="#e5392c" stroke-width="3" stroke-linecap="round"><path d="M310 108 l14 14 M324 108 l-14 14"/><path d="M290 236 l14 14 M304 236 l-14 14"/><path d="M96 236 l14 14 M110 236 l-14 14"/><path d="M76 108 l14 14 M90 108 l-14 14"/></g>
         <g class="after" style="--t:3.8s"><rect x="28" y="318" width="344" height="30" rx="15" fill="#0f1524"/><text x="200" y="338" text-anchor="middle" class="tw">한 사람이 속이면 고리 전체가 끊긴다</text></g>
       </svg>
@@ -160,7 +161,7 @@
 
     <h2>지지 않아도 되는 조작, 불법 도박과의 연결 고리</h2>
     <p>왜 하필 ‘1회 볼넷’이나 ‘일부러 하는 실수’였을까요? 경기를 통째로 져 주면 팀과 감독, 팬이 금방 알아챕니다. 하지만 1회에 볼넷 하나를 내주는 일은 누구에게나 일어날 수 있습니다. 경기 결과는 그대로이니 관중은 속은 줄도 모릅니다.</p>
-    <p>이런 작은 장면이 돈이 되는 곳이 <strong>불법 스포츠 도박 사이트</strong>입니다. 조작을 꾸미는 사람들은 그 장면이 일어날 것을 미리 알고 불법 사이트에 돈을 겁니다. 2012년 사건을 수사한 검찰은 불법 사이트에서 한 번에 걸 수 있는 돈이 법으로 허용된 체육진흥투표권(스포츠토토)의 약 10배에 이른다는 점을 승부조작의 배경으로 꼽았습니다. 걸 수 있는 돈이 클수록 선수에게 건넬 ‘뒷돈’도 커집니다.</p>
+    <p>이런 작은 장면이 돈이 되는 곳이 <strong>불법 스포츠 도박 사이트</strong>입니다. 조작을 꾸미는 사람들은 그 장면이 일어날 것을 미리 알고 불법 사이트에 돈을 겁니다. 2012년 사건 보도에 따르면 불법 사이트는 한 번에 걸 수 있는 돈이 법으로 허용된 스포츠토토의 약 10배였습니다. 걸 수 있는 돈이 클수록 선수에게 건넬 ‘뒷돈’도 커집니다.</p>
 
     <figure class="infog">
       <div class="ig-head"><span class="ig-title">승부조작은 이렇게 굴러간다</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
@@ -170,7 +171,7 @@
           <text x="14" y="26" class="tb">① ‘아는 사람’이 돈을 건넨다</text>
           <circle cx="64" cy="58" r="13" fill="#3a4466"/><path d="M44 106 v-22 a20 16 0 0 1 40 0 v22z" fill="#3a4466"/>
           <circle cx="166" cy="58" r="13" fill="#f2c9a5"/><path d="M152 54 a14 14 0 0 1 28 0 h8 v4 h-36z" fill="#2b3a67"/><path d="M146 106 v-22 a20 16 0 0 1 40 0 v22z" fill="#eef1f7" stroke="#c5ccda"/>
-          <text x="226" y="62" class="ts">선수 출신 브로커,</text><text x="226" y="80" class="ts">선후배·지인이</text><text x="226" y="98" class="ts">먼저 다가오는 일이 많았다</text></g>
+          <text x="226" y="62" class="ts">선수 출신 브로커처럼</text><text x="226" y="80" class="ts">아는 사람이 먼저</text><text x="226" y="98" class="ts">다가온 경우가 많았다</text></g>
         <g class="mv" style="--t:.5s;--dx:-34px"><rect x="102" y="74" width="30" height="20" rx="2" fill="#f4b740" stroke="#b98316"/><path d="M102 74 l15 11 l15 -11" fill="none" stroke="#b98316"/></g>
         <!-- ② -->
         <g class="after" style="--t:1.2s"><rect x="0" y="134" width="400" height="128" rx="10" fill="#fbfaf7" stroke="#e5e3dc"/>
@@ -190,8 +191,8 @@
           <path d="M38 336 l16 16 M54 336 l-16 16" stroke="#e5392c" stroke-width="3" stroke-linecap="round"/>
           <path d="M76 346 H120" stroke="#1d1d1b" stroke-width="2"/><path d="M120 340 L128 346 L120 352Z" fill="#1d1d1b"/>
           <circle cx="152" cy="330" r="11" fill="#3a4466"/><path d="M134 372 v-18 a18 13 0 0 1 36 0 v18z" fill="#3a4466"/>
-          <text x="190" y="334" class="ts">선수에게 준 돈보다</text><text x="190" y="352" class="ts">훨씬 큰 돈이 조작 세력에게</text><text x="190" y="370" class="ts">선수에게는 범죄 기록이 남는다</text></g>
-        <g class="pop" style="--t:2.9s"><circle class="coin" cx="128" cy="318" r="7"/></g><g class="pop" style="--t:3.05s"><circle class="coin" cx="168" cy="312" r="7"/></g><g class="pop" style="--t:3.2s"><circle class="coin" cx="176" cy="326" r="7"/></g>
+          <text x="190" y="334" class="ts">결과를 미리 안 조작 세력은</text><text x="190" y="352" class="ts">불법 사이트에서 돈을 노린다</text><text x="190" y="370" class="ts">선수에게는 범죄 기록이 남는다</text></g>
+        <g class="pop" style="--t:2.9s"><circle class="coin" cx="88" cy="330" r="6"/></g><g class="pop" style="--t:3.05s"><circle class="coin" cx="102" cy="326" r="6"/></g><g class="pop" style="--t:3.2s"><circle class="coin" cx="96" cy="318" r="6"/></g>
         <g class="after" style="--t:3.5s"><rect x="30" y="390" width="340" height="30" rx="15" fill="#0f1524"/><text x="200" y="410" text-anchor="middle" class="tw">관중은 속은 줄도 모른다</text></g>
       </svg>
       <figcaption>2011~2016년 한국 프로스포츠 승부조작 사건의 수사·재판 보도를 바탕으로 흐름만 단순하게 그렸습니다. 도박 방법은 다루지 않습니다.</figcaption>
@@ -218,8 +219,8 @@
             <g id="coins"></g>
             <text id="amt" x="66" y="190" text-anchor="middle" class="tb">받은 돈</text></g>
           <g class="pan" id="panR"><path d="M334 92 L308 156 M334 92 L360 156" stroke="#6e6e69" stroke-width="1.5"/><path d="M294 156 H374 a40 14 0 0 1 -80 0z" fill="#c9c6bd"/>
-            <rect id="cost" x="304" y="116" width="60" height="40" rx="4" fill="#0f1524" opacity="0"/>
-            <text id="costT" x="334" y="141" text-anchor="middle" class="tw" opacity="0">대가</text>
+            <rect id="cost" x="300" y="98" width="68" height="58" rx="4" fill="#0f1524" opacity="0"/>
+            <text id="costT" x="334" y="124" text-anchor="middle" class="tw" opacity="0">선수 생활</text><text x="334" y="142" text-anchor="middle" class="tw2" id="costT2" opacity="0">형사 처벌</text>
             <text x="334" y="190" text-anchor="middle" class="tb">치른 대가</text></g>
         </g>
       </svg>
@@ -227,26 +228,26 @@
       <figcaption>투수 A는 유창식(2014년 한화, 1회 고의 볼넷 두 경기), 투수 B는 이태양(NC), 감독 C는 강동희(프로농구) 전 감독입니다. 모두 법원에서 유죄 판결을 받았습니다. 금액과 처벌은 서울신문·OSEN·경향신문 보도를 따랐습니다.</figcaption>
     </figure>
 
-    <p>영구 실격이나 영구 제명은 그 리그에서 다시는 선수나 지도자로 일할 수 없다는 뜻입니다. 한국 프로야구에서 승부조작으로 영구 실격된 선수는 2012년의 두 투수와 2017년의 이태양까지 세 명입니다. 2011년 K리그는 47명을 퇴출하면서 대한축구협회에 건의해 아마추어 축구에서도 일하지 못하게 했습니다. 몇백만 원, 몇천만 원과 바꾼 것은 어릴 때부터 쌓아 온 꿈이었습니다.</p>
+    <p>영구 실격이나 영구 제명은 그 리그에서 다시는 선수나 지도자로 일할 수 없다는 뜻입니다. 한국 프로야구에서 승부조작으로 영구 실격된 선수는 2012년의 두 투수와 2017년의 이태양까지 세 명입니다. 2011년 K리그에서는 47명이 선수 자격과 리그 안의 모든 직무를 영구히 잃었습니다. 몇백만 원, 몇천만 원과 바꾼 것은 어릴 때부터 쌓아 온 꿈이었습니다.</p>
 
     <h2>청소년에게 다가온 불법 스포츠 도박</h2>
-    <p>불법 스포츠 도박은 선수만의 문제가 아닙니다. 스마트폰 하나로 누구나 접속할 수 있게 되면서 청소년에게도 가까이 다가왔습니다. 먼저 분명히 해 둘 것이 있습니다. <strong>법으로 허용된 스포츠토토도 청소년은 이용할 수 없고</strong>, 스포츠토토를 흉내 낸 사이트는 모두 불법입니다. “정부가 허가했다”고 써 붙인 사이트도 거짓인 경우가 많습니다.</p>
-    <p>한국도박문제예방치유원이 2025년 전국 초·중·고 학생 1만 3,481명을 조사한 결과, 도박을 해 본 적이 있는 학생은 <strong>4.0%</strong>였습니다. 전체 청소년으로 넓히면 약 15만 7,000명입니다. 도박을 해 본 학생 가운데 16.0%는 온라인으로 스포츠 경기 결과에 돈을 건 경험이 있었습니다.</p>
+    <p>불법 스포츠 도박은 선수만의 문제가 아닙니다. 스마트폰 하나로 누구나 접속할 수 있게 되면서 청소년에게도 가까이 다가왔습니다. 먼저 분명히 해 둘 것이 있습니다. <strong>법으로 허용된 스포츠토토(베트맨)도 청소년은 이용할 수 없습니다.</strong> 그 밖에 경기 결과에 돈을 걸게 하는 사이트는 모두 불법입니다.</p>
+    <p>한국도박문제예방치유원이 2025년 전국 633개 학교 학생 1만 3,481명을 조사한 결과, 도박을 해 본 적이 있는 학생은 <strong>4.0%</strong>였습니다. 전체 청소년으로 넓히면 약 15만 7,000명입니다. 해 본 도박의 종류를 보면 온라인으로 스포츠 경기 결과에 돈을 거는 것이 16.0%였습니다.</p>
 
     <figure class="infog">
       <div class="ig-head"><span class="ig-title">청소년 도박, 어떻게 시작될까</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
       <div class="waffle" aria-hidden="true" id="wf"></div>
       <div class="legend"><span><b class="hot"></b>도박 광고를 본 적 있다 54.0%</span><span><b class="gray"></b>본 적 없다</span></div>
-      <div class="subhead">처음 도박을 한 이유 (1·2순위를 합한 비율)</div>
+      <div class="subhead">처음 도박을 한 이유</div>
       <div class="bars why">
         <div class="bar-row"><span>재미있을 것 같아서</span><div class="bar best"><i style="--w:58.5%;--t:.2s"></i><em style="--w:58.5%;--t:.2s">58.5%</em></div></div>
         <div class="bar-row"><span>친구와 함께 하려고</span><div class="bar"><i style="--w:32.5%;--t:.4s"></i><em style="--w:32.5%;--t:.4s">32.5%</em></div></div>
         <div class="bar-row"><span>친구·선배가 권해서</span><div class="bar"><i style="--w:21.7%;--t:.6s"></i><em style="--w:21.7%;--t:.6s">21.7%</em></div></div>
       </div>
-      <figcaption>한국도박문제예방치유원 ‘2025년 청소년 도박 실태조사’(초4~고3 1만 3,481명). 100칸 가운데 색칠한 칸이 광고를 본 학생입니다. 광고는 인터넷 배너·팝업(38.7%), 문자(33.6%), SNS 게시물(19.3%)로 많이 접했습니다. 이유는 도박을 해 본 학생에게 물은 결과입니다.</figcaption>
+      <figcaption>한국도박문제예방치유원 ‘2025년 청소년 도박 실태조사’(전국 633개 학교 학생 1만 3,481명). 100칸 가운데 색칠한 칸이 광고를 본 학생입니다. 광고는 인터넷 배너·팝업(38.7%), 문자(33.6%), SNS 게시물(19.3%)로 많이 접했습니다. 이유는 도박을 해 본 학생에게 물은 결과입니다.</figcaption>
     </figure>
 
-    <p>숫자가 보여 주는 시작은 거창하지 않습니다. 광고를 보고, 재미로, 친구와 함께. 하지만 불법 도박은 잃은 돈을 되찾으려고 더 거는 일이 반복되도록 만들어져 있습니다. 도박 자금을 마련하려고 부모님 돈에 손을 대거나 사채를 쓰고, 사기·절도 같은 다른 범죄로 이어지는 청소년 사례도 보도되고 있습니다. 불법 사이트에 돈을 건 것만으로도 처벌 대상이 된다는 점도 기억해야 합니다.</p>
+    <p>숫자가 보여 주는 시작은 거창하지 않습니다. 광고를 보고, 재미로, 친구와 함께. 하지만 도박은 잃은 돈을 되찾으려고 다시 거는 일이 반복되기 쉽습니다. 건강보험심사평가원 자료로는 도박 중독으로 치료받은 19세 이하 환자가 2017년 49명에서 2021년 141명으로 늘었습니다. 불법 사이트에 돈을 건 것만으로도 처벌 대상이 된다는 점도 기억해야 합니다.</p>
 
     <figure class="infog" id="ck">
       <div class="ig-head"><span class="ig-title">혹시 나나 친구에게 이런 모습이 있을까?</span><button type="button" class="ig-replay ck-reset">처음으로 ↻</button></div>
@@ -269,7 +270,7 @@
     </div>
 
     <h2>공정함을 지키는 사람들</h2>
-    <p>승부조작이 드러난 뒤 리그들은 선수 교육을 늘리고, 자진 신고 제도와 신고 포상금을 두었습니다. 2011년 K리그는 검찰 수사 전에 스스로 털어놓은 선수 25명에게는 봉사와 보호관찰을 마치면 복귀를 검토할 기회를 주었고, 2016년 프로야구에서도 자진 신고한 선수는 영구 실격보다 가벼운 징계를 받았습니다. 잘못된 제안을 받았을 때 가장 먼저 할 일은 거절하고 알리는 것입니다.</p>
+    <p>리그는 처벌만 하지 않았습니다. 2011년 K리그는 스스로 털어놓은 25명에게 보호관찰과 사회봉사를 마치면 복귀를 검토할 길을 열어 두었고, 2016년 프로야구에서도 스스로 털어놓은 유창식은 영구 실격 대신 3년 실격을 받았습니다. 잘못된 제안을 받았을 때 가장 먼저 할 일은 거절하고 알리는 것입니다.</p>
     <p>스포츠의 공정함은 심판이나 법만으로 지켜지지 않습니다. 최선을 다하는 선수, 그 경기를 믿고 응원하는 팬, 그리고 불법 도박에 손대지 않는 한 사람 한 사람이 함께 지키는 약속입니다.</p>
 
     <div class="summary3">
@@ -283,7 +284,7 @@
 
     <blockquote class="fact"><span class="q">생각해보기 ▸</span> 승부조작으로 영구 실격된 선수에게 몇 년 뒤 다시 기회를 주어야 할까요? 2011년 K리그처럼 스스로 털어놓은 사람과 끝까지 숨긴 사람을 다르게 대하는 것은 공정할까요? ‘팬의 믿음’, ‘다시 시작할 기회’, ‘다른 선수에게 주는 메시지’를 생각하며 이야기해 봅시다.</blockquote>
 
-    <p class="refs"><b>참고한 자료</b> · 서울신문, 프로축구연맹 승부조작 징계 보도(2011.8.26) · Wikipedia, 2011 South Korean football betting scandal · Al Jazeera, 한국 배구·야구 승부조작 기소 보도(2012.3.14) · OSEN, 경기조작 박현준·김성현 영구실격 전망 보도(2012.3) · The Korea Times, 두 야구 선수 1심 판결 보도(2012.4.18) · The Korea Herald, 강동희 감독 기소 보도(2013.3.29) · 경향신문, 강동희 감독 공판 보도(2013.4.22) · OSEN, 한국 농구 사건 정리 보도(강동희 판결·KBL 영구제명) · 서울신문, 유창식 승부조작 경찰 수사 보도(2016.7.26) · OSEN, 이태양 영구실격과 역대 KBO 영구실격 사례(2017.1.26) · OSEN, 2016시즌 승부조작 사태 결과 정리(2017.11.25) · 문화체육관광부, 국민체육진흥법 개정 보도자료(2012.2.7) · 일간스포츠, 합법 스포츠토토도 청소년은 이용할 수 없어(2023.5.30) · 헤럴드경제, 한국도박문제예방치유원 2025년 청소년 도박 실태조사 결과 보도(2025.12.30) · OSEN, 청소년 불법 도박 기획 기사(2024.9.26) · 대한민국 정책브리핑, 자녀 도박 문제 신호 안내(2024.4.1) · 스포츠경향, 불법스포츠토토 신고센터 안내(2026.4.12) · 시사경제, 도박 상담 전화 1336 안내</p>
+    <p class="refs"><b>참고한 자료</b> · 서울신문, 프로축구연맹 승부조작 징계 보도(2011.8.26) · Wikipedia, 2011 South Korean football betting scandal · Al Jazeera, 한국 배구·야구 승부조작 기소 보도(2012.3.14) · OSEN, 경기조작 박현준·김성현 영구실격 전망 보도(2012.3) · The Korea Times, 두 야구 선수 1심 판결 보도(2012.4.18) · The Korea Herald, 강동희 감독 기소 보도(2013.3.29) · 경향신문, 강동희 감독 공판 보도(2013.4.22) · OSEN, 한국 농구 사건 정리 보도(강동희 판결·KBL 영구제명) · 서울신문, 유창식 승부조작 경찰 수사 보도(2016.7.26) · OSEN, 이태양 영구실격과 역대 KBO 영구실격 사례(2017.1.26) · OSEN, 2016시즌 승부조작 사태 결과 정리(2017.11.25) · 문화체육관광부, 국민체육진흥법 개정 보도자료(2012.2.7) · 일간스포츠, 합법 스포츠토토도 청소년은 이용할 수 없어(2023.5.30) · 헤럴드경제, 한국도박문제예방치유원 2025년 청소년 도박 실태조사 결과 보도(2025.12.30) · OSEN, 청소년 불법 도박 기획 기사(2024.9.26) · 대한민국 정책브리핑, 자녀 도박 문제 신호 안내(2024.4.1) · 스포츠경향, 불법스포츠토토 신고센터 안내(2026.4.12)</p>
   </div>
 </article>
 
@@ -332,12 +333,12 @@ document.querySelectorAll('.infog').forEach(function (f) {
   var DATA = [
     { icon: ['soccer'], t: '프로축구 K리그', s: '2010~2011년 경기 · 2011년 수사',
       a: '검찰 수사로 K리그 여러 구단 선수들이 브로커에게 돈을 받고 경기 결과를 조작한 사실이 드러났습니다.',
-      b: '선수 출신 브로커와 조직이 선수에게 돈을 건네고, 조작한 경기에 불법 도박 사이트에서 돈을 걸었습니다.',
-      c: '2011년 8월 프로축구연맹이 선수 40명과 선수 출신 브로커 7명, 모두 47명을 K리그에서 영구 퇴출했습니다. 대한축구협회에 건의해 아마추어 축구에서도 일하지 못하게 했습니다.' },
+      b: '브로커와 조직폭력배가 선수에게 돈을 건네고, 조작한 경기에 불법 도박 사이트에서 돈을 걸었습니다.',
+      c: '2011년 8월 프로축구연맹이 선수 40명과 선수 출신 브로커 7명, 모두 47명의 K리그 선수 자격과 리그 안의 모든 직무를 영구히 박탈했습니다. 연루된 7개 구단은 스포츠토토 지원금이 깎였습니다.' },
     { icon: ['volley', 'base'], t: '프로배구·프로야구', s: '2010~2011년 23경기 · 2012년 기소',
       a: '대구지검이 배구 선수 16명과 프로야구 LG 투수 2명, 돈을 대거나 건넨 13명을 재판에 넘겼습니다.',
       b: '배구 선수들은 받기·토스·공격에서 일부러 실수했고, 야구 투수들은 1회에 일부러 볼넷을 내줬습니다.',
-      c: '투수 박현준·김성현은 2012년 4월 징역 6개월에 집행유예 2년, 벌금 700만 원, 사회봉사 120시간을 선고받았고 KBO에서 영구 실격됐습니다. 배구 선수들도 출전 정지나 영구 제명 같은 징계를 받았습니다.' },
+      c: '투수 박현준·김성현은 2012년 4월 징역 6개월에 집행유예 2년, 벌금 700만 원, 사회봉사 120시간을 선고받았고 KBO에서 영구 실격됐습니다.' },
     { icon: ['basket'], t: '프로농구', s: '2011년 2~3월 4경기 · 2013년 구속 기소',
       a: '현역 감독이던 강동희 감독이 브로커에게 돈을 받고 경기를 조작한 혐의로 구속 기소됐습니다.',
       b: '모두 4,700만 원을 받고 주전 선수 대신 후보 선수를 내보내는 방식으로 경기에 영향을 주었습니다.',
@@ -368,12 +369,12 @@ document.querySelectorAll('.infog').forEach(function (f) {
   var fig = document.getElementById('sc'); if (!fig) return;
   var NS = 'http://www.w3.org/2000/svg';
   var CASES = [
-    { n: 2, amt: '300만 원', name: '투수 A (유창식)', cost: ['징역 8개월, 집행유예 2년', 'KBO 3년 실격 (스스로 털어놓아 줄어든 징계)', '유망주로 받던 기대와 선수 경력'] },
+    { n: 2, amt: '300만 원', name: '투수 A (유창식)', cost: ['징역 8개월, 집행유예 2년', 'KBO 3년 실격 (스스로 털어놓아 줄어든 징계)', '승부조작 선수라는 기록'] },
     { n: 5, amt: '2,000만 원', name: '투수 B (이태양)', cost: ['징역 10개월, 집행유예 2년', 'KBO 영구 실격, 한국 프로야구에서 다시 일할 수 없음'] },
     { n: 9, amt: '4,700만 원', name: '감독 C (강동희)', cost: ['징역 10개월 (실형), 추징금 4,700만 원', 'KBL 영구 제명', '국내 프로스포츠 감독 첫 승부조작 실형'] }
   ];
   var btns = fig.querySelectorAll('.mf-picks button'), beam = fig.querySelector('#scBeam'), panL = fig.querySelector('#panL'), panR = fig.querySelector('#panR');
-  var coins = fig.querySelector('#coins'), amt = fig.querySelector('#amt'), cost = fig.querySelector('#cost'), costT = fig.querySelector('#costT'), note = fig.querySelector('.sc-note');
+  var coins = fig.querySelector('#coins'), amt = fig.querySelector('#amt'), cost = fig.querySelector('#cost'), costT = fig.querySelector('#costT'), costT2 = fig.querySelector('#costT2'), note = fig.querySelector('.sc-note');
   function tilt(deg) {
     beam.style.transform = 'rotate(' + deg + 'deg)';
     var r = deg * Math.PI / 180;
@@ -392,11 +393,11 @@ document.querySelectorAll('.infog').forEach(function (f) {
       coins.appendChild(e);
     }
     amt.textContent = c.amt;
-    cost.setAttribute('opacity', '0'); costT.setAttribute('opacity', '0');
+    cost.setAttribute('opacity', '0'); costT.setAttribute('opacity', '0'); costT2.setAttribute('opacity', '0');
     tilt(-12);
     clearTimeout(timer);
     timer = setTimeout(function () {
-      cost.setAttribute('opacity', '1'); costT.setAttribute('opacity', '1');
+      cost.setAttribute('opacity', '1'); costT.setAttribute('opacity', '1'); costT2.setAttribute('opacity', '1');
       tilt(14);
     }, 700);
     note.innerHTML = '<b></b><ul></ul>';
@@ -406,6 +407,8 @@ document.querySelectorAll('.infog').forEach(function (f) {
   }
   btns.forEach(function (b, i) { b.addEventListener('click', function () { run(i); }); });
   tilt(0);
+  var scIo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { scIo.disconnect(); if (!fig.querySelector('.mf-picks .on')) run(0); } }, { threshold: 0.5 });
+  scIo.observe(fig);
 })();
 
 /* ⑥ 신호 체크 */
