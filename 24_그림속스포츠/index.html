@@ -52,16 +52,23 @@
 .ssr-help { font-size: .8rem; color: var(--ink-soft); line-height: 1.5; margin: 4px 0 12px; }
 .ssr-stage { position: relative; user-select: none; -webkit-user-select: none; }
 .ssr-stage img { display: block; width: 100%; height: auto; box-shadow: var(--print); }
-.ssr-pin {
-  position: absolute; left: var(--x); top: var(--y); width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0;
-  border-radius: 50%; border: 2px solid #fff; background: var(--brand); color: #fff;
-  font-family: inherit; font-size: .74rem; font-weight: 800; line-height: 22px; text-align: center;
-  cursor: pointer; box-shadow: 0 2px 6px rgba(15,21,36,.35); transition: transform .2s, background .2s; -webkit-tap-highlight-color: transparent;
-}
-.ssr-pin::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
-.ssr-pin.seen { background: #8c8577; }
-.ssr-pin.on { background: var(--ink); transform: scale(1.18); z-index: 3; }
-.ssr-pin:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.ssr-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ssr-dim { fill: #2a1f12; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.ssr.sel .ssr-dim { opacity: .42; }
+.ssr-cut { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.ssr-cut .hit { fill: rgba(255,253,246,0); transition: fill .2s; }
+.ssr-cut .shade, .ssr-cut .line { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 7 5; }
+.ssr-cut .shade { stroke: rgba(42,31,18,.55); stroke-width: 4.5; }
+.ssr-cut .line { stroke: #fffdf6; stroke-width: 2.4; }
+.ssr-cut:hover .hit, .ssr-cut:focus-visible .hit { fill: rgba(255,253,246,.22); }
+.ssr-cut:focus-visible .line { stroke: #ffd36a; stroke-width: 3.2; }
+.ssr-cut.seen .line { stroke: rgba(255,253,246,.7); }
+.ssr-cut.seen .shade { stroke: rgba(42,31,18,.3); }
+.ssr.sel .ssr-cut, .ssr.on.sel .ssr-cut { opacity: .4; }
+.ssr-lift { pointer-events: none; transform-box: fill-box; transform-origin: 50% 60%; opacity: 0; }
+.ssr-lift.up { opacity: 1; transform: translate(0, -10px) scale(1.07) rotate(-1.2deg); }
+.ssr-paper { fill: #fffdf6; stroke: #fffdf6; stroke-width: 22; stroke-linejoin: round; }
+.ssr-edge { fill: none; stroke: rgba(42,31,18,.18); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .ssr-bubble {
   position: absolute; z-index: 4; left: 0; top: 0; width: max-content; max-width: min(250px, 72%);
   background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 8px 13px;
@@ -76,7 +83,7 @@
 .ssr-bubble[hidden] { display: none; }
 .ssr-note { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; min-height: 92px; }
 .ssr-who { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .98rem; letter-spacing: -.02em; }
-.ssr-who i { flex: none; display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-style: normal; font-size: .72rem; line-height: 22px; text-align: center; }
+.ssr-who i { flex: none; display: inline-block; width: 18px; height: 22px; background: #fffdf6; border: 1.5px dashed #8c7a5c; border-radius: 4px; transform: rotate(-6deg); box-shadow: 1px 2px 0 rgba(42,31,18,.15); }
 .ssr-text { font-size: .9rem; line-height: 1.6; color: var(--ink); margin: 6px 0 0; }
 .ssr-nav { display: flex; justify-content: space-between; margin-top: 10px; }
 .ssr-nav button { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 5px 14px; font: inherit; font-size: .8rem; color: var(--ink); cursor: pointer; }
@@ -85,17 +92,16 @@
 .refs { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 26px; }
 .refs b { color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
-  .ssr-pin { animation: ssr-pop .4s ease-out backwards paused; animation-delay: calc(var(--i) * 70ms); }
-  .ssr.on .ssr-pin { animation-play-state: running; }
-  .ssr.on:not(.used) .ssr-pin:not(.seen)::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--brand); animation: ssr-ping 2s ease-out infinite; animation-delay: calc(1s + var(--i) * 70ms); }
+  .ssr-cut { opacity: 0; transition: opacity .5s; transition-delay: calc(var(--i) * 60ms); }
+  .ssr.on .ssr-cut { opacity: 1; }
+  .ssr.on:not(.used) .ssr-cut:not(.seen) .line, .ssr.on:not(.used) .ssr-cut:not(.seen) .shade { animation: ssr-march 1.2s linear infinite; }
+  .ssr-lift { transition: transform .32s cubic-bezier(.2,1.4,.4,1), opacity .18s; }
   .ssr-bubble.pop { animation: ssr-bub .22s ease-out; }
 }
-@keyframes ssr-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
-@keyframes ssr-ping { 0% { opacity: .8; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes ssr-march { to { stroke-dashoffset: -24; } }
 @keyframes ssr-bub { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: none; } }
 @media (max-width: 520px) {
   .article figure.ssr { padding: 14px 12px 12px; margin-left: -4px; margin-right: -4px; }
-  .ssr-pin { width: 24px; height: 24px; margin: -12px 0 0 -12px; line-height: 20px; font-size: .7rem; }
   .ssr-bubble { font-size: .88rem; padding: 7px 11px; max-width: min(220px, 78%); }
   .infog .bow-grid { gap: 8px; }
 }
@@ -124,18 +130,18 @@
     <p>그 가운데 가장 유명한 작품이 단원 <strong>김홍도</strong>(1745~1806?)의 『단원 풍속도첩』입니다. 25점의 그림을 묶은 화첩으로, 1970년 보물로 지정되었고 지금은 국립중앙박물관에 있습니다. 서당, 타작, 빨래터 같은 일상과 함께 <strong>씨름</strong>과 <strong>활쏘기</strong> 장면이 들어 있습니다. 가로 22.2cm, 세로 26.9cm의 작은 종이에 배경은 거의 그리지 않고 사람만 그렸는데도, 경기장의 소리가 들리는 것 같은 그림입니다.</p>
 
     <h2>김홍도 「씨름」 속으로 들어가 보기</h2>
-    <p>단옷날 같은 명절이면 마을 공터에 씨름판이 벌어졌습니다. 아래 그림의 번호를 하나씩 눌러 보세요. 그림 속 사람들이 무슨 생각을 하고 있었을지 말풍선으로 들려주고, 그림에서 실제로 무엇을 볼 수 있는지 설명이 나옵니다.</p>
+    <p>단옷날 같은 명절이면 마을 공터에 씨름판이 벌어졌습니다. 아래 그림에서 점선으로 둘러싼 사람을 하나씩 눌러 보세요. 누르면 그 사람이 종이 인형처럼 오려져 떠오르고, 무슨 생각을 하고 있었을지 말풍선으로 들려주며, 그림에서 실제로 무엇을 볼 수 있는지 설명이 나옵니다.</p>
 
     <figure class="ssr" id="ssr">
-      <div class="ssr-head"><span class="ssr-title">번호를 눌러 그림 속 사람을 만나 보세요</span><button type="button" class="ssr-close" hidden>말풍선 닫기</button></div>
+      <div class="ssr-head"><span class="ssr-title">점선을 눌러 그림 속 사람을 오려 내 보세요</span><button type="button" class="ssr-close" hidden>말풍선 닫기</button></div>
       <p class="ssr-help">말풍선 속 말은 표정과 몸짓을 보고 상상해서 붙인 것이고, 아래 설명은 그림에서 실제로 볼 수 있는 내용입니다.</p>
       <div class="ssr-stage">
         <img src="photo/ssireum.webp" width="1280" height="1541" alt="김홍도의 「씨름」 전체. 가운데에서 두 사람이 씨름을 하고, 구경꾼들이 위아래에 둥글게 둘러앉아 있다. 왼쪽에는 엿판을 든 엿장수가 서 있다">
         <div class="ssr-bubble" hidden></div>
       </div>
       <div class="ssr-note" aria-live="polite">
-        <div class="ssr-who"><i>?</i><span>누구부터 만나 볼까요?</span></div>
-        <p class="ssr-text">빨간 번호를 누르면 그 사람의 말풍선과 설명이 나타나요. 씨름꾼, 구경꾼, 엿장수, 그리고 벗어 둔 물건까지 모두 12곳입니다.</p>
+        <div class="ssr-who"><i></i><span>누구부터 오려 볼까요?</span></div>
+        <p class="ssr-text">하얀 점선 안을 누르면 그 사람이 오려져 나오면서 말풍선과 설명이 나타나요. 씨름꾼, 구경꾼, 엿장수, 그리고 벗어 둔 물건까지 모두 12곳입니다.</p>
         <div class="ssr-nav"><button type="button" class="ssr-prev">◂ 이전</button><button type="button" class="ssr-next">처음부터 보기 ▸</button></div>
       </div>
       <figcaption>김홍도 「씨름」, 『단원 풍속도첩』, 18세기 후반, 종이에 수묵담채, 국립중앙박물관 소장. <span class="credit">그림: <a href="https://commons.wikimedia.org/wiki/File:Danwon_Ssireum.jpg" target="_blank" rel="noopener">퍼블릭 도메인</a> · 위키미디어 공용(원출처 공유마당)</span></figcaption>
@@ -165,7 +171,7 @@
     </figure>
 
     <p>그럼 누가 이길까요? 상대를 들어 올린 사람은 입술을 깨물고 두 다리로 땅을 버티고 있고, 들린 사람은 한쪽 다리가 허공에 떠 있습니다. 오른쪽 아래 구경꾼들은 입을 벌린 채 손을 짚고 몸을 뒤로 젖혔습니다. 씨름꾼이 곧 그쪽으로 넘어올 것 같아 놀란 모습으로 보입니다. 김홍도는 승부가 갈리기 바로 직전의 순간을 붙잡아 그린 셈입니다.</p>
-    <p>그림 속에는 ‘옥에 티’도 있습니다. 미술사학자 오주석은 『옛 그림 읽기의 즐거움』에서, 몸을 젖힌 구경꾼의 두 손 가운데 하나가 반대로(왼손과 오른손이 바뀌어) 그려져 있다고 소개했습니다. 그림 속 12번을 눌러 직접 확인해 보세요.</p>
+    <p>그림 속에는 ‘옥에 티’도 있습니다. 미술사학자 오주석은 『옛 그림 읽기의 즐거움』에서, 몸을 젖힌 구경꾼의 두 손 가운데 하나가 반대로(왼손과 오른손이 바뀌어) 그려져 있다고 소개했습니다. 위 그림 오른쪽 아래의 몸을 젖힌 구경꾼을 눌러 직접 확인해 보세요.</p>
 
     <h2>조선 사람들은 씨름을 어떻게 했을까</h2>
     <p>오늘날 씨름 선수는 허리와 다리에 <strong>샅바</strong>를 매고 겨룹니다. 그런데 옛날에는 씨름하는 방법이 지역마다 달랐습니다. 샅바를 어느 쪽 다리에 매느냐에 따라 <strong>왼씨름</strong>과 <strong>오른씨름</strong>으로 나뉘었고, 허리띠만 잡는 <strong>띠씨름</strong>도 있었습니다. 지금은 왼씨름이 표준 방식입니다.</p>
@@ -318,29 +324,29 @@ document.querySelectorAll('.infog').forEach(function (f) {
 /* 「씨름」 속 인물 고르기 — x, y는 그림 너비·높이에 대한 % 위치 */
 (function () {
   var people = [
-    { x: 46.9, y: 40.6, name: '상대를 들어 올린 씨름꾼', say: '으읏… 조금만 더! 여기서 돌리면 끝이다!',
+    { poly: [545,565,600,555,650,570,670,620,690,700,720,760,760,830,800,900,860,980,900,1060,960,1095,955,1125,890,1120,860,1080,800,1000,740,960,700,1010,660,1060,560,1095,540,1080,600,1020,640,960,620,900,580,830,570,760,565,700,560,650,540,620,530,590], name: '상대를 들어 올린 씨름꾼', say: '으읏… 조금만 더! 여기서 돌리면 끝이다!',
       text: '고개를 숙이고 입술을 꽉 깨문 채, 두 다리로 땅을 단단히 버티고 있어요. 상대를 들어 올린 쪽이니 이길 가능성이 커 보입니다.' },
-    { x: 59.4, y: 37.8, name: '들린 씨름꾼', say: '어, 어? 내 다리가 왜 떠 있지?!',
+    { poly: [700,555,740,540,790,560,800,600,850,640,880,690,950,690,1010,700,1020,740,980,745,920,760,900,800,880,860,860,880,830,850,800,820,760,800,720,760,690,720,670,660,680,600], name: '들린 씨름꾼', say: '어, 어? 내 다리가 왜 떠 있지?!',
       text: '한쪽 다리가 허공에 들렸고, 눈썹이 걱정스럽게 올라갔어요. 두 사람은 허리에 샅바 없이 오른팔과 상대 다리에 천을 감아 잡는 ‘바씨름’을 하고 있습니다.' },
-    { x: 19.5, y: 48.3, name: '엿장수 소년', say: '엿 사세요~ 달콤한 엿이요!',
+    { poly: [205,712,250,700,295,712,300,760,325,790,330,880,320,960,300,1000,295,1120,285,1160,240,1160,200,1150,165,1110,160,1000,150,930,60,925,50,870,150,850,160,780,200,770,205,740], name: '엿장수 소년', say: '엿 사세요~ 달콤한 엿이요!',
       text: '모두 씨름판을 보는데 혼자 다른 곳을 보고 있어요. 목에 건 엿판을 들고 엿을 파는 소년입니다. 구경꾼이 많이 모인 곳은 장사하기에도 좋은 자리였겠지요.' },
-    { x: 27.3, y: 11.2, name: '부채로 얼굴을 가린 양반', say: '에헴, 나는 그냥 지나가다 본 거요…',
+    { poly: [258,138,300,126,338,112,345,82,385,82,392,110,430,128,432,150,410,160,420,200,440,260,430,340,420,420,380,440,330,400,310,330,300,250,310,190,300,160,262,152], name: '부채로 얼굴을 가린 양반', say: '에헴, 나는 그냥 지나가다 본 거요…',
       text: '갓을 쓰고 부채로 얼굴을 반쯤 가렸어요. 체면을 차려야 하는 양반이 씨름 구경하는 모습을 들키고 싶지 않았던 걸까요? 신분이 다른 사람들이 한데 섞여 앉은 것도 이 그림의 볼거리입니다.' },
-    { x: 16.4, y: 16.6, name: '무릎을 끌어안은 사내', say: '다음 판은 내 차례다. 잘 봐 둬야지.',
+    { poly: [165,205,200,195,240,205,250,250,290,270,330,300,360,340,380,380,360,420,300,430,250,440,200,470,160,450,140,380,140,300,160,270,158,235], name: '무릎을 끌어안은 사내', say: '다음 판은 내 차례다. 잘 봐 둬야지.',
       text: '수염 난 사내가 두 무릎을 끌어안고 앉아 승부를 지켜봐요. 무리 앞쪽에는 신발 한 켤레가 벗겨진 채 놓여 있어요. 혹시 다음 판에 나설 사람일까요?' },
-    { x: 46.1, y: 4.6, name: '몸을 앞으로 내민 구경꾼', say: '오오! 넘어간다, 넘어가!',
+    { poly: [520,40,560,25,610,25,650,50,700,90,710,140,690,180,670,210,640,205,600,170,560,150,530,110,515,75], name: '몸을 앞으로 내민 구경꾼', say: '오오! 넘어간다, 넘어가!',
       text: '그림 맨 위의 구경꾼은 땅을 짚고 몸을 씨름판 쪽으로 쭉 내밀었어요. 승부에 푹 빠진 모습입니다.' },
-    { x: 89.1, y: 9.0, name: '웃고 있는 오른쪽 위 구경꾼', say: '허허, 승부는 이미 났구먼!',
+    { poly: [1100,100,1140,80,1180,95,1200,130,1230,170,1250,230,1260,320,1250,380,1200,380,1150,375,1090,370,1065,340,1090,300,1095,250,1090,180,1100,140], name: '웃고 있는 오른쪽 위 구경꾼', say: '허허, 승부는 이미 났구먼!',
       text: '오른쪽 위 구경꾼들은 손을 땅에 짚고 바짝 다가앉아 웃고 있어요. 응원하는 쪽이 이기고 있는 걸까요?' },
-    { x: 9.4, y: 74.6, name: '부채를 든 노인', say: '젊은 사람들이 힘이 좋구먼.',
+    { poly: [55,1105,100,1090,150,1105,165,1150,200,1165,290,1160,295,1200,240,1230,190,1240,170,1300,140,1380,60,1390,20,1300,20,1220,55,1180,60,1140], name: '부채를 든 노인', say: '젊은 사람들이 힘이 좋구먼.',
       text: '왼쪽 아래 구경꾼들은 위쪽 무리보다 차분하게 앉아 경기를 지켜봐요. 부채를 든 노인이 고개를 들고 씨름판을 바라봅니다.' },
-    { x: 51.6, y: 92.6, name: '머리를 땋은 아이', say: '우와… 나도 크면 씨름할 거야!',
+    { poly: [630,1400,660,1390,690,1405,700,1450,740,1480,755,1541,590,1541,600,1480,625,1450], name: '머리를 땋은 아이', say: '우와… 나도 크면 씨름할 거야!',
       text: '뒷모습만 보이는 이 아이는 머리를 길게 땋았어요. 조선 시대에는 결혼하지 않은 남자가 머리를 땋아 내렸습니다. 우리는 이 아이의 등 뒤에서 함께 씨름을 구경하는 셈이에요.' },
-    { x: 93.0, y: 64.4, name: '벗어 둔 신발', say: '주인님, 꼭 이기고 오세요!',
+    { poly: [1150,935,1270,940,1272,975,1260,1000,1240,1040,1120,1050,1110,1015,1150,995,1155,960], name: '벗어 둔 신발', say: '주인님, 꼭 이기고 오세요!',
       text: '오른쪽 끝에 신발이 놓여 있어요. 씨름꾼들이 벗어 둔 것으로 보입니다. 갓과 신을 벗고 몸으로 맞붙는 것이지요.' },
-    { x: 19.5, y: 35.0, name: '땅에 내려놓은 갓', say: '잠깐 쉬는 중… 내 주인은 누굴까?',
+    { poly: [148,530,180,510,225,500,232,490,262,490,268,505,290,520,292,550,260,575,200,578,160,565], name: '땅에 내려놓은 갓', say: '잠깐 쉬는 중… 내 주인은 누굴까?',
       text: '왼쪽 위 구경꾼 앞에 갓 두 개가 땅에 놓여 있어요. 씨름을 하려고, 또는 편하게 구경하려고 벗어 둔 것이겠지요.' },
-    { x: 86.4, y: 77.6, name: '몸을 젖힌 구경꾼', say: '으악, 이쪽으로 넘어온다! 피해!',
+    { poly: [1000,1180,1060,1150,1150,1100,1180,1065,1220,1070,1250,1110,1260,1200,1280,1300,1280,1460,1200,1480,1130,1500,1060,1490,980,1460,900,1450,800,1440,780,1410,860,1390,890,1330,920,1290,980,1280,1000,1230], name: '몸을 젖힌 구경꾼', say: '으악, 이쪽으로 넘어온다! 피해!',
       text: '입을 벌린 채 손을 짚고 몸을 뒤로 젖혔어요. 씨름꾼이 자기 쪽으로 넘어올 것 같아 놀란 것처럼 보입니다. 미술사학자 오주석은 이 사람의 두 손 가운데 하나가 반대로(왼손과 오른손이 바뀌어) 그려져 있다고 소개했어요. 손가락 모양을 자세히 살펴보세요.' }
   ];
   var fig = document.getElementById('ssr');
@@ -352,17 +358,49 @@ document.querySelectorAll('.infog').forEach(function (f) {
   var prev = fig.querySelector('.ssr-prev');
   var next = fig.querySelector('.ssr-next');
   var closeBtn = fig.querySelector('.ssr-close');
-  var cur = -1, pins = [];
+  var cur = -1, cuts = [], NS = 'http://www.w3.org/2000/svg', IW = 1280, IH = 1541;
+  var img = stage.querySelector('img');
+
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var svg = el('svg', { 'class': 'ssr-svg', viewBox: '0 0 ' + IW + ' ' + IH, preserveAspectRatio: 'none' });
+  var defs = el('defs', {}, svg);
+  var flt = el('filter', { id: 'ssr-shadow', x: '-20%', y: '-20%', width: '140%', height: '150%' }, defs);
+  el('feDropShadow', { dx: '0', dy: '14', stdDeviation: '10', 'flood-color': '#2a1f12', 'flood-opacity': '.45' }, flt);
+  var cp = el('clipPath', { id: 'ssr-cp' }, defs);
+  var cpPath = el('path', {}, cp);
+  el('rect', { 'class': 'ssr-dim', width: IW, height: IH }, svg);
+  var cutsG = el('g', {}, svg);
+  var lift = el('g', { 'class': 'ssr-lift' }, svg);
+  var liftInner = el('g', { filter: 'url(#ssr-shadow)' }, lift);
+  var paper = el('path', { 'class': 'ssr-paper' }, liftInner);
+  el('image', { href: img.getAttribute('src'), width: IW, height: IH, 'clip-path': 'url(#ssr-cp)', preserveAspectRatio: 'none' }, liftInner);
+  var edge = el('path', { 'class': 'ssr-edge' }, lift);
+  stage.insertBefore(svg, bub);
 
   people.forEach(function (p, i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'ssr-pin';
-    b.style.setProperty('--x', p.x + '%'); b.style.setProperty('--y', p.y + '%'); b.style.setProperty('--i', i);
-    b.textContent = i + 1;
-    b.setAttribute('aria-label', (i + 1) + '번, ' + p.name);
-    b.addEventListener('click', function (e) { e.stopPropagation(); show(i === cur ? -1 : i); });
-    stage.insertBefore(b, bub);
-    pins.push(b);
+    var pts = p.poly, d = '', minx = IW, maxx = 0, miny = IH, maxy = 0;
+    for (var k = 0; k < pts.length; k += 2) {
+      d += (k ? 'L' : 'M') + pts[k] + ' ' + pts[k + 1];
+      minx = Math.min(minx, pts[k]); maxx = Math.max(maxx, pts[k]);
+      miny = Math.min(miny, pts[k + 1]); maxy = Math.max(maxy, pts[k + 1]);
+    }
+    p.d = d + 'Z';
+    p.x = (minx + maxx) / 2 / IW * 100; p.y = miny / IH * 100; p.y2 = maxy / IH * 100;
+    var g = el('g', { 'class': 'ssr-cut', tabindex: '0', role: 'button', 'aria-label': p.name }, cutsG);
+    g.style.setProperty('--i', i);
+    el('path', { 'class': 'hit', d: p.d }, g);
+    el('path', { 'class': 'shade', d: p.d }, g);
+    el('path', { 'class': 'line', d: p.d }, g);
+    g.addEventListener('click', function (e) { e.stopPropagation(); show(i === cur ? -1 : i); });
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i === cur ? -1 : i); }
+    });
+    cuts.push(g);
   });
 
   function place() {
@@ -370,32 +408,38 @@ document.querySelectorAll('.infog').forEach(function (f) {
     var p = people[cur], W = stage.clientWidth, H = stage.clientHeight;
     var px = W * p.x / 100, py = H * p.y / 100;
     bub.style.left = '0px'; bub.style.top = '0px';
-    var w = bub.offsetWidth, h = bub.offsetHeight, gap = 22;
+    var w = bub.offsetWidth, h = bub.offsetHeight, gap = 16;
     var left = Math.max(4, Math.min(W - w - 4, px - w / 2));
     var top = py - gap - h, below = false;
-    if (top < 4) { top = py + gap; below = true; }
+    if (top < 4) { top = H * p.y2 / 100 + gap; below = true; }
     bub.style.left = left + 'px'; bub.style.top = top + 'px';
     bub.style.setProperty('--tx', Math.max(16, Math.min(w - 16, px - left)) + 'px');
     bub.classList.toggle('below', below);
   }
 
   function show(i) {
-    if (cur >= 0) pins[cur].classList.remove('on');
+    if (cur >= 0) cuts[cur].style.visibility = '';
     cur = i;
+    lift.classList.remove('up');
     if (i < 0) {
+      fig.classList.remove('sel');
       bub.hidden = true; closeBtn.hidden = true;
       return;
     }
-    fig.classList.add('used');
+    fig.classList.add('used', 'sel');
     var p = people[i];
-    pins[i].classList.add('on', 'seen');
+    cuts[i].classList.add('seen');
+    cuts[i].style.visibility = 'hidden';
+    cpPath.setAttribute('d', p.d); paper.setAttribute('d', p.d); edge.setAttribute('d', p.d);
+    void lift.getBoundingClientRect();
+    requestAnimationFrame(function () { lift.classList.add('up'); });
     bub.textContent = p.say; bub.hidden = false; closeBtn.hidden = false;
     bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
     place();
     who.innerHTML = '';
-    var n = document.createElement('i'); n.textContent = i + 1;
+    who.appendChild(document.createElement('i'));
     var s = document.createElement('span'); s.textContent = p.name;
-    who.appendChild(n); who.appendChild(s);
+    who.appendChild(s);
     txt.textContent = p.text;
     next.textContent = i === people.length - 1 ? '처음으로 ▸' : '다음 사람 ▸';
   }
