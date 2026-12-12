@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#f3f1ec"/>
+  <!-- 바닥 그림자 -->
+  <ellipse cx="600" cy="652" rx="430" ry="26" fill="#0f1524" opacity=".07"/>
+  <!-- 시상대 -->
+  <g stroke="#0f1524" stroke-width="5" stroke-linejoin="round">
+    <rect x="200" y="470" width="270" height="180" fill="#ffffff"/>
+    <rect x="465" y="380" width="270" height="270" fill="#ff5a3c"/>
+    <rect x="730" y="520" width="270" height="130" fill="#ffffff"/>
+  </g>
+  <g font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-weight="900" text-anchor="middle">
+    <text x="335" y="590" font-size="96" fill="#0f1524">2</text>
+    <text x="600" y="560" font-size="120" fill="#ffffff">1</text>
+    <text x="865" y="618" font-size="80" fill="#0f1524">3</text>
+  </g>
+  <!-- 2위 자리: 축구공 -->
+  <g transform="translate(335 395)">
+    <circle r="68" fill="#fff" stroke="#0f1524" stroke-width="5"/>
+    <path d="M0 -24 L23 -7 L14 20 L-14 20 L-23 -7 Z" fill="#0f1524"/>
+    <path d="M0 -24 L0 -66 M23 -7 L62 -20 M14 20 L38 55 M-14 20 L-38 55 M-23 -7 L-62 -20" stroke="#0f1524" stroke-width="4" fill="none"/>
+    <path d="M-30 -60 L0 -66 L30 -60 M50 -42 L62 -20 L64 10 M52 40 L38 55 L10 66 M-10 66 L-38 55 L-52 40 M-64 10 L-62 -20 L-50 -42" stroke="#0f1524" stroke-width="4" fill="none"/>
+  </g>
+  <!-- 3위 자리: 바둑돌 -->
+  <g transform="translate(865 470)">
+    <ellipse cx="-40" cy="10" rx="56" ry="30" fill="#0f1524"/>
+    <ellipse cx="-52" cy="0" rx="20" ry="8" fill="#ffffff" opacity=".18"/>
+    <ellipse cx="44" cy="16" rx="56" ry="30" fill="#ffffff" stroke="#0f1524" stroke-width="5"/>
+  </g>
+  <!-- 1위 자리: 게임 컨트롤러 -->
+  <g transform="translate(600 300)">
+    <path d="M-150 -40 Q-150 -75 -110 -75 L110 -75 Q150 -75 150 -40 L172 60 Q182 105 140 108 Q112 110 92 78 L68 42 L-68 42 L-92 78 Q-112 110 -140 108 Q-182 105 -172 60 Z" fill="#ffffff" stroke="#0f1524" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-98 -30 L-74 -30 L-74 -54 M-74 -30 L-74 -6 M-74 -30 L-50 -30 M-74 -30 L-98 -30" stroke="#0f1524" stroke-width="14" stroke-linecap="square"/>
+    <circle cx="84" cy="-52" r="11" fill="#ff5a3c"/>
+    <circle cx="110" cy="-28" r="11" fill="#0f1524"/>
+    <circle cx="58" cy="-28" r="11" fill="#0f1524"/>
+    <circle cx="84" cy="-4" r="11" fill="#14c8a6"/>
+    <circle cx="-40" cy="14" r="17" fill="#e8e6e0" stroke="#0f1524" stroke-width="4"/>
+    <circle cx="40" cy="14" r="17" fill="#e8e6e0" stroke="#0f1524" stroke-width="4"/>
+  </g>
+  <!-- 물음표 -->
+  <g transform="translate(600 120)">
+    <circle r="78" fill="#0f1524"/>
+    <text y="38" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-weight="900" font-size="120" fill="#ffffff">?</text>
+  </g>
+  <!-- 반짝이 -->
+  <g stroke="#ff5a3c" stroke-width="6" stroke-linecap="round">
+    <path d="M460 150 L430 130 M450 205 L412 205 M470 255 L440 275"/>
+    <path d="M740 150 L770 130 M750 205 L788 205 M730 255 L760 275"/>
+  </g>
+</svg>
