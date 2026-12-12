@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>선수의 마음을 코치하는 사람, 스포츠 심리상담사 · 스포츠 도슨트</title>
+<meta name="description" content="스포츠 심리상담사는 선수의 불안과 집중, 자신감을 함께 다룬다. 하루 동안 하는 일, 정신건강의학과 의사와의 차이, 한국스포츠심리학회 자격 1·2·3급과 수련 시간, 가는 학과를 공식 자료로 정리했다.">
+<meta property="og:title" content="선수의 마음을 코치하는 사람, 스포츠 심리상담사 · 스포츠 도슨트">
+<meta property="og:description" content="스포츠 심리상담사가 하는 일과 자격 1·2·3급, 수련 시간, 가는 학과.">
+<meta property="og:image" content="photo/cover.webp">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 style.css에 더하는 것 */
+.article .kicker { text-transform: none; }
+.refs { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 26px; }
+.refs b { color: var(--ink); }
+.sp-help { border-left: 4px solid #14c8a6; background: #f2fbf8; padding: 12px 16px; font-size: .92rem; line-height: 1.65; margin: 18px 0; }
+.sp-help b { color: var(--ink); }
+
+/* ① 상담사의 하루 (누르면 종이 인형이 떠오르고 말풍선) */
+.dy-stage { position: relative; user-select: none; -webkit-user-select: none; }
+.dy-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dy-room { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.dy-room .tile { stroke: #fffdf6; stroke-width: 5; transition: transform .3s; }
+.dy-room .who { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .32s cubic-bezier(.2,1.4,.4,1), opacity .25s; }
+.dy-room .badge circle { fill: #fff; stroke: var(--ink); stroke-width: 2; transition: fill .2s; }
+.dy-room .badge text { font-weight: 900; font-size: 12px; fill: var(--ink); }
+.dy-room .rname { font-size: 11px; font-weight: 800; fill: var(--ink); }
+.dy-room.seen .badge circle { fill: #ffe9e3; stroke: var(--brand); }
+.dy-room.on .badge circle { fill: var(--brand); stroke: var(--brand); }
+.dy-room.on .badge text { fill: #fff; }
+.dy-room:focus-visible .tile { stroke: #ffb400; }
+.dy.sel .dy-room { opacity: .45; transition: opacity .25s; }
+.dy.sel .dy-room.on { opacity: 1; }
+.dy.sel .dy-room.on .who { transform: translateY(-4px) scale(1.12); }
+.dy-bubble {
+  position: absolute; z-index: 4; left: 0; top: 0; width: max-content; max-width: min(240px, 66%);
+  background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 7px 12px;
+  font-size: .9rem; font-weight: 700; line-height: 1.45; letter-spacing: -.02em; color: var(--ink);
+  box-shadow: 0 6px 16px rgba(15,21,36,.18); pointer-events: none;
+}
+.dy-bubble::after {
+  content: ""; position: absolute; left: var(--tx, 50%); bottom: -8px; width: 12px; height: 12px; margin-left: -7px;
+  background: #fff; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg);
+}
+.dy-bubble.below::after { top: -8px; bottom: auto; transform: rotate(-135deg); }
+.dy-bubble[hidden] { display: none; }
+.dy-note { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; min-height: 150px; }
+.dy-note .hint { color: var(--ink-soft); font-size: .9rem; }
+.dy-t { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-weight: 800; font-size: 1.02rem; letter-spacing: -.02em; }
+.dy-t .n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff; display: inline-grid; place-items: center; font-size: .8rem; }
+.dy-do { font-size: .9rem; line-height: 1.62; margin: 6px 0 10px; }
+.dy-chip { display: inline-block; font-size: .78rem; font-weight: 800; padding: 3px 10px; color: #fff; }
+.dy-chip.c1 { background: #ff5a3c; } .dy-chip.c2 { background: #2f3b5c; } .dy-chip.c3 { background: #14a88b; }
+.dy-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.dy-nav button, .wf-tabs button, .lv-tabs button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .82rem; font-weight: 700; color: var(--ink); cursor: pointer; }
+.dy-nav button:hover, .wf-tabs button:hover, .lv-tabs button:hover { border-color: var(--ink); }
+.dy-nav button:disabled { opacity: .35; cursor: default; }
+
+/* ② 상담사와 의사 */
+.vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vs-card { border: 1px solid var(--line); background: #fbfaf7; padding: 12px 12px 10px; }
+.vs-card.sp { border-top: 4px solid #14c8a6; }
+.vs-card.md { border-top: 4px solid #2f3b5c; }
+.vs-card svg { width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto 6px; }
+.vs-card h4 { margin: 0 0 2px; font-size: 1rem; letter-spacing: -.02em; }
+.vs-card .tag { font-size: .74rem; font-weight: 800; color: var(--ink-soft); }
+.vs-card ul { margin: 8px 0 0; padding-left: 16px; font-size: .84rem; line-height: 1.55; }
+.vs-line { margin-top: 10px; padding: 9px 12px; background: #0f1524; color: #fff; font-size: .86rem; line-height: 1.55; }
+.vs-line b { color: #9ff0dd; }
+
+/* ③ 자격 계단 */
+.lv-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lv-step { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.lv-step rect.blk { stroke: #fffdf6; stroke-width: 4; transition: filter .2s; }
+.lv-step text { pointer-events: none; }
+.lv-step .lvl { font-weight: 900; font-size: 20px; }
+.lv-step:focus-visible rect.blk { stroke: #ffb400; }
+.lv-step.on rect.blk { filter: brightness(1.06); }
+.lv-climber { transition: transform .7s cubic-bezier(.45,.05,.3,1); }
+.lv-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 0; }
+.lv-tabs button.on, .wf-tabs button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.lv-card { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; min-height: 210px; }
+.lv-card h4 { margin: 0 0 4px; font-size: 1.02rem; letter-spacing: -.02em; }
+.lv-card .role { font-size: .9rem; line-height: 1.6; margin: 0 0 8px; }
+.lv-card dl { margin: 0; display: grid; grid-template-columns: 76px 1fr; gap: 6px 10px; font-size: .86rem; line-height: 1.55; }
+.lv-card dt { font-weight: 800; color: var(--ink-soft); font-size: .8rem; }
+.lv-card dd { margin: 0; }
+.lv-card dd .or { display: block; margin-top: 3px; }
+.lv-card dd .or::before { content: "또는 "; font-weight: 800; color: var(--brand); }
+.lv-stamp { display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; font-weight: 800; color: #6e6e69; border: 1.5px dashed #8c8a84; padding: 2px 10px; margin-top: 10px; }
+
+/* ④ 수련 시간 와플 */
+.wf-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.wf { display: grid; gap: 3px; max-width: 520px; margin: 0 auto; }
+.wf i { display: block; aspect-ratio: 1; background: #ece6da; transition: background .25s; transition-delay: var(--d, 0s); }
+.wf i.a { background: #ff5a3c; } .wf i.b { background: #2f3b5c; } .wf i.c { background: #14c8a6; }
+.wf-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; margin-top: 10px; }
+.wf-key b { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; }
+.wf-key strong { font-variant-numeric: tabular-nums; }
+.wf-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.wf-more div { border: 1px solid var(--line); background: #fbfaf7; padding: 8px 10px; text-align: center; }
+.wf-more .big { display: block; font-size: 1.5rem; font-weight: 900; letter-spacing: -.03em; color: var(--ink); line-height: 1.2; }
+.wf-more .sm { font-size: .76rem; color: var(--ink-soft); font-weight: 700; }
+
+/* ⑤ 두 갈래 길 */
+.fk svg .milestone { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
+.fk svg .mt { font-size: 11.5px; font-weight: 800; }
+.fk svg .ms { font-size: 10px; fill: var(--ink-soft); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .infog .rise { animation: ig-in .5s ease-out both paused; animation-delay: var(--t, 0s); }
+  .infog.on .rise { animation-play-state: running; }
+  .dy.on:not(.used) .dy-room .badge circle { animation: dy-pulse 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * .18s); }
+  .dy-bubble.pop { animation: dy-bub .22s ease-out; }
+}
+@keyframes dy-pulse { 0%, 100% { stroke-width: 2; } 50% { stroke-width: 5; stroke: var(--brand); } }
+@keyframes dy-bub { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 520px) {
+  .dy-bubble { font-size: .84rem; padding: 6px 10px; max-width: min(220px, 72%); }
+  .dy-note { min-height: 190px; }
+  .vs-grid { grid-template-columns: 1fr; }
+  .vs-card { display: grid; grid-template-columns: 96px 1fr; gap: 0 12px; align-items: start; }
+  .vs-card svg { grid-row: span 3; max-width: 96px; margin: 0; }
+  .lv-card { min-height: 270px; }
+  .lv-card dl { grid-template-columns: 1fr; gap: 2px; }
+  .lv-card dd { margin-bottom: 6px; }
+  .wf-more .big { font-size: 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">스포츠 <span>도슨트</span></div>
+    <a class="back" href="../index.html">← 목록으로</a>
+  </div>
+</header>
+
+<article class="article">
+  <span class="kicker">41 · 교육 · 진로</span>
+  <h1>선수의 마음을 코치하는 사람,<br>스포츠 심리상담사</h1>
+  <p class="lead">연습 때는 잘 던지던 투수가 큰 경기만 되면 공이 손에서 빠지고, 늘 넣던 자유투가 마지막 1초에 림을 맞고 나옵니다. 몸이 아니라 마음이 흔들렸기 때문입니다. 근육을 키우는 코치가 있듯이 마음을 함께 훈련하는 사람도 있습니다. 스포츠 심리상담사는 어디에서 누구를 만나고, 어떤 공부와 자격을 거쳐 그 자리에 설까요?</p>
+
+  <figure class="cover"><img src="photo/cover.webp" alt="벤치에 앉아 고개를 숙인 야구 선수 머리 위에 엉킨 실타래가 있고, 옆에 앉은 상담사와 이야기를 나누자 실이 풀려 경기장 깃발 쪽으로 이어지는 그림">
+    <figcaption>엉킨 생각을 함께 풀어 다시 경기로 이어 주는 일. 스포츠 심리상담사가 하는 일을 한 장에 그려 보았습니다. <span class="credit">그림: 스포츠 도슨트</span></figcaption></figure>
+
+  <div class="prose">
+    <h2>야구장에 하루 15시간 있는 코치</h2>
+    <p>프로야구 NC 다이노스에는 공을 던지는 법도, 치는 법도 가르치지 않는 코치가 있습니다. 최건용 멘털 코치는 창원의 홈구장에 하루 15시간 가까이 머뭅니다. 선수들이 자주 마주쳐야 편하게 말을 걸 수 있기 때문입니다. 그는 선수와 이야기하며 지금 마음 상태를 살피고, 부정적인 생각을 다른 쪽으로 돌리도록 돕습니다.</p>
+    <p>최 코치는 이 일을 이렇게 설명합니다. “고속도로에서 운전하다 지치면 휴게소에 들르듯, 선수가 원하는 목표를 향해 달려가다 힘들 때 찾는 이가 바로 멘털 코치입니다.” 2026년 2월 기사 기준으로 국내 프로야구에서 멘털 코치를 둔 구단은 NC와 kt 위즈 두 곳뿐이었습니다. kt에서는 투수 출신 안영명 씨가 2022년 은퇴한 뒤 심리 상담 코디네이터로 일하고 있습니다.</p>
+    <p>국가대표 선수들도 마음을 지원받습니다. 국가 체육 연구기관인 한국스포츠과학원에는 체력, 기술, 영상과 함께 <strong>심리 파트</strong>가 있어 국가대표의 경기력을 돕습니다. 대학에서 연구하며 학생 선수를 상담하는 사람도 있습니다. 2025년 한 연구에서는 스포츠심리상담사 1급 자격을 가진 연구자가 학생 선수들과 온라인 가상공간(메타버스)에서 집단상담을 진행했습니다.</p>
+
+    <h2>스포츠 심리상담사의 하루</h2>
+    <p>그렇다면 상담실에 앉아 이야기만 듣는 걸까요? 한국스포츠심리학회가 정한 시험 과목과 수련 내용을 보면 하는 일이 훨씬 넓습니다. 아래 그림의 다섯 곳을 눌러 보세요. 그곳에서 일하는 상담사가 종이 인형처럼 떠올라 말을 겁니다.</p>
+
+    <figure class="infog dy" id="dy">
+      <div class="ig-head"><span class="ig-title">스포츠 심리상담사는 어디서 무엇을 할까?</span><button type="button" class="ig-replay dy-reset">처음으로 ↻</button></div>
+      <div class="dy-stage">
+        <svg viewBox="0 0 400 300" role="img" aria-label="훈련장, 검사실, 상담실, 팀 미팅실, 재활실 다섯 곳이 그려진 종이 판. 곳마다 청록색 옷을 입은 상담사와 선수가 있다">
+          <defs>
+            <filter id="dy-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#2a1f12" flood-opacity=".26"/></filter>
+          </defs>
+          <g id="dyRooms"></g>
+        </svg>
+        <div class="dy-bubble" hidden></div>
+      </div>
+      <div class="dy-note" aria-live="polite"></div>
+      <div class="dy-nav"><button type="button" class="dy-prev">◂ 이전</button><button type="button" class="dy-next">첫 번째 장소 ▸</button></div>
+      <figcaption>장소와 하는 일은 한국스포츠심리학회의 스포츠심리상담사 시험 과목(심리 측정, 심리기술훈련, 팀 상담, 재활·운동중단·은퇴 상담 등)과 수련 기준을 바탕으로 그렸습니다. 말풍선의 말은 이해를 돕기 위해 지어낸 예시입니다.</figcaption>
+    </figure>
+
+    <p>다섯 곳의 일에는 공통점이 있습니다. 선수가 스스로 마음을 다룰 수 있게 <strong>기술</strong>을 가르친다는 점입니다. 목표를 잘게 나누고, 실수한 뒤 스스로에게 거는 말을 바꾸고, 숨을 고르고, 경기 장면을 미리 머릿속으로 그려 보는 연습이 모두 ‘심리기술훈련’에 들어갑니다.</p>
+
+    <h2>상담사와 의사는 무엇이 다를까</h2>
+    <p>2024 파리 올림픽을 앞두고 대한체육회는 국가대표 지원 프로그램에 심리 지원을 넣었습니다. 이 지원에는 중앙대학교병원 정신건강의학과 교수와 전공의가 참여해 선수들의 불안, 우울 같은 어려움을 진단하고 치료했습니다. 마음을 돕는 일에도 역할이 나뉘어 있다는 뜻입니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">같은 마음, 다른 역할</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="vs-grid">
+        <div class="vs-card sp rise" style="--t:.1s">
+          <svg viewBox="0 0 150 100" aria-hidden="true">
+            <rect x="6" y="86" width="138" height="8" fill="#d8c7a6"/>
+            <circle cx="44" cy="28" r="10" fill="#f2c9a5"/><path d="M34 26 q0 -14 12 -14 q12 1 10 14 q-4 -8 -11 -8 q-7 0 -11 8z" fill="#3a2a1c"/>
+            <path d="M32 66 V48 q0 -10 12 -10 q12 0 12 10 V66Z" fill="#14c8a6"/>
+            <path d="M38 66 L36 86 M50 66 L52 86" stroke="#5a4a3a" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="104" cy="28" r="10" fill="#f2c9a5"/><path d="M94 26 a10 10 0 0 1 20 -2 h6 v3 h-26z" fill="#ff5a3c"/>
+            <path d="M92 66 V48 q0 -10 12 -10 q12 0 12 10 V66Z" fill="#2f3b5c"/>
+            <path d="M98 66 L96 86 M110 66 L112 86" stroke="#2f3b5c" stroke-width="7" stroke-linecap="round"/>
+            <g class="after" style="--t:.8s"><rect x="58" y="10" width="34" height="18" rx="9" fill="#fff" stroke="#0f1524" stroke-width="1.5"/><path d="M66 19 h18" stroke="#14c8a6" stroke-width="3" stroke-linecap="round"/><path d="M68 28 l-4 6 8 -6z" fill="#fff" stroke="#0f1524" stroke-width="1.2"/></g>
+            <g class="after" style="--t:1.1s"><path d="M64 50 h22 M80 44 l6 6 -6 6" stroke="#ff5a3c" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </svg>
+          <h4>스포츠 심리상담사</h4>
+          <span class="tag">경기력 · 마음 기술 · 학회 자격</span>
+          <ul><li>긴장, 집중, 자신감을 검사로 재기</li><li>루틴, 혼잣말, 이미지 트레이닝 같은 심리기술 가르치기</li><li>팀 분위기, 부상 복귀, 은퇴 고민 상담</li></ul>
+        </div>
+        <div class="vs-card md rise" style="--t:.5s">
+          <svg viewBox="0 0 150 100" aria-hidden="true">
+            <rect x="6" y="86" width="138" height="8" fill="#d8c7a6"/>
+            <rect x="80" y="50" width="62" height="10" rx="3" fill="#d8c7a6"/><rect x="88" y="60" width="6" height="26" fill="#b9a784"/><rect x="130" y="60" width="6" height="26" fill="#b9a784"/>
+            <circle cx="48" cy="28" r="10" fill="#f2c9a5"/><path d="M38 24 a10 10 0 0 1 20 -2 Q48 16 38 24Z" fill="#0f1524"/>
+            <path d="M36 66 V48 q0 -10 12 -10 q12 0 12 10 V66Z" fill="#fff" stroke="#c5ccda" stroke-width="1.5"/>
+            <path d="M44 42 v8 a5 5 0 0 0 10 0 v-8" fill="none" stroke="#0f1524" stroke-width="1.6"/>
+            <path d="M42 66 L40 86 M54 66 L56 86" stroke="#2f3b5c" stroke-width="7" stroke-linecap="round"/>
+            <g class="after" style="--t:1s"><rect x="96" y="26" width="26" height="20" rx="3" fill="#fff" stroke="#0f1524" stroke-width="1.5"/><path d="M109 30 v12 M103 36 h12" stroke="#ff5a3c" stroke-width="3"/></g>
+            <g class="after" style="--t:1.3s"><rect x="70" y="14" width="12" height="20" rx="3" fill="#ffd36a" stroke="#c99a1d" stroke-width="1"/><path d="M70 22 h12" stroke="#c99a1d" stroke-width="1"/></g>
+          </svg>
+          <h4>정신건강의학과 의사</h4>
+          <span class="tag">마음의 병 · 진단과 치료 · 국가 면허</span>
+          <ul><li>불안, 우울 같은 어려움을 진단하기</li><li>필요하면 약을 쓰는 치료</li><li>병원에서 일하며 선수단을 돕기도 함</li></ul>
+        </div>
+      </div>
+      <div class="vs-line rise" style="--t:1s"><b>윤리 규정에 적힌 약속</b> · 스포츠심리상담사는 자기 전문성의 한계를 알고, 필요하면 내담자를 다른 전문가에게 의뢰합니다. 상담 내용은 비밀로 지키되, 선수 자신이나 다른 사람의 안전이 위험할 때는 예외가 있다는 것도 미리 알려 줍니다.</div>
+      <figcaption>한국스포츠심리학회 「스포츠심리상담사 윤리 규정」 제1조(전문성), 제7조(의뢰와 위임), 제11조(비밀 보장)와 CBS노컷뉴스 보도(2024.6.21)를 바탕으로 정리했습니다. 의사 면허는 <a href="../33_스포츠의학과재활/index.html">33번 글</a>의 ‘누가 도장을 찍어 줄까?’에서 볼 수 있습니다.</figcaption>
+    </figure>
+
+    <p>그러니 스포츠 심리상담사는 마음의 병을 고치는 사람이 아니라, 선수가 가진 힘을 경기에서 제대로 쓰도록 돕는 사람에 가깝습니다. 상담하다 치료가 필요해 보이면 병원과 이어 줍니다. 비밀을 지키는 것도 중요한 약속입니다. 선수가 털어놓은 고민이 감독에게 그대로 전해진다면 누구도 마음을 열지 않을 테니까요.</p>
+
+    <div class="sp-help"><b>마음이 많이 힘들 때는</b> 혼자 버티지 말고 보호자나 담임 선생님, 학교 상담 선생님에게 이야기해 주세요. 죽고 싶다는 생각이 들 만큼 힘들다면 자살예방 상담전화 <b>109</b>에 전화할 수 있습니다.</div>
+
+    <h2>자격은 한 계단씩</h2>
+    <p>국내에서 이 일과 바로 이어지는 자격은 <strong>한국스포츠심리학회</strong>가 2004년부터 주고 있는 ‘스포츠심리상담사’입니다. 국가 자격이 아니라 학회가 주는 민간 자격이고, 3급, 2급, 1급으로 나뉩니다. 계단을 눌러 단계마다 무엇이 필요한지 살펴보세요.</p>
+
+    <figure class="infog lv" id="lv">
+      <div class="ig-head"><span class="ig-title">스포츠심리상담사 3급 → 2급 → 1급</span><button type="button" class="ig-replay lv-reset">처음으로 ↻</button></div>
+      <div class="lv-stage">
+        <svg viewBox="0 0 400 190" role="img" aria-label="세 칸짜리 계단. 아래부터 3급, 2급, 1급이고 맨 위에 작은 깃발이 있다. 종이 인형이 고른 계단으로 올라간다">
+          <defs><filter id="lv-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#2a1f12" flood-opacity=".25"/></filter></defs>
+          <rect x="10" y="170" width="380" height="14" fill="#d8c7a6"/>
+          <g id="lvSteps"></g>
+          <g class="lv-climber" id="lvClimber"></g>
+        </svg>
+      </div>
+      <div class="lv-tabs" role="tablist"><button type="button" data-lv="3">3급</button><button type="button" data-lv="2">2급</button><button type="button" data-lv="1">1급</button></div>
+      <div class="lv-card" aria-live="polite"></div>
+      <figcaption>한국스포츠심리학회 누리집의 스포츠심리상담사 자격 안내(자격 규정과 시행 세칙)를 정리했습니다. 자격을 유지하려면 학회 회원이어야 하고, 1·2급은 5년, 3급은 4년마다 학술행사와 보수교육을 채워 갱신합니다. 세부 조건은 바뀔 수 있으니 지원하기 전에 학회 안내를 다시 확인하세요.</figcaption>
+    </figure>
+
+    <p>이름이 비슷한 ‘심리상담사’ 자격은 여러 단체에서 따로 주고 있습니다. 민간 자격은 단체마다 시험과 수련의 무게가 크게 다르니, 누가 주는 자격인지, 시험과 수련이 어떻게 이루어지는지부터 확인해야 합니다. 민간 자격 등록이 무엇인지는 <a href="../33_스포츠의학과재활/index.html">33번 글</a>에 정리되어 있습니다.</p>
+
+    <h2>2급이 되려면 140시간 현장에 선다</h2>
+    <p>2급과 1급은 시험에 붙는다고 끝나지 않습니다. 슈퍼바이저(지도 감독자)의 지도를 받으며 실제 선수들을 만나는 <strong>현장 수련</strong>을 채워야 합니다. 개인 종목과 단체 종목 선수를 모두 만나야 하고, 연수를 마친 뒤 4년 안에 끝내야 합니다. 한 칸이 1시간입니다.</p>
+
+    <figure class="infog" id="wf">
+      <div class="ig-head"><span class="ig-title">현장 수련 시간은 어떻게 채울까?</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="wf-tabs"><button type="button" data-wf="2" class="on">2급 · 140시간</button><button type="button" data-wf="1">1급 · 200시간</button></div>
+      <div class="wf" id="wfGrid" role="img" aria-label="현장 수련 시간을 한 칸 1시간으로 나타낸 그림"></div>
+      <div class="wf-key" id="wfKey"></div>
+      <div class="wf-more" id="wfMore"></div>
+      <figcaption>한국스포츠심리학회 스포츠심리상담사 자격 규정 시행 세칙(현장 수련 기준)을 바탕으로 그렸습니다. 수련 시간의 20%까지는 비대면으로 인정합니다.</figcaption>
+    </figure>
+
+    <h2>어느 학과로 가면 될까</h2>
+    <p>길은 크게 두 갈래입니다. 첫째는 <strong>공부로 가는 길</strong>입니다. 대학에서 체육학이나 심리학을 공부한 뒤 대학원에서 스포츠심리학을 전공해 석사 학위를 받으면 2급에 도전할 수 있습니다. 체육학과에서는 운동생리학, 운동역학과 함께 스포츠심리학을 배웁니다. 심리학과에서는 상담과 심리 검사의 기초를 깊이 배웁니다. 1급은 스포츠심리학 박사이거나 2급을 가진 사람이 도전합니다.</p>
+    <p>둘째는 <strong>선수로 뛰다 가는 길</strong>입니다. 학회는 프로, 국가대표, 실업팀에서 3년 넘게 선수나 지도자로 뛴 사람이 체육 관련 학사 학위나 전문스포츠지도사(1·2급) 자격을 갖추고 학회의 멘탈코치 연수를 마치면 2급에 도전할 수 있는 특례를 두고 있습니다. 경기장의 압박감을 몸으로 겪어 본 경험을 인정하는 길입니다.</p>
+
+    <figure class="infog fk">
+      <div class="ig-head"><span class="ig-title">두 갈래 길, 한 곳에서 만난다</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 250" role="img" aria-label="왼쪽 위에서 출발하는 공부 길(체육학과 또는 심리학과, 대학원 스포츠심리 석사)과 왼쪽 아래에서 출발하는 선수 길(선수나 지도자 3년, 체육 학사 또는 전문스포츠지도사, 멘탈코치 연수)이 가운데서 만나 연수와 필기시험, 현장 수련 140시간을 거쳐 2급에 이른다">
+        <path class="draw" pathLength="1" d="M20 52 C90 52 120 52 170 60 S220 120 250 125" fill="none" stroke="#2f3b5c" stroke-width="10" stroke-linecap="round"/>
+        <path class="draw" pathLength="1" d="M20 198 C90 198 120 198 170 190 S220 130 250 125" fill="none" stroke="#ff5a3c" stroke-width="10" stroke-linecap="round"/>
+        <path class="draw d2" pathLength="1" d="M250 125 H384" fill="none" stroke="#14c8a6" stroke-width="12" stroke-linecap="round"/>
+        <g class="after" style="--t:.5s">
+          <text x="20" y="28" class="tb" style="fill:#2f3b5c">공부로 가는 길</text>
+          <circle class="milestone" cx="62" cy="52" r="7"/><text x="62" y="78" text-anchor="middle" class="mt">체육학과·</text><text x="62" y="92" text-anchor="middle" class="mt">심리학과</text>
+          <circle class="milestone" cx="150" cy="57" r="7"/><text x="150" y="40" text-anchor="middle" class="mt">대학원</text><text x="150" y="82" text-anchor="middle" class="ms">스포츠심리 석사</text>
+        </g>
+        <g class="after" style="--t:.8s">
+          <text x="20" y="236" class="tb" style="fill:#ff5a3c">선수로 뛰다 가는 길</text>
+          <circle class="milestone" cx="62" cy="198" r="7"/><text x="62" y="178" text-anchor="middle" class="mt">선수·지도자</text><text x="62" y="164" text-anchor="middle" class="ms">프로·대표·실업 3년</text>
+          <circle class="milestone" cx="150" cy="193" r="7"/><text x="150" y="216" text-anchor="middle" class="mt">체육 학사 또는</text><text x="150" y="230" text-anchor="middle" class="mt">전문스포츠지도사</text>
+          <text x="196" y="176" class="ms">+ 멘탈코치 연수</text>
+        </g>
+        <g class="after" style="--t:1.3s">
+          <circle class="milestone" cx="270" cy="125" r="7"/><text x="270" y="108" text-anchor="middle" class="mt">연수·필기</text>
+          <circle class="milestone" cx="324" cy="125" r="7"/><text x="324" y="152" text-anchor="middle" class="mt">현장 수련</text><text x="324" y="166" text-anchor="middle" class="ms">140시간</text>
+          <rect x="350" y="96" width="44" height="58" rx="4" fill="#fff" stroke="#8c8a84" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="372" y="122" text-anchor="middle" class="tb">2급</text><text x="372" y="140" text-anchor="middle" class="ms">자격 심사</text>
+        </g>
+      </svg>
+      <figcaption>한국스포츠심리학회 자격 규정 제6조(2급 응시 자격)를 그림으로 옮겼습니다. 3급을 2년 넘게 가진 사람도 2급에 도전할 수 있습니다.</figcaption>
+    </figure>
+
+    <p>실제로 이 일을 하는 사람들의 길도 두 갈래와 닮았습니다. NC의 최건용 코치는 대학에서 전산학을 공부했지만 실업팀 선수와 여러 학교의 야구 코치로 일하며 선수들의 마음을 들여다보게 됐고, 2018년 체육학 박사 학위(스포츠심리)를 받은 뒤 2022년 NC에 왔습니다. kt의 안영명 코디네이터는 은퇴한 뒤 단국대학교 대학원에서 체육학을 공부하며 프로 투수들이 무엇에 불안을 느끼고 어떻게 이겨 내는지를 연구했습니다. 두 사람이 학회 자격을 가졌는지는 기사에 나오지 않습니다.</p>
+
+    <h2>지금 고등학생이 해 볼 수 있는 것</h2>
+    <ul>
+      <li><strong>나만의 경기 전 루틴 만들기</strong> — 시험이나 경기 전에 늘 같은 순서로 숨 쉬고, 같은 말을 속으로 해 보세요. 심리상담사가 선수에게 가르치는 기술을 내가 먼저 써 보는 것입니다.</li>
+      <li><strong>심리학, 생명과학, 통계</strong> — 마음과 몸이 어떻게 이어지는지, 검사 결과를 숫자로 어떻게 읽는지 배우는 바탕이 됩니다.</li>
+      <li><strong>잘 듣는 연습</strong> — 또래 상담이나 운동부 주장처럼 친구의 이야기를 끝까지 듣고 비밀을 지키는 경험은 이 일의 가장 기본입니다.</li>
+      <li><strong>다른 체육 진로와 비교하기</strong> — 경기장의 다른 직업은 <a href="../32_경기장속직업지도/index.html">32번 글, 경기장 속 직업 지도</a>, 부상과 재활은 <a href="../33_스포츠의학과재활/index.html">33번 글</a>, 체육 선생님이 되는 길은 <a href="../12_체육교사/index.html">12번 글</a>에 있습니다.</li>
+    </ul>
+
+    <div class="summary3">
+      <span class="s-title">📌 3줄 요약</span>
+      <ol>
+        <li>스포츠 심리상담사는 선수의 불안, 집중, 자신감을 검사하고 루틴, 혼잣말, 이미지 트레이닝 같은 심리기술을 가르치며 팀 분위기와 부상 복귀, 은퇴 고민까지 함께 다룬다.</li>
+        <li>마음의 병을 진단하고 치료하는 일은 정신건강의학과 의사의 몫이다. 상담사는 한계를 알고 필요하면 다른 전문가에게 의뢰하며, 상담 내용의 비밀을 지킨다.</li>
+        <li>대표 자격은 한국스포츠심리학회의 스포츠심리상담사(3·2·1급, 민간 자격)이고, 2급은 스포츠심리 석사나 선수 경력 특례로 도전해 현장 수련 140시간을 채워야 한다.</li>
+      </ol>
+    </div>
+
+    <blockquote class="fact"><span class="q">생각해보기 ▸</span> 감독이 상담사에게 “우리 팀 선수가 상담에서 무슨 말을 했는지 알려 달라”고 한다면 상담사는 어떻게 해야 할까요? ‘선수의 비밀’과 ‘팀의 승리’, ‘선수의 안전’을 함께 놓고 이야기해 봅시다.</blockquote>
+
+    <p class="refs"><b>참고한 자료</b> · 한국스포츠심리학회 누리집, 스포츠심리상담사 자격 안내(자격 규정·시행 세칙) · 한국스포츠심리학회, 「스포츠심리상담사 윤리 규정」 제1조·제7조·제11조 · 한명우 외, 「스포츠심리상담사 자격연수 평가와 발전을 위한 구상」, 한국스포츠심리학회지 16권 4호(2005) · 박혜주·이건영, 「학생선수의 심리기술 향상을 위한 메타버스 기반 집단상담의 효과」, 한국체육과학회지 36권 1호(2025) · 서울신문, 김기중 기자, NC 다이노스 최건용 멘털 코치 인터뷰(2026.2.27) · 머니투데이, 김동윤 기자, kt 위즈 안영명 심리 상담 코디네이터 인터뷰(2025.12.17) · CBS노컷뉴스, 동규 기자, 대한체육회 파리 올림픽 지원 프로그램 보도(2024.6.21) · 정책브리핑, 김윤경 정책기자, 한국스포츠과학원 취재기(2024.10.31) · 정책브리핑, 자살예방 상담번호 109 통합 안내(2023.10.27) · <i>확인하지 못한 것: 스포츠심리상담사의 민간자격 등록번호와 지금까지 자격을 받은 사람 수</i></p>
+  </div>
+</article>
+
+<div class="source">
+  <div class="box">
+    <span>새로 쓴 글 ·</span> <b>스포츠 도슨트</b>
+    <span>· 작성 <b>2026년 12월</b></span>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" href="../36_e스포츠산업의직업/index.html"><span class="lbl">◂ 이전 주제</span><br><span class="ttl">프로게이머 말고도 많다, e스포츠 경기장의 직업 지도</span></a>
+</nav>
+
+<footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
+
+<script src="../gallery.js"></script>
+<script>
+/* 화면에 들어오면 애니메이션 시작 */
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); f.dispatchEvent(new Event('seen')); } });
+  }, { threshold: 0.25 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b && !b.classList.contains('dy-reset') && !b.classList.contains('lv-reset')) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+    f.dispatchEvent(new Event('replay'));
+  });
+});
+
+var NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, html) {
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (html) e.innerHTML = html;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+var SKIN = '#f2c9a5', INK = '#0f1524', PAPER = '#fffdf6';
+
+/* 종이 인형 한 명: 발이 (0,0), 키 약 50. kind: c 상담사, a 선수 */
+function figure(kind, opt) {
+  opt = opt || {};
+  var body = kind === 'c' ? '#14c8a6' : (opt.body || '#2f3b5c');
+  var hair = kind === 'c'
+    ? '<path d="M-9 -41 q0 -12 9 -12 q10 0 10 12 q-4 -7 -10 -7 q-5 0 -9 7z" fill="#3a2a1c"/><path d="M9 -42 q5 6 1 13" stroke="#3a2a1c" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    : '<path d="M-9 -42 a9 9 0 0 1 18 0 h6 v3 h-24z" fill="' + (opt.cap || '#ff5a3c') + '"/>';
+  var prop = opt.prop || '';
+  var paper = '<g fill="' + PAPER + '" stroke="' + PAPER + '" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">' +
+    '<circle cx="0" cy="-40" r="9"/><path d="M-9 -16 V-25 q0 -6 9 -6 q9 0 9 6 V-16Z"/><path d="M-5 -16 L-6 0 M5 -16 L6 0" stroke-width="12"/>' + (opt.paperProp || '') + '</g>';
+  return paper +
+    '<path d="M-5 -16 L-6 0 M5 -16 L6 0" stroke="' + (kind === 'c' ? '#5a4a3a' : body) + '" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M-9 -16 V-25 q0 -6 9 -6 q9 0 9 6 V-16Z" fill="' + body + '"/>' +
+    '<circle cx="0" cy="-40" r="8" fill="' + SKIN + '"/>' + hair + prop;
+}
+
+/* ① 상담사의 하루 */
+(function () {
+  var fig = document.getElementById('dy'); if (!fig) return;
+  var host = document.getElementById('dyRooms');
+  var stage = fig.querySelector('.dy-stage');
+  var bub = fig.querySelector('.dy-bubble');
+  var note = fig.querySelector('.dy-note');
+  var prev = fig.querySelector('.dy-prev'), next = fig.querySelector('.dy-next');
+  var CHIP = { 1: ['c1', '심리 훈련·상담'], 2: ['c2', '측정·분석'], 3: ['c3', '훈련·경기 관찰'] };
+  var ROOMS = [
+    { name: '훈련장·경기장', x: 8, y: 8, w: 188, h: 136, fill: '#bfe3b5', chip: 3,
+      deco: '<rect x="20" y="96" width="164" height="40" fill="#8fcf86"/><path d="M40 116 h124" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><circle cx="150" cy="58" r="16" fill="#fff" opacity=".55"/>',
+      people: [['a', 62, 118, { prop: '<circle cx="11" cy="-22" r="4" fill="#fff" stroke="#c9442c" stroke-width="1"/>' }], ['c', 140, 118, { prop: '<rect x="8" y="-30" width="11" height="14" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="1"/>', paperProp: '<rect x="8" y="-30" width="11" height="14"/>' }]],
+      say: '오늘은 지켜보기만 할게요. 공 던지기 전에 늘 모자를 만지네요?',
+      title: '연습과 경기를 지켜본다',
+      text: '상담실에서 말로 듣는 것만으로는 부족합니다. 연습과 경기를 직접 보며 선수가 언제 긴장하는지, 실수한 뒤 어떤 표정과 행동을 하는지, 공을 던지기 전에 어떤 습관이 있는지 살핍니다.' },
+    { name: '검사실', x: 204, y: 8, w: 188, h: 136, fill: '#dfe4f0', chip: 2,
+      deco: '<rect x="290" y="56" width="68" height="44" rx="4" fill="#fff" stroke="#0f1524" stroke-width="1.5"/><path d="M296 86 l12 -10 10 6 12 -16 12 8 10 -6" fill="none" stroke="#ff5a3c" stroke-width="2"/><rect x="226" y="104" width="96" height="10" rx="3" fill="#b9a784"/>',
+      people: [['a', 238, 120, { body: '#2f3b5c', prop: '<rect x="6" y="-28" width="12" height="15" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="1"/><path d="M8 -24 h7 M8 -20 h7 M8 -16 h5" stroke="#2f3b5c" stroke-width="1"/>', paperProp: '<rect x="6" y="-28" width="12" height="15"/>' }], ['c', 274, 120, {}]],
+      say: '정답은 없어요. 요즘 마음 그대로 골라 주면 돼요.',
+      title: '마음을 재고 분석한다',
+      text: '불안, 자신감, 집중 같은 마음 상태를 질문지와 검사로 잽니다. 결과를 숫자로 정리해 지난번과 비교하고, 선수와 코치에게 무엇이 달라졌는지 설명합니다. 이 일을 하려면 심리 측정과 통계를 알아야 합니다.' },
+    { name: '상담실', x: 8, y: 152, w: 124, h: 140, fill: '#fbe3c8', chip: 1,
+      deco: '<rect x="18" y="262" width="104" height="10" rx="3" fill="#d8b98f"/><circle cx="108" cy="176" r="9" fill="#ffd36a"/><rect x="106" y="185" width="4" height="16" fill="#c99a1d"/>',
+      people: [['a', 40, 262, {}], ['c', 96, 262, {}]],
+      say: '실수한 장면 말고, 그다음에 할 행동을 같이 정해 봐요.',
+      title: '1:1로 상담하고 마음 기술을 가르친다',
+      text: '선수와 마주 앉아 고민을 듣고, 경기에서 쓸 심리기술을 함께 연습합니다. 목표를 작게 나누기, 실수한 뒤 스스로에게 거는 말 바꾸기, 숨 고르기로 긴장 풀기, 경기 장면을 머릿속으로 미리 그려 보기가 대표적입니다.' },
+    { name: '팀 미팅', x: 138, y: 152, w: 124, h: 140, fill: '#ffd9d0', chip: 1,
+      deco: '<ellipse cx="200" cy="262" rx="50" ry="10" fill="#e9b7aa"/>',
+      people: [['a', 162, 262, { cap: '#2f3b5c' }], ['c', 200, 258, {}], ['a', 238, 262, { body: '#ff5a3c', cap: '#2f3b5c' }]],
+      say: '서로에게 고마웠던 장면을 하나씩 말해 볼까요?',
+      title: '팀 전체를 상담한다',
+      text: '선수 한 명이 아니라 팀 전체를 만나기도 합니다. 선수와 선수, 선수와 코치 사이의 말과 믿음이 경기력에 영향을 주기 때문입니다. 학회는 수련 사례에 개인 종목과 단체 종목을 모두 넣게 하고, 팀 사례는 팀 전체를 5회기 이상 상담하도록 했습니다.' },
+    { name: '재활실', x: 268, y: 152, w: 124, h: 140, fill: '#d4f1ea', chip: 1,
+      deco: '<rect x="280" y="236" width="70" height="10" rx="3" fill="#a9d9cd"/><rect x="286" y="246" width="5" height="18" fill="#7fbdaf"/><rect x="340" y="246" width="5" height="18" fill="#7fbdaf"/><path d="M362 186 v40 M354 186 h16" stroke="#8c8a84" stroke-width="3" stroke-linecap="round"/>',
+      people: [['a', 300, 262, { prop: '<rect x="2" y="-10" width="8" height="5" rx="2" fill="#ffd36a"/>' }], ['c', 356, 262, {}]],
+      say: '다시 뛸 때 무서운 건 당연해요. 그 마음부터 같이 다뤄 봐요.',
+      title: '부상 복귀와 은퇴를 함께 준비한다',
+      text: '몸은 다 나았는데 다시 다칠까 무서워 제대로 뛰지 못하는 선수가 있습니다. 운동을 그만두거나 은퇴를 앞둔 선수도 큰 변화를 겪습니다. 학회 시험 과목에도 ‘재활·운동중단·은퇴 상담’이 따로 있습니다. 부상 치료는 <a href="../33_스포츠의학과재활/index.html">33번 글</a>의 사람들이 맡습니다.' }
+  ];
+  var groups = [], whos = [], cur = -1;
+  ROOMS.forEach(function (r, i) {
+    var g = el('g', { 'class': 'dy-room', tabindex: '0', role: 'button', 'aria-label': (i + 1) + '번 ' + r.name, style: '--i:' + i }, host);
+    el('rect', { 'class': 'tile', x: r.x, y: r.y, width: r.w, height: r.h, rx: 6, fill: r.fill, filter: 'url(#dy-sh)' }, g);
+    el('g', {}, g, r.deco);
+    var who = el('g', { 'class': 'who', filter: 'url(#dy-sh)' }, g);
+    var cPos = null;
+    r.people.forEach(function (p) {
+      el('g', { transform: 'translate(' + p[1] + ' ' + p[2] + ')' + (p[0] === 'c' && p[1] > r.x + r.w / 2 ? ' scale(-1 1)' : '') }, who, figure(p[0], p[3]));
+      if (p[0] === 'c') cPos = p;
+    });
+    var bd = el('g', { 'class': 'badge' }, g);
+    el('circle', { cx: r.x + 16, cy: r.y + 16, r: 11 }, bd);
+    el('text', { x: r.x + 16, y: r.y + 20, 'text-anchor': 'middle' }, bd).textContent = i + 1;
+    el('text', { 'class': 'rname', x: r.x + 32, y: r.y + 20 }, g).textContent = r.name;
+    groups.push(g); whos.push(who);
+    function go() { show(i); }
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  function place(i) {
+    var w = whos[i].getBoundingClientRect(), s = stage.getBoundingClientRect();
+    bub.hidden = false; bub.classList.remove('below', 'pop');
+    var bw = bub.offsetWidth, bh = bub.offsetHeight;
+    var cx = w.left + w.width / 2 - s.left;
+    var left = Math.max(4, Math.min(s.width - bw - 4, cx - bw / 2));
+    var top = w.top - s.top - bh - 12;
+    if (top < 0) { top = w.bottom - s.top + 12; bub.classList.add('below'); }
+    bub.style.transform = 'translate(' + left + 'px,' + top + 'px)';
+    bub.style.setProperty('--tx', Math.max(16, Math.min(bw - 16, cx - left)) + 'px');
+    void bub.offsetWidth; bub.classList.add('pop');
+  }
+  function show(i) {
+    cur = i; fig.classList.add('sel', 'used');
+    groups.forEach(function (g, k) { g.classList.toggle('on', k === i); if (k === i) g.classList.add('seen'); });
+    var r = ROOMS[i];
+    bub.textContent = r.say;
+    place(i);
+    var c = CHIP[r.chip];
+    note.innerHTML = '<div class="dy-t"><span class="n">' + (i + 1) + '</span>' + r.title + '</div><p class="dy-do">' + r.text + '</p><span class="dy-chip ' + c[0] + '">수련 시간에서는 · ' + c[1] + '</span>';
+    prev.disabled = i === 0;
+    next.disabled = i === ROOMS.length - 1;
+    next.textContent = i === ROOMS.length - 1 ? '끝' : '다음 장소 ▸';
+  }
+  function reset() {
+    cur = -1; fig.classList.remove('sel', 'used'); bub.hidden = true;
+    groups.forEach(function (g) { g.classList.remove('on', 'seen'); });
+    note.innerHTML = '<p class="hint">번호가 있는 곳을 누르거나 아래 버튼으로 차례대로 둘러보세요.</p>';
+    prev.disabled = true; next.disabled = false; next.textContent = '첫 번째 장소 ▸';
+  }
+  prev.addEventListener('click', function () { if (cur > 0) show(cur - 1); });
+  next.addEventListener('click', function () { show(Math.min(ROOMS.length - 1, cur + 1)); });
+  fig.querySelector('.dy-reset').addEventListener('click', reset);
+  window.addEventListener('resize', function () { if (cur >= 0) place(cur); });
+  reset();
+})();
+
+/* ③ 자격 계단 */
+(function () {
+  var fig = document.getElementById('lv'); if (!fig) return;
+  var host = document.getElementById('lvSteps'), climber = document.getElementById('lvClimber');
+  var card = fig.querySelector('.lv-card');
+  var tabs = Array.prototype.slice.call(fig.querySelectorAll('.lv-tabs button'));
+  var LV = {
+    3: { x: 30, top: 128, fill: '#ffd36a', ink: INK,
+      role: '기초 스포츠심리 지식으로 운동과 스포츠에 참여하는 사람이 더 즐겁고 잘하도록 돕습니다.',
+      who: '학력 제한이 없습니다. 체육 관련 학과에 다니는 학생, 스포츠·건강 분야 자격을 가진 사람, 운동 현장에서 2년 넘게 일한 사람 가운데 한 가지면 됩니다.',
+      test: '학회의 연수를 마치고 마지막에 종합 필기시험을 봅니다.', keep: '4년마다 갱신' },
+    2: { x: 150, top: 82, fill: '#14c8a6', ink: INK,
+      role: '선수의 심리 상태를 평가하고, 상담과 심리기술훈련을 합니다. 현장에서 선수를 직접 맡는 단계입니다.',
+      who: '스포츠심리 관련 분야 석사 이상', or: ['3급을 2년 넘게 가진 사람', '프로·국가대표·실업팀 선수나 지도자 3년 이상 + 체육 학사 또는 전문스포츠지도사 1·2급 + 멘탈코치 연수'],
+      test: '연수 → 논술형 필기(과목마다 70점 이상) → 현장 수련 140시간, 슈퍼비전 7회, 사례 발표 1회, 학술행사 30시간 → 자격 심사', keep: '5년마다 갱신' },
+    1: { x: 270, top: 36, fill: '#ff5a3c', ink: '#fff',
+      role: '스포츠심리 프로그램을 만들고, 2급과 3급 상담사를 가르치고 지도 감독(슈퍼비전)합니다.',
+      who: '스포츠심리학 박사', or: ['2급을 가진 사람'],
+      test: '연수 → 필기 → 현장 수련 200시간(2급일 때 한 수련은 절반 인정), 슈퍼비전 10회, 사례 발표 2회, 학술행사 50시간 → 자격 심사', keep: '5년마다 갱신' }
+  };
+  var steps = {};
+  [3, 2, 1].forEach(function (n) {
+    var L = LV[n];
+    var g = el('g', { 'class': 'lv-step', tabindex: '0', role: 'button', 'aria-label': n + '급 보기' }, host);
+    el('rect', { 'class': 'blk', x: L.x, y: L.top, width: 110, height: 170 - L.top, fill: L.fill, filter: 'url(#lv-sh)' }, g);
+    el('text', { 'class': 'lvl', x: L.x + 55, y: L.top + 34, 'text-anchor': 'middle', style: 'fill:' + L.ink }, g).textContent = n + '급';
+    var sub = n === 3 ? '참여를 돕는' : n === 2 ? '선수를 맡는' : '가르치고 이끄는';
+    el('text', { x: L.x + 55, y: L.top + 54, 'text-anchor': 'middle', style: 'font-size:11px;font-weight:700;fill:' + L.ink }, g).textContent = sub;
+    steps[n] = g;
+    g.addEventListener('click', function () { show(n); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(n); } });
+  });
+  el('g', { transform: 'translate(352 36)' }, host, '<rect x="0" y="-34" width="3" height="34" fill="' + INK + '"/><path d="M3 -33 l20 7 -20 7z" fill="#ff5a3c"/>');
+  climber.innerHTML = '<g filter="url(#lv-sh)">' + figure('c', { prop: '' }) + '</g>';
+  function show(n) {
+    var L = LV[n];
+    climber.style.transform = 'translate(' + (L.x + 92) + 'px,' + L.top + 'px)';
+    tabs.forEach(function (b) { var on = b.getAttribute('data-lv') == n; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    Object.keys(steps).forEach(function (k) { steps[k].classList.toggle('on', k == n); });
+    var who = L.who + (L.or ? L.or.map(function (o) { return '<span class="or">' + o + '</span>'; }).join('') : '');
+    card.innerHTML = '<h4>스포츠심리상담사 ' + n + '급</h4><p class="role">' + L.role + '</p><dl><dt>도전 조건</dt><dd>' + who + '</dd><dt>시험·수련</dt><dd>' + L.test + '</dd><dt>유지</dt><dd>' + L.keep + ' · 학회 회원 유지</dd></dl><span class="lv-stamp">민간 자격 · 한국스포츠심리학회 자격관리위원회</span>';
+  }
+  tabs.forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-lv')); }); });
+  fig.querySelector('.lv-reset').addEventListener('click', function () { show(3); });
+  climber.style.transform = 'translate(-60px,170px)';
+  fig.addEventListener('seen', function () { setTimeout(function () { show(3); }, 150); });
+  show(3); climber.style.transform = 'translate(-60px,170px)';
+})();
+
+/* ④ 수련 시간 와플 */
+(function () {
+  var fig = document.getElementById('wf'); if (!fig) return;
+  var grid = document.getElementById('wfGrid'), key = document.getElementById('wfKey'), more = document.getElementById('wfMore');
+  var tabs = Array.prototype.slice.call(fig.querySelectorAll('.wf-tabs button'));
+  var D = {
+    2: { total: 140, cols: 14, a: 84, b: 28, c: 28, sv: 7, cs: 1, ac: 30 },
+    1: { total: 200, cols: 20, a: 120, b: 40, c: 40, sv: 10, cs: 2, ac: 50 }
+  };
+  var cells = [];
+  for (var i = 0; i < 200; i++) { var c = document.createElement('i'); grid.appendChild(c); cells.push(c); }
+  var lvl = 2;
+  function draw(n, animate) {
+    lvl = n; var d = D[n];
+    grid.style.gridTemplateColumns = 'repeat(' + d.cols + ', 1fr)';
+    grid.setAttribute('aria-label', n + '급 현장 수련 ' + d.total + '시간: 심리 훈련·상담 ' + d.a + '시간, 측정·분석 ' + d.b + '시간, 훈련·경기 관찰 ' + d.c + '시간');
+    cells.forEach(function (c, k) {
+      c.style.display = k < d.total ? '' : 'none';
+      c.className = '';
+      c.style.setProperty('--d', animate ? (k * 0.006) + 's' : '0s');
+    });
+    requestAnimationFrame(function () {
+      cells.forEach(function (c, k) {
+        if (k >= d.total) return;
+        c.className = k < d.a ? 'a' : k < d.a + d.b ? 'b' : 'c';
+      });
+    });
+    key.innerHTML = '<span><b style="background:#ff5a3c"></b>심리 훈련·상담 <strong>' + d.a + '</strong>시간 (60%)</span><span><b style="background:#2f3b5c"></b>측정·분석 <strong>' + d.b + '</strong>시간 (20%)</span><span><b style="background:#14c8a6"></b>훈련·경기 관찰 <strong>' + d.c + '</strong>시간 (20%)</span>';
+    more.innerHTML = '<div><span class="big">' + d.sv + '회</span><span class="sm">슈퍼비전</span></div><div><span class="big">' + d.cs + '회</span><span class="sm">사례 발표</span></div><div><span class="big">' + d.ac + '시간</span><span class="sm">학술행사 참석</span></div>';
+    tabs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-wf') == n); });
+  }
+  tabs.forEach(function (b) { b.addEventListener('click', function () { draw(+b.getAttribute('data-wf'), true); }); });
+  fig.addEventListener('seen', function () { draw(lvl, true); });
+  fig.addEventListener('replay', function () { draw(lvl, true); });
+  draw(2, false);
+  cells.forEach(function (c) { c.className = ''; });
+})();
+</script>
+</body>
+</html>
