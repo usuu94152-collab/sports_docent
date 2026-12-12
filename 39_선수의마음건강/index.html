@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>메달보다 마음이 먼저, 시몬 바일스가 멈춘 이유 · 스포츠 도슨트</title>
+<meta name="description" content="도쿄 2020에서 시몬 바일스가 경기를 멈춘 이유인 '트위스티'부터 운동선수의 번아웃, 스트레스 양동이, 도움을 청하는 법과 도움받을 곳까지. 선수들이 직접 한 말로 마음 건강을 살펴본다.">
+<meta property="og:title" content="메달보다 마음이 먼저, 시몬 바일스가 멈춘 이유 · 스포츠 도슨트">
+<meta property="og:description" content="세계 최고의 체조 선수가 올림픽 결승을 멈췄다. 몸과 마음이 따로 놀 때, 선수들은 어떻게 도움을 청했을까.">
+<meta property="og:image" content="photo/cover.webp">
+<link rel="stylesheet" href="../style.css">
+<style>
+.refs { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 26px; }
+.refs b { color: var(--ink); }
+.article .kicker { text-transform: none; }
+.article .cover img { background: #232b45; height: auto; }
+.article .prose q { quotes: "“" "”"; }
+
+/* ① 도쿄 일정판 */
+.board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.board .ev { position: relative; background: #fff; border: 1px solid var(--line); padding: 8px 4px 7px; text-align: center;
+  box-shadow: 2px 3px 0 rgba(15,21,36,.12); transition: background .3s, transform .3s, box-shadow .3s; }
+.board .ev svg { width: 38px; height: 38px; margin: 0 auto; overflow: visible; }
+.board .ev svg * { stroke: var(--ink); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+.board .ev .nm { display: block; font-size: .74rem; font-weight: 800; letter-spacing: -.02em; margin-top: 3px; line-height: 1.2; }
+.board .ev .st { display: block; font-size: .68rem; font-weight: 700; color: var(--ink-soft); margin-top: 3px; min-height: 2.4em; line-height: 1.2; }
+.board .ev.out { background: #f1efea; box-shadow: none; }
+.board .ev.out svg * { stroke: #b4b2ab; }
+.board .ev.out::after { content: ""; position: absolute; left: 12%; right: 12%; top: 31px; height: 3px; background: var(--brand); transform: rotate(-24deg); border-radius: 2px; }
+.board .ev.out .nm { color: #9a9890; }
+.board .ev.out .st { color: var(--brand); }
+.board .ev.medal { transform: translateY(-3px); box-shadow: 2px 6px 0 rgba(15,21,36,.18); }
+.board .ev.medal .st::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; background: var(--m); box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--m); }
+.board .ev.stop .st { color: var(--ink); }
+.board .ev.flash { animation: ev-flash .6s ease-out; }
+@keyframes ev-flash { 0% { transform: scale(1.08); } 100% { transform: none; } }
+.days { display: flex; gap: 4px; margin: 16px 0 0; position: relative; }
+.days::before { content: ""; position: absolute; left: 10px; right: 10px; top: 15px; height: 2px; background: var(--line); }
+.days button { position: relative; flex: 1; border: 0; background: transparent; padding: 0; font: inherit; cursor: pointer; color: var(--ink-soft); }
+.days button i { display: block; width: 14px; height: 14px; margin: 9px auto 5px; border-radius: 50%; background: #fff; border: 2px solid #b4b2ab; transition: all .25s; }
+.days button b { display: block; font-size: .78rem; font-weight: 800; white-space: nowrap; }
+.days button small { display: block; font-size: .66rem; line-height: 1.25; }
+.days button.done i { border-color: var(--ink); background: var(--ink); }
+.days button.on i { border-color: var(--brand); background: var(--brand); transform: scale(1.35); box-shadow: 0 0 0 4px rgba(255,90,60,.18); }
+.days button.on b, .days button.on small { color: var(--ink); }
+.days .gap { flex: .5; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; font-size: .9rem; color: var(--ink-soft); letter-spacing: .1em; z-index: 1; background: var(--paper); }
+.day-card { margin-top: 14px; border-top: 1px solid var(--ink); padding-top: 12px; min-height: 150px; }
+.day-card h4 { margin: 0 0 6px; font-size: 1.05rem; letter-spacing: -.02em; }
+.day-card h4 small { font-size: .74rem; font-weight: 700; color: var(--ink-soft); margin-left: 6px; }
+.day-card p { margin: 0; font-size: .9rem; line-height: 1.6; }
+.say { position: relative; margin: 12px 0 0 0; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 9px 12px 10px; font-size: .9rem; font-weight: 600; line-height: 1.5; box-shadow: 3px 4px 0 rgba(15,21,36,.2); }
+.say::before { content: ""; position: absolute; left: 22px; top: -9px; width: 14px; height: 14px; background: #fff; border-left: 2px solid var(--ink); border-top: 2px solid var(--ink); transform: rotate(45deg); }
+.say cite { display: block; font-style: normal; font-size: .72rem; color: var(--ink-soft); font-weight: 500; margin-top: 4px; }
+
+/* ② 트위스티 */
+.twist-pick { display: flex; gap: 6px; margin: 2px 0 10px; }
+.twist-pick button, .chips button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: .82rem; font-weight: 700; color: var(--ink); cursor: pointer; }
+.twist-pick button:hover, .chips button:hover { border-color: var(--ink); }
+.twist-pick button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+svg.vault .arc { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 5 6; }
+svg.vault .ghost { opacity: .18; }
+svg.vault .pp { stroke: #fff; stroke-width: 2.4; paint-order: stroke; }
+svg.vault #spin { transform-box: fill-box; transform-origin: center; transition: transform .32s ease-in-out; }
+svg.vault #spin.flip { transform: scaleX(-1); }
+svg.vault .shadowfig { fill: rgba(15,21,36,.12); }
+svg.vault .lost { opacity: 0; transition: opacity .4s; }
+svg.vault.lost-on .lost { opacity: 1; }
+.halves { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 4px; }
+.halves i { display: flex; align-items: center; justify-content: center; height: 30px; border: 2px dashed #c9c7c0; font-style: normal; font-size: .76rem; font-weight: 800; color: #b4b2ab; transition: all .25s; }
+.halves i.fill { border-style: solid; border-color: var(--ink); background: #f4b740; color: var(--ink); }
+.halves i.miss { border-color: var(--brand); color: var(--brand); background: #fff3ef; }
+.twist-read { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-size: .86rem; }
+.twist-read b { font-size: 1.35rem; font-weight: 900; letter-spacing: -.03em; }
+.twist-read span { color: var(--ink-soft); }
+
+/* ③ 탈의실 */
+.locker-wrap { position: relative; margin: 0 -4px; }
+svg.locker { display: block; width: 100%; height: auto; border-radius: 4px; overflow: hidden; }
+svg.locker .pp { stroke: #fff; stroke-width: 2.2; stroke-linejoin: round; paint-order: stroke; }
+svg.locker .who { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: center bottom;
+  filter: drop-shadow(0 2px 1.5px rgba(0,0,0,.3)); transition: transform .3s cubic-bezier(.3,1.4,.5,1), filter .3s, opacity .3s; }
+svg.locker .who .hit { fill: transparent; }
+svg.locker .who:hover .hit, svg.locker .who:focus-visible .hit { fill: rgba(255,255,255,.18); stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 4 3; }
+svg.locker .who.on { transform: translateY(-6px); filter: drop-shadow(0 8px 6px rgba(0,0,0,.35)); }
+svg.locker.dim .who:not(.on) { opacity: .5; }
+svg.locker .pin circle { fill: var(--brand); stroke: #fff; stroke-width: 2; }
+svg.locker .pin path { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+svg.locker .who.seen .pin circle { fill: #fff; stroke: var(--brand); }
+svg.locker .who.seen .pin path { stroke: var(--brand); }
+svg.locker .who.on .pin { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  svg.locker .who:not(.seen) .pin circle { animation: pin-pulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes pin-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+.bubble { position: absolute; z-index: 3; max-width: 240px; background: #fff; color: var(--ink); border: 2px solid var(--ink);
+  border-radius: 14px; padding: 8px 11px 9px; font-size: .86rem; line-height: 1.45; font-weight: 600; box-shadow: 3px 4px 0 rgba(15,21,36,.25);
+  transform: translate(-50%, calc(-100% - 12px)); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.bubble.show { opacity: 1; }
+.bubble b { display: block; font-size: .72rem; color: var(--brand); margin-bottom: 1px; }
+.bubble::after { content: ""; position: absolute; left: var(--tail, 50%); bottom: -9px; width: 14px; height: 14px; background: #fff;
+  border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateX(-50%) rotate(45deg); }
+.voice-card { margin-top: 12px; border-top: 1px solid var(--ink); padding-top: 12px; min-height: 120px; font-size: .9rem; line-height: 1.6; }
+.voice-card h4 { margin: 0 0 4px; font-size: 1.05rem; letter-spacing: -.02em; }
+.voice-card h4 small { font-size: .74rem; font-weight: 700; color: var(--ink-soft); margin-left: 6px; }
+.voice-card p { margin: 0 0 6px; }
+.voice-card .src { font-size: .74rem; color: var(--ink-soft); }
+.voice-card .hint { color: var(--ink-soft); }
+
+/* ④ 100명 와플 */
+.infog .waffle i { background: #d9d7d0; }
+.infog .waffle i.lean { background: #4a78c9; }
+.infog .legend b { background: #d9d7d0; }
+.infog .legend b.lean { background: #4a78c9; }
+@media (prefers-reduced-motion: no-preference) { .infog .waffle i { animation-delay: calc(var(--i) * 14ms); } }
+
+/* ⑤ 번아웃 세 신호 */
+.signs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.signs > div { background: #fff; border: 1px solid var(--line); padding: 12px 8px 10px; text-align: center; box-shadow: 2px 3px 0 rgba(15,21,36,.1); }
+.signs svg { width: 74px; height: 62px; margin: 0 auto 4px; }
+.signs b { display: block; font-size: .9rem; letter-spacing: -.02em; }
+.signs span { display: block; font-size: .76rem; color: var(--ink-soft); line-height: 1.4; margin-top: 4px; }
+
+/* ⑥ 스트레스 양동이 */
+.bucket-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.chips h5 { margin: 0 0 6px; font-size: .76rem; font-weight: 800; color: var(--ink-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start; }
+.chips h5 { width: 100%; }
+.chips.in button.on { background: #e3ecfb; border-color: #4a78c9; color: #24427a; }
+.chips.out button.on { background: #e2f8f3; border-color: #14c8a6; color: #0c6e5c; }
+.chips button.on::before { content: "✓ "; }
+svg.bucket { display: block; width: 100%; max-width: 330px; margin: 0 auto; height: auto; }
+svg.bucket .pp { stroke: #fff; stroke-width: 3; paint-order: stroke; }
+svg.bucket #water { transition: transform .7s cubic-bezier(.3,.8,.3,1); }
+svg.bucket .spill { opacity: 0; transition: opacity .3s; }
+svg.bucket.over .spill { opacity: 1; }
+svg.bucket .drop { opacity: 0; }
+svg.bucket .tap.open .drop { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  svg.bucket .wave { animation: wave 3s ease-in-out infinite alternate; }
+  svg.bucket .tap.open .drop { animation: drip 1s linear infinite; }
+  svg.bucket.over .spill { animation: spill .9s ease-in-out infinite alternate; }
+}
+@keyframes wave { from { transform: translateX(-14px); } to { transform: translateX(0); } }
+@keyframes drip { from { transform: translateY(0); opacity: 1; } to { transform: translateY(26px); opacity: 0; } }
+@keyframes spill { from { transform: translateY(0); } to { transform: translateY(4px); } }
+.bucket-msg { margin-top: 10px; border-left: 4px solid var(--c, #14c8a6); background: #fbfaf7; padding: 9px 12px; font-size: .9rem; line-height: 1.55; font-weight: 600; }
+.bucket-msg a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ⑦ 말 꺼내기 */
+.talk { display: grid; gap: 8px; margin: 6px 0 18px; }
+.talk .say { margin: 0; }
+.talk .say::before { display: none; }
+.talk .say { border-radius: 14px 14px 14px 4px; }
+.talk .say.r { border-radius: 14px 14px 4px 14px; background: #fff8e6; margin-left: 18%; }
+.talk .say.l { margin-right: 18%; }
+
+/* ⑧ 파리 */
+.medals { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.medals span { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 11px 4px 6px; font-size: .82rem; font-weight: 700; }
+.medals span i { width: 16px; height: 16px; border-radius: 50%; background: var(--m); box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); }
+
+/* 도움받을 곳 */
+.help { margin: 36px 0 10px; border: 2px solid var(--ink); background: #fff; padding: 18px 18px 14px; box-shadow: 5px 6px 0 rgba(15,21,36,.12); }
+.help h3 { margin: 0 0 4px !important; font-size: 1.15rem; }
+.help > p { margin: 0 0 12px !important; font-size: .92rem; color: var(--ink-soft); }
+.help ul { list-style: none; margin: 0 !important; padding: 0 !important; display: grid; gap: 8px; }
+.help li { margin: 0 !important; display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: start; padding: 9px 0 8px; border-top: 1px dashed var(--line); }
+.help li > b { font-size: 1.05rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.3; }
+.help li > b small { display: block; font-size: .7rem; font-weight: 700; color: var(--ink-soft); }
+.help li span { font-size: .9rem; line-height: 1.55; }
+.help li span em { font-style: normal; font-size: .78rem; color: var(--ink-soft); display: block; }
+.help .urgent { margin-top: 10px; font-size: .88rem; font-weight: 700; background: #fff3ef; padding: 8px 10px; }
+.help .note { margin: 10px 0 0 !important; font-size: .74rem; color: var(--ink-soft); }
+
+@media (max-width: 520px) {
+  .board { grid-template-columns: repeat(3, 1fr); }
+  .days button small { display: none; }
+  .bucket-grid { grid-template-columns: 1fr; }
+  .signs svg { width: 60px; height: 50px; }
+  .help li { grid-template-columns: 1fr; gap: 2px; }
+  .talk .say.r { margin-left: 8%; } .talk .say.l { margin-right: 8%; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">스포츠 <span>도슨트</span></div>
+    <a class="back" href="../index.html">← 목록으로</a>
+  </div>
+</header>
+
+<article class="article">
+  <span class="kicker">39 · 스포츠 심리 · 마음 건강</span>
+  <h1>메달보다 마음이 먼저,<br>시몬 바일스가 멈춘 이유</h1>
+  <p class="lead">2021년 7월, 도쿄 올림픽 체조 단체 결승. 세계 최고의 체조 선수가 도마 한 번을 뛴 뒤 경기장을 걸어 나왔습니다. 다친 곳은 없었습니다. 그는 “몸과 마음이 맞지 않는다”고 말했습니다. 선수의 마음이 지칠 때 무슨 일이 일어나는지, 그리고 선수들이 어떻게 도움을 청했는지 따라가 봅시다.</p>
+
+  <figure class="cover"><img src="photo/cover.webp" width="1200" height="750" alt="페이퍼컷 느낌의 체조 경기장 그림. 도마를 짚고 날아오른 체조 선수가 공중에서 몸을 비틀고 있고, 노란색과 초록색 점선이 몸을 감싸며 돈다. 선수 옆 말풍선 안에는 실이 엉킨 듯한 선이 그려져 있다. 아래쪽에는 관중의 뒷모습이 보인다">
+    <figcaption>공중에서 몸을 비트는 순간, 머릿속이 엉켜 버린다면. <span class="credit">그림: 스포츠 도슨트에서 직접 그린 그림</span></figcaption></figure>
+
+  <div class="prose">
+    <h2>도쿄의 열흘, 메달 대신 멈춤을 고르다</h2>
+    <p>시몬 바일스는 도쿄 올림픽 전에 이미 올림픽 금메달 4개와 세계선수권 금메달 19개를 가진, 체조 역사상 가장 많이 이긴 선수 가운데 한 명이었습니다. 많은 사람이 도쿄에서 그가 금메달을 몇 개 더 딸지를 궁금해했습니다. 그런데 7월 27일 단체 결승에서, 그는 첫 종목인 도마를 뛴 뒤 경기를 멈췄습니다.</p>
+    <p>아래 일정판의 날짜를 눌러 보세요. 그날 무슨 일이 있었는지, 바일스가 무엇이라고 말했는지가 나옵니다.</p>
+
+    <figure class="infog" id="tokyo">
+      <div class="ig-head"><span class="ig-title">바일스의 도쿄 올림픽 일정판</span><button type="button" class="ig-replay" id="tokyo-reset">처음으로 ↻</button></div>
+      <div class="board" role="group" aria-label="종목별 상태">
+        <div class="ev" data-e="tm"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="13" r="4.5"/><circle cx="20" cy="10" r="4.5"/><circle cx="29" cy="13" r="4.5"/><path d="M4 32 Q5 20 11 20 Q16 20 16 26 M13 30 Q14 16 20 16 Q26 16 27 30 M24 26 Q24 20 29 20 Q35 20 36 32"/></svg><span class="nm">단체</span><span class="st">출전</span></div>
+        <div class="ev" data-e="aa"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M20 7 V33 M7 20 H33"/></svg><span class="nm">개인종합</span><span class="st">출전</span></div>
+        <div class="ev" data-e="vt"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="12" width="22" height="6" rx="3"/><path d="M15 18 L12 34 H28 L25 18"/></svg><span class="nm">도마</span><span class="st">출전</span></div>
+        <div class="ev" data-e="ub"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34 V12 M32 34 V20 M6 12 H22 M18 20 H34 M20 34 V20"/></svg><span class="nm">이단평행봉</span><span class="st">출전</span></div>
+        <div class="ev" data-e="bb"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="16" width="32" height="5" rx="2"/><path d="M10 21 L8 34 M30 21 L32 34"/></svg><span class="nm">평균대</span><span class="st">출전</span></div>
+        <div class="ev" data-e="fx"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30 L12 14 H36 L28 30 Z M11 26 L30 18"/></svg><span class="nm">마루</span><span class="st">출전</span></div>
+      </div>
+      <div class="days" role="tablist" aria-label="날짜 고르기">
+        <button type="button" data-d="0"><i></i><b>7.27</b><small>단체 결승</small></button>
+        <button type="button" data-d="1"><i></i><b>7.29</b><small>개인종합</small></button>
+        <button type="button" data-d="2"><i></i><b>7.30</b><small>종목별 결승</small></button>
+        <button type="button" data-d="3"><i></i><b>7.31</b><small>마루</small></button>
+        <button type="button" data-d="4"><i></i><b>8.3</b><small>평균대 결승</small></button>
+        <span class="gap" aria-hidden="true">···</span>
+        <button type="button" data-d="5"><i></i><b>2024</b><small>파리</small></button>
+      </div>
+      <div class="day-card" aria-live="polite"><p class="hint" style="color:var(--ink-soft)">첫 날짜 7.27부터 눌러 보세요.</p></div>
+      <figcaption>날짜는 경기 날이나 기권 소식이 나온 날입니다(미국체조협회 발표 기준). 말풍선은 바일스가 기자회견과 SNS에서 직접 한 말을 우리말로 옮긴 것입니다. 출처는 글 끝에 있습니다.</figcaption>
+    </figure>
+
+    <p>사람들의 반응은 둘로 갈렸습니다. “팀을 버렸다”, “그만뒀다”는 비난이 쏟아졌고, 다른 쪽에서는 용기 있는 결정이라는 응원이 쏟아졌습니다. 바일스는 SNS에 <strong>“그만둔 게 아니에요. 몸과 마음이 그냥 맞지 않을 뿐이에요.”</strong>라고 썼습니다. 그렇다면 몸과 마음이 맞지 않는다는 건 체조에서 정확히 어떤 상태일까요?</p>
+
+    <h2>트위스티, 공중에서 길을 잃는다는 것</h2>
+    <p>바일스가 겪은 일은 체조 선수들이 <strong>트위스티(twisties)</strong>라고 부르는 상태입니다. 몸을 비틀며 회전하는 기술을 하던 중에 갑자기 <strong>내가 공중 어디쯤 있는지</strong>를 몸이 느끼지 못하게 되는 것입니다. 수천 번 연습한 기술인데도 몸이 언제 회전을 멈춰야 할지, 바닥이 어느 쪽인지 모르게 됩니다. 바일스는 SNS에 <q>말 그대로 위아래를 구분할 수가 없다</q>고 설명했습니다.</p>
+    <p>단체 결승에서 바일스가 고른 기술은 공중에서 <strong>2바퀴 반</strong>을 비트는 도마 기술이었습니다. 실제로 그의 몸은 1바퀴 반만 돌고 멈췄고, 겨우 발로 착지했습니다. 아래 버튼을 눌러 두 경우를 비교해 보세요.</p>
+
+    <figure class="infog" id="twist">
+      <div class="ig-head"><span class="ig-title">계획은 2바퀴 반, 몸은 1바퀴 반</span><button type="button" class="ig-replay" id="twist-replay">다시 보기 ↻</button></div>
+      <div class="twist-pick" role="group" aria-label="비교할 경우">
+        <button type="button" data-n="5" class="on">계획한 기술 (2바퀴 반)</button>
+        <button type="button" data-n="3">7.27 실제 (1바퀴 반)</button>
+      </div>
+      <svg class="vault" viewBox="0 0 400 210" role="img" aria-label="도마를 짚고 뛰어올라 착지 매트로 가는 포물선 위에서 선수가 몸을 비트는 그림">
+        <rect x="0" y="186" width="400" height="24" fill="#efe9dc"/>
+        <rect class="pp" x="40" y="146" width="62" height="13" rx="6.5" fill="#c9c0ae"/>
+        <path class="pp" d="M57 159 L51 188 H91 L85 159 Z" fill="#b5ab97"/>
+        <rect class="pp" x="268" y="176" width="112" height="12" rx="3" fill="#4a78c9"/>
+        <path class="arc" d="M72 142 Q200 -40 322 174"/>
+        <g class="ghost"><g transform="translate(118 80) rotate(-50)"><rect x="-6" y="-26" width="12" height="52" rx="6" fill="#20232e"/><circle cy="-33" r="7" fill="#20232e"/></g></g>
+        <g class="ghost"><g transform="translate(284 92) rotate(55)"><rect x="-6" y="-26" width="12" height="52" rx="6" fill="#20232e"/><circle cy="-33" r="7" fill="#20232e"/></g></g>
+        <ellipse class="shadowfig" cx="200" cy="190" rx="30" ry="4"/>
+        <g transform="translate(200 52)">
+          <g id="spin">
+            <path d="M-6 -16 L-12 -46 M6 -16 L12 -46" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+            <path d="M-6 -16 L-12 -46 M6 -16 L12 -46" stroke="#8a5a3c" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M-4 10 L-5 40 M4 10 L5 40" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+            <path d="M-4 10 L-5 40 M4 10 L5 40" stroke="#8a5a3c" stroke-width="7.5" stroke-linecap="round"/>
+            <rect class="pp" x="-11" y="-20" width="22" height="36" rx="9" fill="#ff5a3c"/>
+            <rect x="-11" y="-20" width="7" height="36" rx="3" fill="#d9433a"/>
+            <circle class="pp" cx="0" cy="-30" r="9" fill="#8a5a3c"/>
+            <path d="M-9 -31 Q-8 -41 0 -40 Q4 -40 6 -37 Q-2 -36 -9 -31 Z" fill="#1f1713"/>
+            <circle cx="5" cy="-39" r="4" fill="#1f1713"/>
+          </g>
+        </g>
+        <g class="lost"><circle class="pp" cx="252" cy="26" r="18" fill="#fff"/><path d="M240 30 C244 10 262 14 258 26 S242 36 250 20 S266 32 262 18" fill="none" stroke="#ff5a3c" stroke-width="2.5" stroke-linecap="round"/><text x="276" y="22" class="ts">위가 어디지?</text></g>
+      </svg>
+      <div class="halves" aria-hidden="true"><i>½</i><i>1</i><i>1½</i><i>2</i><i>2½</i></div>
+      <div class="twist-read"><span>몸이 비튼 양</span><b id="twist-n">0바퀴</b></div>
+      <figcaption>체조 기술의 회전 수를 단순하게 나타낸 그림입니다. 노란 칸은 몸이 비튼 반 바퀴, 빨간 점선 칸은 계획했지만 돌지 못한 반 바퀴입니다. 트위스티는 이후 평균대와 이단평행봉 연습 때도 나타났다고 바일스가 직접 밝혔습니다.</figcaption>
+    </figure>
+
+    <p>트위스티가 무서운 이유는 체조가 <strong>높이와 회전</strong>의 운동이기 때문입니다. 계획보다 한 바퀴 덜 돌고 내려오면 발이 아니라 머리나 목으로 떨어질 수 있습니다. 바일스는 <q>이게 딱딱한 경기장 바닥에서 얼마나 위험한지 모를 것</q>이라며, 자신과 팀을 위해 멈췄다고 했습니다. 다쳐서 멈춘 것이 아니라, <strong>다치기 전에</strong> 멈춘 것입니다.</p>
+    <p>그리고 8월 3일, 바일스는 평균대 결승에 돌아왔습니다. 마지막 착지 기술을 몸을 비틀지 않는 기술(더블 파이크)로 바꾸고 동메달을 땄습니다. 경기 뒤 그는 <strong>“내 정신과 몸의 건강은 내가 딸 수 있는 어떤 메달보다 위에 있다”</strong>고 말했습니다.</p>
+
+    <h2>먼저 입을 연 선수들</h2>
+    <p>바일스만 그런 것이 아니었습니다. 도쿄 올림픽 두 달 전에는 테니스 선수 오사카 나오미가 프랑스오픈에서 기권하며 자신이 오랫동안 우울감을 겪어 왔다고 밝혔습니다. 올림픽 금메달 23개를 딴 수영 선수 마이클 펠프스는 그보다 먼저, 메달 뒤에 찾아온 우울과 도움을 받은 경험을 이야기해 왔습니다. 탈의실 속 선수를 눌러 그들이 한 말을 들어 보세요.</p>
+
+    <figure class="infog" id="voices">
+      <div class="ig-head"><span class="ig-title">탈의실의 세 선수, 눌러서 이야기 듣기</span><button type="button" class="ig-replay" id="voices-reset">처음으로 ↻</button></div>
+      <div class="locker-wrap">
+        <svg class="locker" viewBox="0 0 600 330" role="group" aria-label="탈의실 그림. 사물함 앞에 체조 선수, 헤드폰을 쓴 테니스 선수, 수모를 쓴 수영 선수가 서 있다"><rect x="0" y="0" width="600" height="330" fill="#e9e3d6"/><rect x="0" y="262" width="600" height="68" fill="#c9c0ae"/><rect class="pp" x="40" y="34" width="140" height="216" rx="5" fill="#9fb1d1"/><path d="M110 40 V244" stroke="#7f93ba" stroke-width="2"/><rect x="54" y="52" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="54" y="59" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="54" y="66" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="54" y="73" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="124" y="52" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="124" y="59" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="124" y="66" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="124" y="73" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="98" y="138" width="4" height="20" rx="2" fill="#56688f"/><rect x="118" y="138" width="4" height="20" rx="2" fill="#56688f"/><rect class="pp" x="230" y="34" width="140" height="216" rx="5" fill="#9fb1d1"/><path d="M300 40 V244" stroke="#7f93ba" stroke-width="2"/><rect x="244" y="52" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="244" y="59" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="244" y="66" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="244" y="73" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="314" y="52" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="314" y="59" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="314" y="66" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="314" y="73" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="288" y="138" width="4" height="20" rx="2" fill="#56688f"/><rect x="308" y="138" width="4" height="20" rx="2" fill="#56688f"/><rect class="pp" x="420" y="34" width="140" height="216" rx="5" fill="#9fb1d1"/><path d="M490 40 V244" stroke="#7f93ba" stroke-width="2"/><rect x="434" y="52" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="434" y="59" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="434" y="66" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="434" y="73" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="504" y="52" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="504" y="59" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="504" y="66" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="504" y="73" width="40" height="3" rx="1.5" fill="#7f93ba"/><rect x="478" y="138" width="4" height="20" rx="2" fill="#56688f"/><rect x="498" y="138" width="4" height="20" rx="2" fill="#56688f"/><rect class="pp" x="10" y="222" width="580" height="14" rx="3" fill="#a27a52"/><path d="M40 236 V262 M560 236 V262" stroke="#7d5a3a" stroke-width="8"/><g class="who" data-k="biles" data-ax="138" data-ay="110" tabindex="0" role="button" aria-label="체조 선수 시몬 바일스"><rect class="hit" x="62" y="96" width="96" height="170" rx="10"/><path d="M86 192 L70 144" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M86 192 L70 144" stroke="#8a5a3c" stroke-width="10" stroke-linecap="round"/><path d="M134 192 L150 144" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M134 192 L150 144" stroke="#8a5a3c" stroke-width="10" stroke-linecap="round"/><path class="pp" d="M71.6 262 Q73.2 178.8 110 166.0 Q146.8 178.8 148.4 262 Z" fill="#ff5a3c"/><circle class="pp" cx="110" cy="140.4" r="24.0" fill="#8a5a3c"/><path d="M78.3 232 L110 256 L141.7 232" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M86.0 138.4 Q87.6 110.0 110 111.6 Q134.0 110.0 134.0 138.4 Q115.0 128.4 86.0 138.4 Z" fill="#1f1713"/><circle cx="110" cy="98.8" r="9" fill="#1f1713"/><g class="pin" transform="translate(138,110)"><circle r="9"/><path d="M-3.5 0 H3.5 M0 -3.5 V3.5"/></g></g><g class="who" data-k="osaka" data-ax="334" data-ay="110" tabindex="0" role="button" aria-label="테니스 선수 오사카 나오미"><rect class="hit" x="236" y="96" width="130" height="170" rx="10"/><g transform="rotate(-18 352 196)"><ellipse class="pp" cx="352" cy="170" rx="18" ry="24" fill="#fff" stroke="#20232e" stroke-width="3"/><path d="M340 160 H364 M338 170 H366 M340 180 H364 M346 148 V192 M352 146 V194 M358 148 V192" stroke="#c9c0ae" stroke-width="1.2"/><rect x="349" y="194" width="6" height="34" rx="3" fill="#20232e"/></g><path class="pp" d="M261.6 262 Q263.2 178.8 300 166.0 Q336.8 178.8 338.4 262 Z" fill="#14c8a6"/><circle class="pp" cx="300" cy="140.4" r="24.0" fill="#d9a982"/><path d="M276.0 138.4 Q277.6 108.4 300 110.0 Q324.0 108.4 324.0 138.4 Q305 130.4 276.0 138.4 Z" fill="#3a2418"/><path d="M272.8 140.4 Q300 92.4 327.2 140.4" fill="none" stroke="#20232e" stroke-width="3.5" stroke-linecap="round"/><rect x="269.6" y="134.4" width="8" height="15" rx="3" fill="#ff5a3c"/><rect x="322.4" y="134.4" width="8" height="15" rx="3" fill="#ff5a3c"/><g class="pin" transform="translate(334,110)"><circle r="9"/><path d="M-3.5 0 H3.5 M0 -3.5 V3.5"/></g></g><g class="who" data-k="phelps" data-ax="524" data-ay="110" tabindex="0" role="button" aria-label="수영 선수 마이클 펠프스"><rect class="hit" x="436" y="96" width="110" height="170" rx="10"/><path class="pp" d="M451.6 262 Q453.2 178.8 490 166.0 Q526.8 178.8 528.4 262 Z" fill="#4a78c9"/><circle class="pp" cx="490" cy="140.4" r="24.0" fill="#f2d3b3"/><path d="M464.4 141.4 Q464.4 105.2 490 106.8 Q515.6 105.2 515.6 141.4 Z" fill="#20232e"/><rect x="467.6" y="131.4" width="44.8" height="6" rx="3" fill="#f4b740"/><circle cx="483.0" cy="134.4" r="6" fill="#9ad0e6" stroke="#f4b740" stroke-width="2.5"/><circle cx="497.0" cy="134.4" r="6" fill="#9ad0e6" stroke="#f4b740" stroke-width="2.5"/><path class="pp" d="M460 176 Q490 192 520 176 L516 202 Q490 214 464 202 Z" fill="#fff"/><g class="pin" transform="translate(524,110)"><circle r="9"/><path d="M-3.5 0 H3.5 M0 -3.5 V3.5"/></g></g></svg>
+        <div class="bubble" aria-hidden="true"></div>
+      </div>
+      <div class="voice-card" aria-live="polite"><p class="hint">빨간 점이 있는 선수를 눌러 보세요.</p></div>
+      <figcaption>세 선수 모두 자신의 마음 건강 이야기를 스스로 공개했습니다. 말은 기자회견, 공개 성명, 방송 인터뷰에서 한 말을 우리말로 옮긴 것입니다. 그림은 실제 모습을 그대로 그린 것이 아닙니다.</figcaption>
+    </figure>
+
+    <p>이런 이야기는 몇몇 유명 선수만의 일이 아닙니다. 2019년 국제올림픽위원회(IOC) 전문가들이 참여해 여러 연구를 모아 분석한 결과, <strong>현역 엘리트 선수의 약 34%</strong>가 불안이나 우울 증상을 겪고 있었습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">현역 엘리트 선수 100명이 있다면</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="waffle" role="img" aria-label="100칸 가운데 34칸이 파란색: 불안·우울 증상을 겪는 선수 약 34명">
+        <i class="lean" style="--i:0"></i><i class="lean" style="--i:1"></i><i class="lean" style="--i:2"></i><i class="lean" style="--i:3"></i><i class="lean" style="--i:4"></i><i class="lean" style="--i:5"></i><i class="lean" style="--i:6"></i><i class="lean" style="--i:7"></i><i class="lean" style="--i:8"></i><i class="lean" style="--i:9"></i><i class="lean" style="--i:10"></i><i class="lean" style="--i:11"></i><i class="lean" style="--i:12"></i><i class="lean" style="--i:13"></i><i class="lean" style="--i:14"></i><i class="lean" style="--i:15"></i><i class="lean" style="--i:16"></i><i class="lean" style="--i:17"></i><i class="lean" style="--i:18"></i><i class="lean" style="--i:19"></i><i class="lean" style="--i:20"></i><i class="lean" style="--i:21"></i><i class="lean" style="--i:22"></i><i class="lean" style="--i:23"></i><i class="lean" style="--i:24"></i><i class="lean" style="--i:25"></i><i class="lean" style="--i:26"></i><i class="lean" style="--i:27"></i><i class="lean" style="--i:28"></i><i class="lean" style="--i:29"></i><i class="lean" style="--i:30"></i><i class="lean" style="--i:31"></i><i class="lean" style="--i:32"></i><i class="lean" style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i><i style="--i:72"></i><i style="--i:73"></i><i style="--i:74"></i><i style="--i:75"></i><i style="--i:76"></i><i style="--i:77"></i><i style="--i:78"></i><i style="--i:79"></i><i style="--i:80"></i><i style="--i:81"></i><i style="--i:82"></i><i style="--i:83"></i><i style="--i:84"></i><i style="--i:85"></i><i style="--i:86"></i><i style="--i:87"></i><i style="--i:88"></i><i style="--i:89"></i><i style="--i:90"></i><i style="--i:91"></i><i style="--i:92"></i><i style="--i:93"></i><i style="--i:94"></i><i style="--i:95"></i><i style="--i:96"></i><i style="--i:97"></i><i style="--i:98"></i><i style="--i:99"></i>
+      </div>
+      <div class="legend"><span><b class="lean"></b>불안·우울 증상 약 34명</span><span><b></b>그 밖의 선수</span></div>
+      <figcaption>Gouttebarge 외(2019), 『영국스포츠의학저널(BJSM)』 메타분석. 현역 선수 33.6%, 은퇴 선수 26.4%. 병을 진단받았다는 뜻이 아니라, 설문에서 증상이 나타났다는 뜻입니다.</figcaption>
+    </figure>
+
+    <p>몸이 튼튼한 운동선수도 마음은 다른 사람과 똑같이 지칠 수 있다는 뜻입니다. 그리고 이런 증상은 <strong>모른 척할수록 커지고, 말할수록 작아지는</strong> 경우가 많습니다.</p>
+
+    <h2>번아웃, 다 타 버린 상태</h2>
+    <p>오랫동안 힘든 상태가 이어지면 찾아오는 것이 <strong>번아웃(burn-out)</strong>입니다. 세계보건기구(WHO)는 2019년 번아웃을 ‘제대로 관리되지 않은 만성 스트레스에서 오는 상태’라고 설명하고, 질병이 아닌 <strong>직업과 관련된 현상</strong>으로 분류했습니다. 스포츠 심리학에서는 운동선수의 번아웃을 세 가지 신호로 설명합니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">운동선수 번아웃의 세 가지 신호</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="signs">
+        <div class="after" style="--t:.1s">
+          <svg viewBox="0 0 74 62" aria-hidden="true"><rect x="8" y="16" width="52" height="30" rx="5" fill="#fff" stroke="#0f1524" stroke-width="3"/><rect x="60" y="25" width="6" height="12" rx="2" fill="#0f1524"/><rect x="13" y="21" width="9" height="20" rx="2" fill="#ff5a3c"/><path d="M36 22 L30 33 H38 L33 43" fill="none" stroke="#c9c7c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>몸도 마음도 방전</b><span>쉬어도 피곤하고, 훈련이 끝나면 아무것도 못 하겠다</span>
+        </div>
+        <div class="after" style="--t:.4s">
+          <svg viewBox="0 0 74 62" aria-hidden="true"><circle cx="16" cy="44" r="9" fill="#f4b740" stroke="#0f1524" stroke-width="3"/><path d="M10 40 Q16 44 22 40" fill="none" stroke="#0f1524" stroke-width="2"/><circle cx="54" cy="14" r="6" fill="#4a78c9"/><path d="M46 46 Q47 24 54 24 Q61 24 62 46 Z" fill="#4a78c9"/><path d="M30 30 h8 M28 36 h6" stroke="#c9c7c0" stroke-width="3" stroke-linecap="round"/></svg>
+          <b>운동과 멀어지는 마음</b><span>좋아하던 운동이 “아무래도 상관없다”고 느껴진다</span>
+        </div>
+        <div class="after" style="--t:.7s">
+          <svg viewBox="0 0 74 62" aria-hidden="true"><path d="M24 12 H50 V22 Q50 36 37 36 Q24 36 24 22 Z" fill="#fff" stroke="#0f1524" stroke-width="3" stroke-dasharray="5 4"/><path d="M37 36 V46 M28 50 H46" stroke="#0f1524" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M58 18 L58 40 M52 34 L58 40 L64 34" fill="none" stroke="#ff5a3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>줄어드는 ‘해냈다’</b><span>열심히 해도 늘지 않는 것 같고, 잘해도 기쁘지 않다</span>
+        </div>
+      </div>
+      <figcaption>운동선수 번아웃의 세 요소(Raedeke &amp; Smith, 2001)를 쉬운 말로 바꾼 것입니다. 하나라도 오래 이어진다면 혼자 견디기보다 이야기할 때라는 신호로 받아들이면 좋습니다.</figcaption>
+    </figure>
+
+    <p>이 신호는 선수에게만 나타나지 않습니다. 시험을 앞둔 학생, 대회를 준비하는 운동부, 학원과 숙제가 겹친 주말에도 똑같이 나타날 수 있습니다. 2025년 청소년건강행태조사에서 우리나라 중고등학생 가운데 평소 스트레스를 ‘많이’ 느낀다고 답한 학생은 <strong>여학생 50.3%, 남학생 32.9%</strong>였습니다. 여학생 둘 중 하나, 남학생 셋 중 하나입니다. 지친 마음은 이상한 일이 아니라 흔한 일입니다.</p>
+
+    <h2>내 마음의 양동이 채워 보기</h2>
+    <p>마음 건강 교육에서 자주 쓰는 그림이 있습니다. 바로 <strong>스트레스 양동이</strong>입니다. 걱정과 부담이 생길 때마다 물이 차오르고, 잠·운동·대화 같은 수도꼭지를 열면 물이 빠집니다. 양동이 크기는 사람마다 다르지만, 수도꼭지를 하나도 열지 않으면 결국 넘칩니다. 직접 물을 붓고 수도꼭지를 열어 보세요.</p>
+
+    <figure class="infog" id="bucket">
+      <div class="ig-head"><span class="ig-title">스트레스 양동이</span><button type="button" class="ig-replay" id="bucket-reset">비우기 ↻</button></div>
+      <div class="bucket-grid">
+        <svg class="bucket" viewBox="0 0 300 250" role="img" aria-label="물이 담긴 양동이와 옆에 달린 수도꼭지 그림. 고른 스트레스와 수도꼭지에 따라 물 높이가 바뀐다">
+          <defs><clipPath id="bk"><path d="M74 42 H226 L208 222 H92 Z"/></clipPath></defs>
+          <rect x="0" y="226" width="300" height="24" fill="#efe9dc"/>
+          <path class="spill" d="M74 42 Q60 50 62 92 Q63 112 56 128 M226 42 Q240 50 238 90 Q237 110 244 128" fill="none" stroke="#4a78c9" stroke-width="7" stroke-linecap="round"/>
+          <path class="pp" d="M70 40 H230 L211 226 H89 Z" fill="#e5dfd0"/>
+          <g clip-path="url(#bk)">
+            <g id="water" style="transform: translateY(162px)">
+              <path class="wave" d="M40 60 Q60 52 80 60 T120 60 T160 60 T200 60 T240 60 T280 60 V260 H40 Z" fill="#4a78c9" opacity=".9"/>
+              <path class="wave" d="M40 66 Q60 58 80 66 T120 66 T160 66 T200 66 T240 66 T280 66 V260 H40 Z" fill="#6f95d8" opacity=".55"/>
+            </g>
+          </g>
+          <path d="M70 40 H230" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M74 42 Q150 -16 226 42" fill="none" stroke="#8a8a85" stroke-width="3"/>
+          <path d="M92 222 H208" stroke="#c9c0ae" stroke-width="3"/>
+          <text x="150" y="36" text-anchor="middle" class="ts" id="bk-full" style="opacity:0;fill:#ff5a3c;font-weight:800">넘침!</text>
+          <g class="tap" id="tap1"><path class="pp" d="M214 186 H246 V194 H222 Z" fill="#9a9890"/><rect x="238" y="178" width="10" height="8" rx="2" fill="#14c8a6"/><circle class="drop" cx="243" cy="202" r="3.5" fill="#4a78c9"/></g>
+          <g class="tap" id="tap2"><path class="pp" d="M86 186 H54 V194 H78 Z" fill="#9a9890"/><rect x="52" y="178" width="10" height="8" rx="2" fill="#14c8a6"/><circle class="drop" cx="57" cy="202" r="3.5" fill="#4a78c9"/></g>
+          <text x="20" y="22" class="ts" id="bk-pct">0%</text>
+        </svg>
+        <div>
+          <div class="chips in" role="group" aria-label="물을 붓는 스트레스"><h5>물 붓기 · 요즘 나를 누르는 것</h5>
+            <button type="button" data-v="25">시험 기간</button><button type="button" data-v="25">대회·경기 부담</button><button type="button" data-v="20">잠이 부족함</button><button type="button" data-v="15">SNS 댓글·비교</button><button type="button" data-v="20">부상·통증</button><button type="button" data-v="15">친구·가족 고민</button>
+          </div>
+          <div class="chips out" role="group" aria-label="물을 빼는 수도꼭지" style="margin-top:12px"><h5>수도꼭지 열기 · 나를 풀어 주는 것</h5>
+            <button type="button" data-v="20">충분한 잠</button><button type="button" data-v="15">운동·산책</button><button type="button" data-v="10">좋아하는 취미</button><button type="button" data-v="15">친구와 수다</button><button type="button" data-v="25">믿는 어른에게 말하기</button>
+          </div>
+        </div>
+      </div>
+      <div class="bucket-msg" aria-live="polite">요즘 나를 누르는 것을 골라 물을 부어 보세요.</div>
+      <figcaption>스트레스 양동이는 브라번과 터킹턴(Brabban &amp; Turkington, 2002)의 모형으로, 영국 정신건강재단 같은 곳에서 교육 활동지로 씁니다. 칸마다 붙인 물의 양은 이 그림을 위해 정한 값이고, 이 그림은 진단 도구가 아닙니다.</figcaption>
+    </figure>
+
+    <p>양동이에서 가장 큰 수도꼭지는 <strong>믿는 어른에게 말하기</strong>로 정해 두었습니다. 바일스, 오사카, 펠프스가 공통으로 한 일도 결국 이것이었습니다. 혼자 버티던 것을 밖으로 꺼내 말한 것입니다.</p>
+
+    <h2>도움을 청하는 것도 기술이다</h2>
+    <p>운동을 잘하려면 기술을 연습하듯, 도움을 청하는 것도 연습이 필요합니다. 처음 말을 꺼내기가 가장 어렵습니다. 거창하게 말하지 않아도 됩니다. 이렇게 시작해도 충분합니다.</p>
+    <div class="talk">
+      <p class="say l">선생님, 요즘 좀 힘들어서 잠깐 이야기할 수 있을까요?</p>
+      <p class="say r">요즘 잠도 잘 안 오고 운동하기도 싫어. 나 좀 이상한가?</p>
+      <p class="say l">무슨 일인지 잘 모르겠는데, 그냥 계속 지쳐 있어요.</p>
+    </div>
+    <p>친구가 힘들어 보일 때도 마찬가지입니다. 고치려고 애쓰기보다 <strong>끝까지 들어 주는 것</strong>이 먼저입니다. “말해 줘서 고마워”라고 말해 주고, 친구 혼자 감당하기 어려운 이야기라면 <strong>같이 선생님이나 상담 선생님께 가자</strong>고 해 주세요. 비밀을 지키는 것보다 친구의 안전이 먼저입니다.</p>
+    <p>스포츠 세계도 바뀌고 있습니다. IOC는 2024 파리 올림픽 선수촌에 선수들이 쉬면서 마음을 돌볼 수 있는 공간인 <strong>‘마인드 존(Mind Zone)’</strong>을 처음 만들었습니다. 148개 나라 선수들이 가상현실 명상을 2,300번 넘게 이용했고, 심리 전문가도 늘 곁에 있었습니다. 경기 전 몸을 푸는 것처럼, 마음을 돌보는 것도 준비의 일부로 보기 시작한 것입니다.</p>
+
+    <h2>3년 뒤, 파리</h2>
+    <p>바일스는 도쿄 이후 상담을 받으며 마음을 돌봤고, 3년 뒤 2024 파리 올림픽에 돌아왔습니다. 그리고 이렇게 메달을 땄습니다.</p>
+    <div class="medals" aria-label="2024 파리 올림픽 바일스의 메달">
+      <span style="--m:#e0b13b"><i></i>단체 금</span><span style="--m:#e0b13b"><i></i>개인종합 금</span><span style="--m:#e0b13b"><i></i>도마 금</span><span style="--m:#b9bcc2"><i></i>마루 은</span>
+    </div>
+    <p>평균대에서는 떨어져 4위를 했습니다. 하지만 이 글에서 중요한 것은 메달 수가 아닙니다. 도쿄에서 멈추지 않았다면 바일스는 크게 다쳤을지도 모르고, 파리에 돌아오지 못했을지도 모릅니다. <strong>멈춘 것이 끝이 아니라, 다시 시작하기 위한 선택</strong>이었습니다. 압박 속에서 흔들리지 않도록 경기 전 같은 순서로 준비하는 선수들의 습관은 <a href="../16_야구파울라인징크스/index.html"><em>16번 글 「야구의 징크스, 파울라인을 밟지 않는 이유」</em></a>에서, 다친 몸이 다시 경기장에 서기까지의 과정은 <a href="../33_스포츠의학과재활/index.html"><em>33번 글 「스포츠 의학과 재활」</em></a>에서 이어 읽을 수 있습니다.</p>
+
+    <section class="help" id="help" aria-labelledby="help-h">
+      <h3 id="help-h">도움받을 곳</h3>
+      <p>마음이 힘들 때 혼자 견디지 않아도 됩니다. 아래 중 가장 편한 곳 하나에 먼저 말해 보세요.</p>
+      <ul>
+        <li><b>선생님<small>가장 가까운 곳</small></b><span>담임 선생님, 체육 선생님, 보건 선생님, 운동부 코치 선생님 누구든 좋아요. “요즘 좀 힘들어요” 한마디면 시작할 수 있어요.</span></li>
+        <li><b>Wee 클래스<small>학교 안 상담실</small></b><span>학교 안에 있는 상담실이에요. 상담 선생님과 이야기할 수 있고, 더 도움이 필요하면 교육지원청의 Wee 센터와 이어 줘요.</span></li>
+        <li><b>1388<small>청소년상담</small></b><span>365일 24시간. 전화(휴대전화는 지역번호 + 1388), 문자는 1388로, 카카오톡은 ‘청소년상담1388’ 채널, 누리집 1388.go.kr에서도 상담할 수 있어요.<em>9~24세 청소년과 보호자 · 여성가족부, 한국청소년상담복지개발원</em></span></li>
+        <li><b>109<small>24시간 상담전화</small></b><span>마음이 너무 힘들어 위험하다고 느낄 때 24시간 연결되는 상담전화예요. 나 자신이나 친구가 걱정될 때도 걸 수 있어요.<em>보건복지부 자살예방 상담전화 · 2024년 1월부터 하나의 번호로 통합</em></span></li>
+      </ul>
+      <p class="urgent">지금 바로 위험한 상황이라면 112나 119에 먼저 연락하세요.</p>
+      <p class="note">번호와 운영 방식은 2026년 12월에 정부 누리집과 보도로 확인했습니다. 이 글은 정보를 알려 주기 위한 것이며, 진단이나 치료를 대신하지 않습니다.</p>
+    </section>
+
+    <p class="refs"><b>참고한 자료</b> · Team USA, 「With A Bronze-Medal Performance On Beam Simone Biles Leaves Tokyo On Her Own Terms」(2021.8.3) · NPR, 「In Her Words: What Simone Biles Said After Her Withdrawal」(2021.7.28) · Good Morning America, 바일스 도마·이단평행봉·마루 결승 기권 보도(2021.8.1) · Sky Sports, 바일스 개인종합 기권과 응원 메시지 보도(2021.7.29) · NBC News, 「What are the ‘twisties’? Simone Biles explains」(2021.7.30) · NBC Olympics, 단체 결승 기권 보도(2021.7.27) · Olympics.com, 바일스 파리 2024 경기 종료 기사(2024.8.5) · Al Jazeera, 「Naomi Osaka: French Open withdrawal statement in full」(2021.5.31) · CBS News, 마이클 펠프스 인터뷰 기사(2018.4.17) · Gouttebarge V. 외, 「Occurrence of mental health symptoms and disorders in current and former elite athletes」, 『British Journal of Sports Medicine』 53(11), 2019 · WHO, 「Burn-out an ‘occupational phenomenon’」(2019.5.28) · The Open University OpenLearn, 운동선수 번아웃의 세 요소(Raedeke &amp; Smith, 2001) · Mental Health Foundation, 「Stress Bucket Exercise」 활동지 · IOC, 「World Mental Health Day: First-of-its kind Mind Zone praised by athletes at Paris 2024」(2024.10.10) · 질병관리청, 「청소년건강행태조사 2025년 주요결과」(2025.12.4) · 복지로, 「365일 24시간 열려있는 ‘청소년상담 1388’」(2024.12.27) · 정책브리핑, 자살예방 상담전화 109 통합 발표(2023.10.27) · 주간경향, 「‘109’에 걸려온 전화」(2025.11.3) · 교육부 보도자료, Wee 클래스·Wee 센터·Wee 스쿨 안내(2022.9.20)</p>
+  </div>
+</article>
+
+<div class="source">
+  <div class="box">
+    <span>새로 쓴 글 ·</span> <b>스포츠 도슨트</b>
+    <span>· 작성 <b>2026년 12월</b></span>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" href="../38_몰입과이미지트레이닝/index.html"><span class="lbl">◂ 이전 주제</span><br><span class="ttl">머릿속에서 먼저 뛴다, 몰입과 이미지 트레이닝</span></a>
+  <a class="next" href="../41_스포츠심리상담사/index.html"><span class="lbl">다음 주제 ▸</span><br><span class="ttl">선수의 마음을 코치하는 사람, 스포츠 심리상담사</span></a>
+</nav>
+
+<footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
+
+<script>
+var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.3 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay:not([id])');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+
+/* ① 도쿄 일정판 */
+(function () {
+  var fig = document.getElementById('tokyo'); if (!fig) return;
+  var evs = {}; fig.querySelectorAll('.ev').forEach(function (e) { evs[e.dataset.e] = e; });
+  var btns = fig.querySelectorAll('.days button');
+  var card = fig.querySelector('.day-card');
+  var G = '#e0b13b', S = '#b9bcc2', B = '#c88a4e';
+  var D = [
+    { h: '단체 결승', w: '2021년 7월 27일', set: { tm: ['stop', '도마 1번 뒤 멈춤'] },
+      p: '첫 종목 도마에서 2바퀴 반을 비트는 기술을 하려다 1바퀴 반만 돌고 겨우 착지했습니다. 바일스는 코치에게 더는 못 하겠다고 말하고 경기를 멈췄고, 남은 세 선수가 경기를 마쳐 미국은 은메달을 땄습니다.',
+      q: '저는 정신 건강이 먼저라고 말하고 싶어요. 가끔은 큰 대회에 나가지 않고 나 자신에게 집중해도 괜찮아요.', c: '경기 뒤 기자회견 · NPR 2021.7.28' },
+    { h: '개인종합 결승', w: '2021년 7월 29일', set: { aa: ['out', '기권'] },
+      p: '개인종합은 바일스가 2016 리우 올림픽에서 금메달을 딴, 가장 자신 있는 종목이었습니다. 결승을 앞두고 기권 소식이 나왔고, 전 세계에서 응원 메시지가 쏟아졌습니다.',
+      q: '쏟아진 사랑과 응원 덕분에, 나는 내가 이룬 성적보다 더 큰 사람이라는 걸 깨달았어요.', c: '바일스의 트위터 · Sky Sports 2021.7.29' },
+    { h: '도마·이단평행봉 결승 기권', w: '2021년 7월 30일 발표', set: { vt: ['out', '기권'], ub: ['out', '기권'] },
+      p: '트위스티는 하루 이틀 만에 사라지지 않았습니다. 바일스는 연습 중 착지에 실패하는 영상을 직접 올리며 트위스티가 어떤 것인지 설명했습니다.',
+      q: '말 그대로 위아래를 구분할 수가 없어요. 어떻게 착지할지, 몸의 어디가 먼저 닿을지 전혀 모르겠어요.', c: '바일스의 인스타그램 · NBC News 2021.7.30' },
+    { h: '마루 결승 기권', w: '2021년 7월 31일 발표', set: { fx: ['out', '기권'] },
+      p: '마루도 몸을 비트는 기술이 많은 종목입니다. 남은 종목은 평균대 하나였습니다.',
+      q: '그만둔 게 아니에요. 몸과 마음이 그냥 맞지 않을 뿐이에요.', c: '바일스의 인스타그램 · Good Morning America 2021.8.1' },
+    { h: '평균대 결승', w: '2021년 8월 3일', set: { bb: ['medal', '동메달', B] },
+      p: '마지막 착지를 몸을 비틀지 않는 더블 파이크로 바꾸고 14.000점, 동메달을 땄습니다. 금메달은 중국의 관천천, 은메달은 탕시징이었습니다.',
+      q: '내 정신과 몸의 건강은 내가 딸 수 있는 어떤 메달보다 위에 있어요.', c: '평균대 결승 뒤 · Team USA 2021.8.3' },
+    { h: '3년 뒤, 2024 파리 올림픽', w: '2024년 7~8월', reset: true,
+      set: { tm: ['medal', '금', G], aa: ['medal', '금', G], vt: ['medal', '금', G], ub: ['', '—'], bb: ['', '4위'], fx: ['medal', '은', S] },
+      p: '상담을 받으며 마음을 돌본 바일스는 파리에서 단체·개인종합·도마 금메달과 마루 은메달을 땄습니다. 평균대에서는 떨어져 4위였습니다.',
+      q: null }
+  ];
+  function base() { Object.keys(evs).forEach(function (k) { var e = evs[k]; e.className = 'ev'; e.style.removeProperty('--m'); e.querySelector('.st').textContent = '출전'; }); }
+  function apply(s, flash) {
+    Object.keys(s).forEach(function (k) {
+      var e = evs[k], v = s[k];
+      e.className = 'ev' + (v[0] ? ' ' + v[0] : '');
+      e.querySelector('.st').textContent = v[1];
+      if (v[2]) e.style.setProperty('--m', v[2]); else e.style.removeProperty('--m');
+      if (flash && !RM) { void e.offsetWidth; e.classList.add('flash'); }
+    });
+  }
+  function show(i) {
+    base();
+    if (D[i].reset) apply(D[i].set, true);
+    else for (var j = 0; j <= i; j++) apply(D[j].set, j === i);
+    btns.forEach(function (b, j) { b.classList.toggle('on', j === i); b.classList.toggle('done', j < i); b.setAttribute('aria-selected', j === i); });
+    var d = D[i];
+    card.innerHTML = '<h4>' + d.h + '<small>' + d.w + '</small></h4><p>' + d.p + '</p>' +
+      (d.q ? '<p class="say">“' + d.q + '”<cite>' + d.c + '</cite></p>' : '<div class="medals" style="margin-top:10px"><span style="--m:' + G + '"><i></i>금 3</span><span style="--m:' + S + '"><i></i>은 1</span></div>');
+  }
+  btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+  document.getElementById('tokyo-reset').addEventListener('click', function () {
+    base(); btns.forEach(function (b) { b.classList.remove('on', 'done'); });
+    card.innerHTML = '<p class="hint" style="color:var(--ink-soft)">첫 날짜 7.27부터 눌러 보세요.</p>';
+  });
+})();
+
+/* ② 트위스티: 반 바퀴마다 몸이 뒤집힌다 */
+(function () {
+  var fig = document.getElementById('twist'); if (!fig) return;
+  var spin = fig.querySelector('#spin'), svg = fig.querySelector('svg.vault');
+  var cells = fig.querySelectorAll('.halves i'), out = fig.querySelector('#twist-n');
+  var picks = fig.querySelectorAll('.twist-pick button');
+  var n = 5, timer = null, started = false;
+  function label(k) { return k === 0 ? '0바퀴' : (k % 2 ? (k > 1 ? Math.floor(k / 2) + '바퀴 반' : '반 바퀴') : (k / 2) + '바퀴'); }
+  function paint(k, done) {
+    cells.forEach(function (c, i) { c.className = i < k ? 'fill' : (done && i >= k && i < 5 && n < 5 ? 'miss' : ''); });
+    out.textContent = label(k);
+    svg.classList.toggle('lost-on', done && n < 5);
+  }
+  function run() {
+    clearInterval(timer); spin.classList.remove('flip'); paint(0, false);
+    if (RM) { if (n % 2) spin.classList.add('flip'); paint(n, true); return; }
+    var k = 0;
+    timer = setInterval(function () {
+      k++; spin.classList.toggle('flip', k % 2 === 1); paint(k, false);
+      if (k >= n) { clearInterval(timer); setTimeout(function () { paint(n, true); }, 250); }
+    }, 520);
+  }
+  picks.forEach(function (b) { b.addEventListener('click', function () {
+    picks.forEach(function (x) { x.classList.toggle('on', x === b); });
+    n = +b.dataset.n; run();
+  }); });
+  document.getElementById('twist-replay').addEventListener('click', run);
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; run(); io.disconnect(); } }); }, { threshold: .5 });
+  io.observe(fig);
+})();
+
+/* ③ 탈의실: 선수를 누르면 떠오르고 말풍선이 나온다 */
+(function () {
+  var fig = document.getElementById('voices'); if (!fig) return;
+  var svg = fig.querySelector('svg.locker'), bub = fig.querySelector('.bubble'), card = fig.querySelector('.voice-card');
+  var whos = svg.querySelectorAll('.who');
+  var V = {
+    biles: { n: '시몬 바일스', s: '미국 · 체조', say: '세상이 원하는 대로 하기보다, 내 마음과 몸을 지켜야 해요.',
+      p: '도쿄 올림픽 단체 결승을 멈춘 뒤 기자들 앞에서 “정신 건강이 먼저”라고 말했습니다. 그 뒤 상담을 받으며 회복했고, 3년 뒤 파리 올림픽에서 금메달 3개를 땄습니다.',
+      src: '2021년 7월 27일 기자회견 · NPR, Team USA' },
+    osaka: { n: '오사카 나오미', s: '일본 · 테니스', say: '2018년 US오픈 이후 오랫동안 우울한 시기를 겪었고, 견디기가 정말 힘들었어요.',
+      p: '2021년 프랑스오픈 기자회견에 나가지 않아 벌금을 받은 뒤 대회에서 기권하며 낸 성명에서 밝혔습니다. 사람들 앞에 서는 불안을 줄이려고 헤드폰을 쓴다고도 했습니다.',
+      src: '2021년 5월 31일 공개 성명 · Al Jazeera' },
+    phelps: { n: '마이클 펠프스', s: '미국 · 수영', say: '괜찮지 않아도 괜찮아요. 털어놓고, 이야기하고, 도움을 청하는 게 가장 중요했어요.',
+      p: '올림픽 금메달 23개를 딴 선수입니다. 큰 대회가 끝난 뒤 길을 잃은 느낌과 우울을 겪었고, 오랫동안 혼자 숨기다가 도움을 받은 뒤 삶이 한결 나아졌다고 이야기해 왔습니다.',
+      src: '2018년 4월 인터뷰 · CBS News' }
+  };
+  function place(g) {
+    var r = svg.getBoundingClientRect(), wr = fig.querySelector('.locker-wrap').getBoundingClientRect();
+    var sx = r.width / 600, sy = r.height / 330;
+    var x = (+g.dataset.ax) * sx + (r.left - wr.left), y = (+g.dataset.ay) * sy + (r.top - wr.top);
+    var half = Math.min(120, wr.width / 2 - 6), cx = Math.max(half + 2, Math.min(wr.width - half - 2, x));
+    bub.style.left = cx + 'px'; bub.style.top = Math.max(y, 0) + 'px';
+    bub.style.setProperty('--tail', Math.max(14, Math.min(bub.offsetWidth - 14, bub.offsetWidth / 2 + (x - cx))) + 'px');
+  }
+  function pick(g) {
+    var v = V[g.dataset.k];
+    whos.forEach(function (w) { w.classList.toggle('on', w === g); w.setAttribute('aria-pressed', w === g); });
+    g.classList.add('seen'); svg.classList.add('dim');
+    bub.innerHTML = '<b>' + v.n + '</b>“' + v.say + '”';
+    bub.classList.add('show'); place(g);
+    card.innerHTML = '<h4>' + v.n + '<small>' + v.s + '</small></h4><p>' + v.p + '</p><p class="src">' + v.src + '</p>';
+  }
+  whos.forEach(function (g) {
+    g.addEventListener('click', function () { pick(g); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g); } });
+  });
+  window.addEventListener('resize', function () { var on = svg.querySelector('.who.on'); if (on) place(on); });
+  document.getElementById('voices-reset').addEventListener('click', function () {
+    whos.forEach(function (w) { w.classList.remove('on', 'seen'); w.setAttribute('aria-pressed', 'false'); });
+    svg.classList.remove('dim'); bub.classList.remove('show');
+    card.innerHTML = '<p class="hint">빨간 점이 있는 선수를 눌러 보세요.</p>';
+  });
+})();
+
+/* ④ 스트레스 양동이 */
+(function () {
+  var fig = document.getElementById('bucket'); if (!fig) return;
+  var svg = fig.querySelector('svg.bucket'), water = fig.querySelector('#water'), msg = fig.querySelector('.bucket-msg');
+  var pct = fig.querySelector('#bk-pct'), full = fig.querySelector('#bk-full');
+  var ins = fig.querySelectorAll('.chips.in button'), outs = fig.querySelectorAll('.chips.out button');
+  var taps = [fig.querySelector('#tap1'), fig.querySelector('#tap2')];
+  var TOP = 42, BOT = 222; /* 물 높이 0%~100% */
+  function sum(list) { var s = 0; list.forEach(function (b) { if (b.classList.contains('on')) s += +b.dataset.v; }); return s; }
+  function count(list) { var c = 0; list.forEach(function (b) { if (b.classList.contains('on')) c++; }); return c; }
+  function update() {
+    var inn = sum(ins), out = sum(outs), lv = Math.max(0, Math.min(112, inn - out));
+    var y = BOT - (BOT - TOP) * Math.min(lv, 100) / 100 - 58; /* 물결 경로 윗선이 y=60 */
+    water.style.transform = 'translateY(' + (lv === 0 ? 170 : y) + 'px)';
+    svg.classList.toggle('over', lv > 100);
+    full.style.opacity = lv > 100 ? 1 : 0;
+    pct.textContent = Math.min(lv, 100) + '%';
+    var oc = count(outs); taps[0].classList.toggle('open', oc >= 1); taps[1].classList.toggle('open', oc >= 2);
+    var t, c;
+    if (inn === 0 && out === 0) { t = '요즘 나를 누르는 것을 골라 물을 부어 보세요.'; c = '#c9c7c0'; }
+    else if (lv > 100) { t = '넘쳤어요. 이럴 땐 지치는 게 당연해요. 수도꼭지를 열어 보고, 무엇보다 오늘 믿는 어른에게 이야기해 보세요. <a href="#help">도움받을 곳 보기</a>'; c = 'var(--brand)'; }
+    else if (lv >= 80) { t = '거의 가득 찼어요. 혼자 버티기보다 친구나 선생님께 털어놓을 때예요. 수도꼭지를 하나 더 열어 볼까요?'; c = '#f4b740'; }
+    else if (lv >= 40) { t = '꽤 차 있어요. 지금 열 수 있는 수도꼭지가 무엇인지 골라 보세요.'; c = '#4a78c9'; }
+    else if (inn > 0) { t = '아직 여유가 있어요. 지금 열어 둔 수도꼭지를 계속 열어 두세요.'; c = '#14c8a6'; }
+    else { t = '부은 물이 없어 수도꼭지가 쉬고 있어요. 그래도 잠과 운동은 미리 열어 두면 좋아요.'; c = '#14c8a6'; }
+    msg.innerHTML = t; msg.style.setProperty('--c', c);
+  }
+  ins.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); update(); }); });
+  outs.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); update(); }); });
+  document.getElementById('bucket-reset').addEventListener('click', function () {
+    ins.forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+    outs.forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }); update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>
