@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이기면 ‘우리’, 지면 ‘걔네’, 팬의 마음 · 스포츠 도슨트</title>
+<meta name="description" content="응원하는 팀이 이기면 ‘우리가 이겼다’, 지면 ‘걔네가 졌다’라고 말하는 이유를 1976년 치알디니의 미식축구 실험에서 출발해 살펴본다. 승리에 기대는 마음과 패배에서 발을 빼는 마음, 팀과 나를 얼마나 묶느냐에 따라 달라지는 팬의 모습, 경기 결과에 따라 달라지는 몸과 자신감, 그리고 ‘우리’가 너무 뜨거워질 때를 다룬다.">
+<meta property="og:title" content="이기면 ‘우리’, 지면 ‘걔네’, 팬의 마음 · 스포츠 도슨트">
+<meta property="og:description" content="승리 다음 날엔 팀 옷을 입고 ‘우리’라고 말하고, 패배 다음 날엔 ‘걔네’라고 말하는 팬의 마음을 실험과 그림으로 살펴본다.">
+<meta property="og:image" content="photo/cover.webp">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 style.css에 더하는 것 */
+.article figure.talk { margin: 30px auto 34px; max-width: 640px; padding: 18px 20px 16px; background: var(--paper); border: 1px solid var(--line); }
+.talk-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.talk-title { font-weight: 800; font-size: 1rem; letter-spacing: -.02em; line-height: 1.4; }
+.talk-help { font-size: .8rem; color: var(--ink-soft); line-height: 1.5; margin: 4px 0 10px; }
+.seg { display: flex; gap: 6px; margin: 0 0 10px; }
+.seg button { flex: 1; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 10px; font: inherit; font-size: .9rem; font-weight: 800; color: var(--ink-soft); cursor: pointer; }
+.seg button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.seg button .ic { margin-right: 4px; }
+.talk-stage { position: relative; user-select: none; -webkit-user-select: none; }
+.talk-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.talk-stage svg text { font-family: inherit; }
+.talk .bubble {
+  position: absolute; z-index: 4; left: 0; top: 0; width: max-content; max-width: min(250px, 74%);
+  background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 8px 13px;
+  font-size: .95rem; font-weight: 700; line-height: 1.45; letter-spacing: -.02em; color: var(--ink);
+  box-shadow: 0 6px 16px rgba(15,21,36,.18); pointer-events: none;
+}
+.talk .bubble::after {
+  content: ""; position: absolute; left: var(--tx, 50%); bottom: -8px; width: 12px; height: 12px; margin-left: -7px;
+  background: #fff; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg);
+}
+.talk .bubble.below::after { bottom: auto; top: -8px; transform: rotate(225deg); }
+.talk .bubble[hidden] { display: none; }
+.talk-note { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; min-height: 78px; }
+.talk-who { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .98rem; letter-spacing: -.02em; }
+.talk-who i { flex: none; display: inline-block; width: 18px; height: 22px; background: #fffdf6; border: 1.5px dashed #8c7a5c; border-radius: 4px; transform: rotate(-6deg); box-shadow: 1px 2px 0 rgba(42,31,18,.15); }
+.talk-who .tag { font-size: .72rem; font-weight: 700; color: #fff; background: var(--brand); border-radius: 999px; padding: 2px 9px; letter-spacing: 0; }
+.talk-who .tag.cool { background: #6f8fd8; }
+.talk-who .tag.calm { background: var(--ink); }
+.talk-text { font-size: .9rem; line-height: 1.6; color: var(--ink); margin: 6px 0 0; }
+.talk figcaption { font-size: .78rem; color: var(--ink-soft); margin-top: 12px; line-height: 1.55; }
+.talk-count { display: flex; justify-content: space-between; align-items: center; font-size: .84rem; margin: 0 0 6px; }
+.talk-count b { font-weight: 800; }
+.talk-count .meter { display: inline-flex; gap: 3px; vertical-align: -2px; margin-left: 6px; }
+.talk-count .meter i { width: 11px; height: 15px; border-radius: 3px 3px 1px 1px; background: #e2ded4; transition: background .4s; }
+.talk-count .meter i.on { background: var(--brand); }
+
+/* 종이 인형 */
+.pp .kid, .pp .fan { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.pp .lift { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.2,1.4,.4,1), opacity .3s; }
+.pp .sel .lift { transform: translateY(-9px) scale(1.07) rotate(-1.5deg); }
+.pp .paper { fill: #fffdf6; stroke: #fffdf6; stroke-width: 7; stroke-linejoin: round; }
+.pp .skin { fill: #f1c9a5; }
+.pp .hair { fill: #2b2520; }
+.pp .cloth { transition: fill .45s; }
+.pp .num { fill: #fff; font-size: 15px; font-weight: 800; transition: opacity .3s; }
+.pp .collar { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 2; stroke-linecap: round; transition: opacity .3s; }
+.pp .cap { fill: var(--brand); transition: opacity .35s, transform .35s; }
+.pp .arms { fill: none; stroke-width: 9; stroke-linecap: round; transition: opacity .3s; }
+.pp .hand { fill: #f1c9a5; transition: opacity .3s; }
+.pp .desk-top { fill: #caa77a; }
+.pp .desk-front { fill: #b8925f; }
+.pp .label { font-size: 15px; font-weight: 800; fill: var(--ink); }
+.pp .sub { font-size: 12px; fill: var(--ink-soft); }
+.pp .ring { fill: none; stroke: var(--brand); stroke-width: 2; stroke-dasharray: 5 4; opacity: 0; }
+.pp .kid:focus-visible .ring, .pp .fan:focus-visible .ring { opacity: 1; }
+.pp.sel .kid:not(.sel), .pp.sel .fan:not(.sel) { opacity: .45; }
+.pp .kid, .pp .fan { transition: opacity .3s; }
+.pp .board { fill: #2f4a3c; }
+.pp .board-edge { fill: #9b7a52; }
+.pp .chalk { fill: #f2f0e6; font-weight: 800; }
+.pp .chalk-s { fill: rgba(242,240,230,.75); font-size: 13px; }
+.pp .wall { fill: #f6efe2; }
+.pp .floor { fill: #ece3d2; }
+.pp .win-only, .pp .lose-only { transition: opacity .45s; }
+.pp.lose .win-only, .pp.win .lose-only { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .pp.win .kid.jump .lift { animation: pp-jump .55s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+  .pp.win .kid.sel.jump .lift { animation: none; }
+  .pp .rain line { animation: pp-rain 1s linear infinite; animation-delay: var(--d, 0s); }
+  .pp .sun-rays { transform-box: fill-box; transform-origin: center; animation: pp-spin 14s linear infinite; }
+  .talk .bubble.pop { animation: pp-bub .22s ease-out; }
+}
+@keyframes pp-jump { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@keyframes pp-rain { from { transform: translateY(-6px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(10px); opacity: 0; } }
+@keyframes pp-spin { to { transform: rotate(360deg); } }
+@keyframes pp-bub { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* 거리 지도 */
+.dist .fan { transition: transform .9s cubic-bezier(.4,0,.2,1), opacity .3s; }
+.dist .track { stroke: #d8d2c4; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 10; }
+.dist .badge-o { fill: var(--brand); }
+.dist .badge-i { fill: #fff; }
+.dist .flip { transform-box: fill-box; transform-origin: center; transition: transform .6s; }
+.dist.lose .flip.weather { transform: scaleX(-1); }
+.dist .ground { fill: #efe8da; }
+
+/* 막대 */
+.infog .bars.two .bar-row { grid-template-columns: 112px 1fr; }
+.infog .bar i { transition: width .6s cubic-bezier(.2,.7,.2,1); }
+.infog .bar em { transition: left .6s cubic-bezier(.2,.7,.2,1); }
+.infog .bar.cool i { background: #6f8fd8; }
+.infog .sub-h { font-weight: 800; font-size: .88rem; margin: 14px 0 6px; }
+.infog .sub-h:first-of-type { margin-top: 4px; }
+.infog .quote-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
+.infog .quote-row span { border: 1.5px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: .8rem; font-weight: 700; background: #fbfaf7; }
+.infog .quote-row span.we { border-color: var(--brand); color: var(--brand); }
+
+/* 나는 어떤 팬일까 */
+.quiz-q { padding: 10px 0; border-top: 1px solid var(--line); }
+.quiz-q:first-of-type { border-top: 0; }
+.quiz-q p { margin: 0 0 7px; font-size: .9rem; font-weight: 700; line-height: 1.45; }
+.quiz-q .chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.quiz-q .chips button { border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 6px 2px; font: inherit; font-size: .74rem; line-height: 1.25; color: var(--ink-soft); cursor: pointer; }
+.quiz-q .chips button b { display: block; font-size: .95rem; color: var(--ink); }
+.quiz-q .chips button[aria-pressed="true"] { border-color: var(--brand); background: #ffe9e3; color: var(--ink); }
+.thermo { margin: 16px 0 6px; }
+.thermo .tube { position: relative; height: 16px; border-radius: 999px; background: linear-gradient(90deg, #cfd8ee 0%, #f3e6c9 50%, #ffb4a3 100%); }
+.thermo .mark { position: absolute; top: 50%; left: var(--p, 0%); width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #fffdf6; border: 3px solid var(--ink); box-shadow: 0 3px 8px rgba(15,21,36,.25); transition: left .6s cubic-bezier(.2,1.2,.4,1), opacity .3s; }
+.thermo.empty .mark { opacity: 0; }
+.thermo .ends { display: flex; justify-content: space-between; font-size: .74rem; color: var(--ink-soft); margin-top: 6px; }
+.quiz-out { min-height: 74px; font-size: .9rem; line-height: 1.6; }
+.quiz-out b { font-size: 1rem; }
+.refs { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 26px; }
+.refs b { color: var(--ink); }
+@media (max-width: 520px) {
+  .article figure.talk { padding: 14px 12px 12px; margin-left: -4px; margin-right: -4px; }
+  .talk .bubble { font-size: .88rem; padding: 7px 11px; max-width: min(220px, 80%); }
+  .seg button { font-size: .84rem; padding: 7px 6px; }
+  .pp .label { font-size: 19px; }
+  .pp .sub { font-size: 15px; }
+  .infog .bars.two .bar-row { grid-template-columns: 96px 1fr; font-size: .82rem; }
+  .quiz-q .chips button { font-size: .68rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">스포츠 <span>도슨트</span></div>
+    <a class="back" href="../index.html">← 목록으로</a>
+  </div>
+</header>
+
+<article class="article">
+  <span class="kicker">40 · 스포츠 심리 · 팬</span>
+  <h1>이기면 ‘우리’, 지면 ‘걔네’<br>팬의 마음은 왜 이렇게 움직일까</h1>
+  <p class="lead">응원하는 팀이 어젯밤 이겼다면 오늘 아침 친구에게 뭐라고 말할까요? 아마 “우리가 이겼어!”일 겁니다. 그런데 졌다면요? “걔네 또 졌더라.” 같은 팀, 같은 나인데 이기고 지는 데 따라 ‘우리’와 ‘걔네’가 바뀝니다. 50년 전 미국의 한 심리학자는 이 작은 말버릇을 실험으로 들여다봤습니다.</p>
+
+  <figure class="cover"><img src="photo/cover.webp" width="1200" height="750" alt="페이퍼컷 느낌의 그림. 왼쪽 맑은 하늘 아래에서는 주황색 팀 유니폼을 입은 팬이 두 팔을 번쩍 들고 깃발을 흔들고, 오른쪽 비 오는 하늘 아래에서는 같은 팬이 회색 비옷 후드를 깊이 쓰고 유니폼을 감춘 채 고개를 숙이고 걸어간다.">
+    <figcaption>이긴 날엔 팀 색을 드러내고, 진 날엔 슬쩍 감춥니다. 같은 사람, 같은 팀인데도요. <span class="credit">그림: 스포츠 도슨트에서 직접 그린 그림</span></figcaption></figure>
+
+  <div class="prose">
+    <h2>월요일 아침, 교실에 생기는 일</h2>
+    <p>주말에 우리 학교가 응원하는 지역 팀이 경기를 했다고 해 봅시다. 월요일 아침 교실을 둘러보면 무엇이 달라져 있을까요? 아래 그림에서 어제 경기 결과를 바꿔 보고, 학생을 한 명씩 눌러 무슨 말을 하는지 들어 보세요.</p>
+
+    <figure class="talk pp win" id="mon">
+      <div class="talk-head"><span class="talk-title">월요일 1교시, 어제 경기가 이겼다면? 졌다면?</span></div>
+      <p class="talk-help">결과를 고른 뒤 학생을 눌러 보세요. 같은 학생이 다른 말을 합니다.</p>
+      <div class="seg" role="group" aria-label="어제 경기 결과">
+        <button type="button" data-st="win" aria-pressed="true"><span class="ic">☀</span>우리 팀이 이겼다</button>
+        <button type="button" data-st="lose" aria-pressed="false"><span class="ic">☂</span>우리 팀이 졌다</button>
+      </div>
+      <div class="talk-count"><span>팀 옷·모자 차림 <b class="cnt">4명</b><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="sub-res" style="color:var(--ink-soft)"></span></div>
+      <div class="talk-stage">
+        <svg viewBox="0 0 600 400" role="img" aria-label="교실 그림. 칠판 앞에 학생 여섯 명이 책상에 앉아 있다.">
+          <defs>
+            <filter id="pc" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#2a1f12" flood-opacity=".3"/></filter>
+            <filter id="pc2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#2a1f12" flood-opacity=".38"/></filter>
+          </defs>
+          <rect class="wall" x="0" y="0" width="600" height="400" rx="2"/>
+          <rect class="floor" x="0" y="300" width="600" height="100"/>
+          <!-- 창문 -->
+          <g filter="url(#pc)">
+            <rect x="470" y="22" width="112" height="92" fill="#fffdf6"/>
+            <rect class="win-only" x="476" y="28" width="100" height="80" fill="#cfe6f5"/>
+            <rect class="lose-only" x="476" y="28" width="100" height="80" fill="#b9c0c8"/>
+            <g class="win-only"><g class="sun-rays"><path d="M526 44 l3 -10 l3 10 M542 52 l9 -5 l-5 9 M546 68 l10 3 l-10 3 M510 52 l-9 -5 l5 9 M506 68 l-10 3 l10 3" fill="#f4b740"/></g><circle cx="528" cy="68" r="14" fill="#f4b740"/></g>
+            <g class="lose-only"><path d="M496 68 q0 -14 14 -14 q4 -10 16 -8 q12 -6 20 6 q12 0 12 12 q0 8 -10 8 h-44 q-8 0 -8 -4z" fill="#8d96a3"/>
+              <g class="rain" stroke="#6f7b8c" stroke-width="2" stroke-linecap="round"><line x1="504" y1="84" x2="501" y2="92" style="--d:0s"/><line x1="518" y1="88" x2="515" y2="96" style="--d:.3s"/><line x1="532" y1="84" x2="529" y2="92" style="--d:.6s"/><line x1="546" y1="88" x2="543" y2="96" style="--d:.15s"/><line x1="560" y1="84" x2="557" y2="92" style="--d:.45s"/></g></g>
+            <path d="M526 28 V108 M476 68 H576" stroke="#fffdf6" stroke-width="4"/>
+          </g>
+          <!-- 칠판 -->
+          <g filter="url(#pc)">
+            <rect class="board-edge" x="120" y="18" width="320" height="96" rx="3"/>
+            <rect class="board" x="127" y="25" width="306" height="82"/>
+          </g>
+          <text class="chalk" x="280" y="56" text-anchor="middle" font-size="19">월요일 1교시</text>
+          <text class="chalk-s win-only" x="280" y="86" text-anchor="middle">어제 경기: 우리 팀 승 ☀</text>
+          <text class="chalk-s lose-only" x="280" y="86" text-anchor="middle">어제 경기: 우리 팀 패 ☂</text>
+          <g class="kids"></g>
+        </svg>
+        <div class="bubble" hidden></div>
+      </div>
+      <div class="talk-note" aria-live="polite">
+        <div class="talk-who"><i></i><span>학생을 눌러 보세요</span></div>
+        <p class="talk-text">주황색이 우리 팀 옷, 파란색이 상대 팀 옷입니다. 결과를 바꾸면 누가 옷을 바꿔 입는지 살펴보세요.</p>
+      </div>
+      <figcaption>가상의 교실을 그린 그림입니다. 학생들의 말과 옷차림은 이 글에 나오는 실험 결과를 쉽게 보여 주려고 지어낸 것입니다.</figcaption>
+    </figure>
+
+    <p>이긴 날에는 팀 옷이 늘고 ‘우리’라는 말이 많아집니다. 진 날에는 옷이 사물함으로 들어가고 ‘걔네’가 등장합니다. 한 명쯤은 진 날에도 꿋꿋이 팀 옷을 입고 오고요. 그럴듯하지만 정말 그럴까요? 이걸 실제로 세어 본 연구가 있습니다.</p>
+
+    <h2>1973년, 대학 강의실의 옷차림을 세다</h2>
+    <p>1973년 가을, 미국 애리조나주립대 심리학자 <strong>로버트 치알디니</strong>와 동료들은 대학 미식축구 시즌 동안 일곱 개 대학(애리조나주립대, 루이지애나주립대, 오하이오주립대, 노터데임대, 미시간대, 피츠버그대, 남캘리포니아대)의 심리학 개론 수업을 월요일마다 찾아갔습니다. 그리고 몇 명이 자기 학교 이름이나 마스코트가 찍힌 옷을 입고 왔는지 셌습니다. 한 수업에 평균 177명쯤 앉아 있었고, 그중 학교 옷을 입은 학생은 8% 정도였습니다.</p>
+    <p>결과는 분명했습니다. 학교 팀이 주말 경기에서 이긴 다음 월요일에 학교 옷을 입은 학생이 더 많았습니다. 시즌 중 가장 많이 입은 월요일을 100으로 놓으면, 이긴 다음 월요일은 평균 63, 지거나 비긴 다음 월요일은 44였습니다. 일곱 학교 가운데 여섯 학교에서 같은 흐름이 나왔습니다(예외 한 곳은 10 대 10으로 비긴 미시간대였습니다). 다른 학교 옷을 입은 학생 수는 경기 결과와 상관이 없었습니다.</p>
+
+    <figure class="infog" id="birg">
+      <div class="ig-head"><span class="ig-title">이긴 다음 날엔 ‘우리 학교’ 옷, ‘우리’라는 말</span></div>
+      <div class="sub-h">① 월요일에 학교 옷을 입고 온 정도 (시즌 최고 날 = 100)</div>
+      <div class="bars two">
+        <div class="bar-row"><span>이긴 다음 날</span><div class="bar best"><i style="--w:63%"></i><em style="--w:63%">63</em></div></div>
+        <div class="bar-row"><span>못 이긴 다음 날</span><div class="bar"><i style="--w:44%"></i><em style="--w:44%">44</em></div></div>
+      </div>
+      <div class="sub-h">② 경기를 설명할 때 ‘우리(we)’라고 말한 비율</div>
+      <div class="seg" role="group" aria-label="퀴즈 결과 조건">
+        <button type="button" data-q="all" aria-pressed="true">전체</button>
+        <button type="button" data-q="ok" aria-pressed="false">퀴즈 잘 봤다고 들음</button>
+        <button type="button" data-q="bad" aria-pressed="false">퀴즈 망쳤다고 들음</button>
+      </div>
+      <div class="bars two">
+        <div class="bar-row"><span>이긴 경기</span><div class="bar best"><i class="wq" style="--w:32%"></i><em class="wq" style="--w:32%">32%</em></div></div>
+        <div class="bar-row"><span>못 이긴 경기</span><div class="bar"><i class="lq" style="--w:18%"></i><em class="lq" style="--w:18%">18%</em></div></div>
+      </div>
+      <div class="quote-row" aria-label="학생들이 실제로 한 말의 예"><span class="we">“We won” 우리가 이겼어요</span><span>“They lost” 걔네가 졌어요</span><span>“점수는 14 대 6, 미주리 승”</span></div>
+      <figcaption>치알디니 외(1976)의 첫째·둘째 실험 결과. ①은 1973년 시즌 일곱 대학의 평균, ②는 1974년 한 주립대 학생 168명 전화 조사입니다. 퀴즈 점수는 실험을 위해 일부러 알려 준 가짜 결과였습니다.</figcaption>
+    </figure>
+
+    <h2>“우리가 이겼다”와 “걔네가 졌다”</h2>
+    <p>이듬해 치알디니 팀은 한 단계 더 들어갔습니다. 전화를 걸어 대학생 168명에게 먼저 학교에 관한 상식 퀴즈 여섯 문제를 냈습니다. 그리고 실제 점수와 상관없이 절반에게는 “다섯 개를 맞혀 아주 잘했다”고, 나머지 절반에게는 “한 개밖에 못 맞혔다”고 알려 주었습니다. 그다음 학교 팀의 지난 경기 하나가 어떻게 끝났는지 설명해 달라고 했습니다. 어떤 학생은 이긴 경기를, 어떤 학생은 진 경기를 설명하게 됐습니다.</p>
+    <p>학생들은 이긴 경기를 설명할 때 32%가 ‘우리(we)’라는 말을 썼고, 진 경기를 설명할 때는 18%만 ‘우리’를 썼습니다. 진 경기는 “걔네가 졌어요”, 아니면 “점수는 14 대 6, 미주리 승” 하는 식으로 남 일처럼 말했습니다. 논문은 응원 구호도 “우리가 1등(We’re number one)!”이지 “걔네가 1등!”이라고 외치는 일은 없다고 꼬집었습니다.</p>
+    <p>더 흥미로운 것은 퀴즈 점수의 효과입니다. 위 그림에서 조건을 바꿔 보세요. <strong>퀴즈를 망쳤다는 말을 들은 학생</strong>은 이긴 경기에서 40%가 ‘우리’를 썼고, 진 경기에서는 14%만 썼습니다. 퀴즈를 잘 봤다는 학생은 이긴 경기 24%, 진 경기 22%로 별 차이가 없었습니다. 자존심이 방금 상처받은 사람일수록 이긴 팀에 더 바짝 붙고, 진 팀에서는 더 멀리 떨어진 셈입니다. 같은 대학이 아닌 다른 대학에서 한 셋째 실험에서도 ‘우리’는 이긴 경기 26%, 진 경기 13.5%로 같은 흐름이었습니다.</p>
+
+    <h2>이름 붙이기: 반사된 영광, 실패에서 발 빼기</h2>
+    <p>치알디니는 이 현상을 <strong>‘반사된 영광 누리기’</strong>(Basking In Reflected Glory, 줄여서 버깅 BIRGing)라고 불렀습니다. 내가 직접 이룬 일이 아니어도 성공한 쪽과 나를 묶어 그 빛을 함께 쬐려는 마음입니다. 내가 공 한 번 차지 않았는데도 “우리가 이겼다”고 말하는 것이죠.</p>
+    <p>반대쪽 마음에도 이름이 있습니다. 1986년 심리학자 스나이더와 동료들은 사람들을 작은 모둠으로 나눠 머리 쓰는 과제를 풀게 한 뒤, 모둠 성적을 좋게, 나쁘게, 또는 아무 말 없이 알려 주었습니다. 그리고 나중에 모둠별 발표를 할 때 달 수 있는 모둠 배지를 나눠 주었습니다. 모둠 성적이 나빴다고 들은 사람들은 배지를 달기를 꺼렸습니다. 이렇게 실패한 쪽과 나 사이의 끈을 끊으려는 마음을 <strong>‘실패에서 발 빼기’</strong>(Cutting Off Reflected Failure, 코핑 CORFing)라고 부릅니다. 이 실험에서는 좋은 성적을 자랑하는 마음보다 나쁜 성적에서 발을 빼려는 마음이 더 뚜렷했습니다.</p>
+    <p>스포츠에만 있는 일도 아닙니다. 2002년 벨기에의 한 연구진은 선거가 끝난 뒤 집 앞마당에 꽂힌 정당 팻말이 얼마나 남아 있는지 세어 봤습니다. 이긴 정당의 팻말은 89%가 그대로였지만, 진 정당의 팻말은 57%만 남아 있었습니다.</p>
+    <p>왜 이럴까요? 사람은 자기 자신을 괜찮은 사람으로 여기고 싶어 합니다. 그리고 ‘나’에는 내가 속한 집단도 들어 있습니다. 우리 반, 우리 학교, 우리 동네 팀이 잘되면 내 어깨도 올라가고, 못되면 내 어깨도 처집니다. 그래서 이길 때는 끈을 당기고 질 때는 끈을 느슨하게 해서 내 마음을 지키는 것입니다. ‘우리’라는 느낌이 생기면 ‘그들’도 함께 생긴다는 사회정체성 이야기는 <a href="../22_훌리건/index.html">22번 글, 응원석의 그림자 훌리건</a>에서 타지펠의 실험으로 자세히 다뤘습니다.</p>
+
+    <h2>모든 팬이 같지는 않다</h2>
+    <p>그런데 교실 그림의 민지처럼, 진 다음 날에도 팀 옷을 입고 오는 사람이 있습니다. 1990년 미국의 스포츠 심리학자 <strong>대니얼 원</strong>과 <strong>나일라 브랜스콤</strong>은 팬을 팀과 자신을 얼마나 강하게 묶느냐, 곧 <strong>팀 동일시</strong>의 정도로 나눠 살펴봤습니다. 팀을 ‘내 일부’처럼 여기는 ‘열성 팬’(die-hard fan)은 팀이 져도 발을 잘 빼지 않았습니다. 이길 때만 따라오는 사람을 영어로는 ‘날씨 좋을 때만 오는 팬’(fair-weather fan)이라고 부릅니다.</p>
+    <p>열성 팬에게 발 빼기가 잘 통하지 않는 데는 이유가 있습니다. 팀이 이미 나의 일부라서 끊어 내면 나도 같이 잘려 나가기 때문입니다. 그래서 열성 팬은 패배를 다른 방법으로 견딥니다. 심판 탓을 하거나, 다음 시즌을 기약하거나, “그래도 우리 팀”이라며 오히려 더 단단히 뭉칩니다.</p>
+    <p>한국 프로야구에도 좋은 예가 있습니다. 한화 이글스 팬은 오랫동안 <strong>‘보살팬’</strong>이라고 불렸습니다. 팀이 2008년부터 오랜 하위권 시절을 보내는 동안에도 경기장을 떠나지 않았기 때문입니다. 2024년 5월 15일, 9위였던 한화가 NC에 1 대 16으로 크게 지던 경기에서도 대전 1만 2천 석이 모두 팔렸고, 폭우로 경기가 중단될 때까지 팬들은 자리를 지켰습니다. 그해 한화는 홈 22경기 가운데 21경기를 매진시켰습니다. 그리고 이듬해인 2025년, 한화는 플레이오프에서 삼성을 3승 2패로 꺾고 19년 만에 한국시리즈에 올랐습니다(우승은 LG가 차지했습니다).</p>
+
+    <figure class="talk pp dist win" id="dist">
+      <div class="talk-head"><span class="talk-title">팀과 나 사이의 거리, 이긴 날과 진 날</span></div>
+      <p class="talk-help">결과를 바꾸면 세 팬이 팀 쪽으로 다가가거나 멀어집니다. 팬을 눌러 속마음을 들어 보세요.</p>
+      <div class="seg" role="group" aria-label="경기 결과">
+        <button type="button" data-st="win" aria-pressed="true"><span class="ic">☀</span>이긴 날</button>
+        <button type="button" data-st="lose" aria-pressed="false"><span class="ic">☂</span>진 날</button>
+      </div>
+      <div class="talk-stage">
+        <svg viewBox="0 0 600 250" role="img" aria-label="왼쪽에서 오른쪽으로 뻗은 길 끝에 팀 엠블럼이 있고, 길 위에 팬 세 명이 서 있다.">
+          <defs>
+            <filter id="pd" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#2a1f12" flood-opacity=".3"/></filter>
+          </defs>
+          <rect class="ground" x="0" y="160" width="600" height="90"/>
+          <line class="track" x1="30" y1="188" x2="500" y2="188"/>
+          <text class="sub" x="34" y="232">멀리</text>
+          <text class="sub" x="500" y="232" text-anchor="end">가까이</text>
+          <g filter="url(#pd)">
+            <path d="M548 70 L590 88 V128 Q590 162 548 182 Q506 162 506 128 V88 Z" fill="#fffdf6" stroke="#fffdf6" stroke-width="8" stroke-linejoin="round"/>
+            <path class="badge-o" d="M548 70 L590 88 V128 Q590 162 548 182 Q506 162 506 128 V88 Z"/>
+            <path class="badge-i" d="M548 98 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2 z"/>
+          </g>
+          <text class="label" x="548" y="208" text-anchor="middle">우리 팀</text>
+          <g class="fans"></g>
+        </svg>
+        <div class="bubble" hidden></div>
+      </div>
+      <div class="talk-note" aria-live="polite">
+        <div class="talk-who"><i></i><span>팬을 눌러 보세요</span></div>
+        <p class="talk-text">세 사람은 모두 같은 팀을 응원합니다. 다른 점은 팀을 ‘나’와 얼마나 묶어 생각하느냐입니다.</p>
+      </div>
+      <figcaption>원과 브랜스콤(1990)이 말한 ‘열성 팬’과 ‘날씨 좋을 때만 오는 팬’의 차이를 거리로 그린 그림입니다. 위치는 경향을 보여 주는 예시이고, 실제로 잰 값이 아닙니다.</figcaption>
+    </figure>
+
+    <h2>나는 어떤 팬일까</h2>
+    <p>연구자들은 팀 동일시를 설문으로 잽니다. 원과 브랜스콤이 1993년에 만든 ‘스포츠 관중 동일시 척도’는 일곱 문항으로 되어 있고, 지금도 전 세계 연구에서 쓰입니다. 아래는 그 생각을 빌려 이 글에 맞게 다섯 문항으로 쉽게 줄여 본 활동입니다. 응원하는 팀(스포츠 팀이 아니어도 좋아하는 가수나 게임 팀도 괜찮습니다)을 하나 떠올리고 답해 보세요.</p>
+
+    <figure class="talk" id="quiz">
+      <div class="talk-head"><span class="talk-title">나와 팀 사이의 온도 재기</span></div>
+      <p class="talk-help">1은 ‘전혀 아니다’, 5는 ‘아주 그렇다’입니다. 다섯 문항에 모두 답하면 온도계가 움직입니다.</p>
+      <div class="quiz-list"></div>
+      <div class="thermo empty"><div class="tube"><span class="mark"></span></div><div class="ends"><span>가볍게 즐기는 관람객</span><span>보통 팬</span><span>열성 팬</span></div></div>
+      <div class="quiz-out" aria-live="polite">아직 답하지 않은 문항이 있어요.</div>
+      <figcaption>연구용 척도(원·브랜스콤 1993, 7문항)를 그대로 옮긴 것이 아니라 수업 활동으로 쉽게 바꾼 것이라 진단 도구가 아닙니다. 답한 내용은 어디에도 저장되지 않습니다.</figcaption>
+    </figure>
+
+    <h2>팀이 이기면 내 몸과 자신감도 이긴다</h2>
+    <p>팀과 나를 묶는 마음은 말과 옷차림에서 끝나지 않습니다. 1992년 미국 인디애나대 심리학자 <strong>에드 허트</strong>와 동료들은 대학 농구 열성 팬들에게 자기 학교 팀이 이기거나 지는 경기 녹화 영상을 보여 주었습니다. 그다음 팀의 앞날뿐 아니라 <em>자기 자신</em>이 몸 쓰는 일, 머리 쓰는 일, 사람을 사귀는 일을 얼마나 잘할지 예상해 보게 했습니다. 이긴 경기를 본 팬들은 팀의 앞날도, 자기 실력도 더 높게 예상했습니다. 허트는 훗날 학교 신문 인터뷰에서 팀이 이긴 뒤 팬들은 퍼즐 풀기, 데이트, 운으로 하는 게임, 운동까지 더 잘할 거라고 기대했다고 설명했습니다. 허트의 표현을 빌리면 “팀은 나의 연장선”입니다.</p>
+    <p>몸속 호르몬도 함께 움직입니다. 1994년 미국 월드컵 결승에서 브라질이 이탈리아를 이겼을 때, 이긴 쪽 브라질 팬들은 경기 뒤 남성 호르몬인 테스토스테론이 올라갔고, 진 쪽 이탈리아 팬들은 떨어졌습니다. 다만 이 연구는 브라질 팬 12명, 이탈리아 팬 9명만 조사한 작은 연구였습니다. 2010년 남아공 월드컵 결승을 본 스페인 팬 50명을 조사한 연구에서는, 경기가 있던 날의 호르몬 수치가 경기 없는 평범한 날보다 크게 높았습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">결승전을 보는 날, 팬의 몸</span></div>
+      <div class="bars two">
+        <div class="bar-row"><span>테스토스테론</span><div class="bar best"><i style="--w:29%"></i><em style="--w:29%">+29%</em></div></div>
+        <div class="bar-row"><span>코르티솔</span><div class="bar best"><i style="--w:52%"></i><em style="--w:52%">+52%</em></div></div>
+      </div>
+      <figcaption>2010년 월드컵 결승(스페인-네덜란드)을 본 스페인 팬 50명의 경기 중 호르몬을 경기 없는 날과 견준 값(반 데르 메이 외, 2012). 테스토스테론은 경쟁과 자신감, 코르티솔은 긴장과 스트레스와 관련된 호르몬입니다. 열성 팬일수록 코르티솔이 더 많이 나왔습니다.</figcaption>
+    </figure>
+
+    <p>재미있는 점은 이 팬들이 공을 한 번도 차지 않았다는 것입니다. 화면 속 선수의 승리와 패배가 마치 내 일처럼 몸과 마음에 닿습니다. 승부차기나 자유투 앞에서 선수가 느끼는 압박감이 관중석까지 번지는 셈이죠.</p>
+
+    <h2>‘우리’가 주는 선물</h2>
+    <p>그렇다면 팀을 깊이 사랑하는 건 손해일까요? 질 때마다 기분이 가라앉으니까요. 원은 수백 명의 대학생 팬을 조사해, 응원하는 팀과 강하게 묶인 팬일수록 외로움과 소외감은 낮고, 자기가 속한 집단에 대한 자부심과 좋은 감정은 높다는 결과를 얻었습니다. 같은 팀을 응원하는 사람들과 ‘우리’로 이어져 있다는 느낌이 마음을 받쳐 주는 것입니다. 다만 이것은 두 가지가 함께 나타난다는 상관관계여서, 팀을 응원해서 덜 외로운 건지, 덜 외로운 사람이 팀을 더 열심히 응원하는 건지는 따로 따져 봐야 합니다.</p>
+    <p>이긴 날 낯선 사람과 하이파이브를 하고, 진 날 옆 사람과 같이 한숨을 쉬는 경험은 스포츠가 주는 큰 선물입니다. 경기장에서 수만 명이 한목소리를 내는 응원 문화는 <a href="../28_응원문화/index.html">28번 글, 야구장은 왜 노래방이 될까</a>에서 볼 수 있습니다.</p>
+
+    <h2>‘우리’가 너무 뜨거워질 때</h2>
+    <p>하지만 팀이 ‘나의 일부’가 되면, 팀이 졌을 때의 아픔도 나의 아픔이 됩니다. 1999년 원과 동료들이 대학 농구 경기장 관중을 조사했더니, 팀 동일시가 높은 관중일수록 상대 팀과 심판을 향한 거친 말을 더 많이 했다고 답했습니다. 열성 팬은 발을 빼지 않는 대신 그 아픔을 바깥으로 쏟아 낼 위험도 큽니다.</p>
+    <p>진 날의 ‘걔네’가 상대 팀이나 심판이 아니라 <strong>우리 팀 선수 한 사람</strong>을 향할 때도 있습니다. “우리 팀”이라고 외치던 사람이 패배 뒤에는 선수에게 거친 메시지를 보내는 것이죠. 2025년 삼성 라이온즈 디아즈 선수가 가족을 향한 위협에 목소리를 낸 일은 <a href="../20_팬심을가장한폭력/index.html">20번 글, 팬심을 가장한 폭력</a>에서 다뤘습니다. 이긴 날 함께 영광을 누렸다면, 진 날에는 선수와 함께 아쉬워하는 것이 팬의 몫입니다.</p>
+
+    <h2>우리 반에서 해 보기: ‘우리’ 세어 보기</h2>
+    <p>체육 시간 반 대항 플로어볼 경기가 끝난 뒤, 모두가 소감을 세 문장씩 써 봅시다.</p>
+    <ol>
+      <li><strong>세기:</strong> 소감문에서 ‘우리’, ‘우리 반’과 ‘걔네’, ‘쟤네’, ‘상대 반’이 각각 몇 번 나왔는지 셉니다.</li>
+      <li><strong>견주기:</strong> 이긴 반과 진 반의 숫자를 칠판에 나란히 적습니다. 치알디니의 결과와 비슷한가요?</li>
+      <li><strong>이야기하기:</strong> 진 반이 다음 경기 전에 서로에게 해 줄 ‘우리’ 문장을 하나 정합니다. 예: “우리 2점 차까지 따라갔다.”</li>
+    </ol>
+    <p>숫자가 적어 결과가 들쭉날쭉할 수 있습니다. 중요한 건 정답을 맞히는 것보다, 이기고 지는 데 따라 내 말이 어떻게 달라지는지 스스로 알아차려 보는 것입니다.</p>
+
+    <div class="summary3">
+      <span class="s-title">📌 3줄 요약</span>
+      <ol>
+        <li>치알디니(1976)는 대학생들이 학교 팀이 이긴 다음 날 학교 옷을 더 많이 입고, 이긴 경기는 ‘우리가 이겼다’, 진 경기는 ‘걔네가 졌다’라고 말한다는 것을 실험으로 보였다.</li>
+        <li>성공한 쪽에 나를 묶는 ‘반사된 영광 누리기’와 실패한 쪽에서 발을 빼는 ‘실패에서 발 빼기’는 내 마음을 지키려는 것이며, 팀과 나를 강하게 묶은 열성 팬은 져도 발을 잘 빼지 않는다.</li>
+        <li>팀 동일시는 소속감과 자부심을 주지만, 너무 뜨거우면 패배의 아픔이 상대·심판·선수를 향한 거친 말로 번질 수 있다.</li>
+      </ol>
+    </div>
+
+    <blockquote class="fact"><span class="q">생각해보기 ▸</span> 내가 응원하는 팀이 졌을 때 나는 어떤 말을 하나요? ‘날씨 좋을 때만 오는 팬’과 ‘열성 팬’ 가운데 어느 쪽이 더 좋은 팬일까요? 진 날에도 ‘우리’라고 말하면서 선수에게 상처 주지 않는 응원은 어떤 모습일까요?</blockquote>
+
+    <p class="refs"><b>참고한 자료</b> · Cialdini, R. B. 외, 「Basking in reflected glory: Three (football) field studies」, Journal of Personality and Social Psychology 34(3), 366–375 (1976) · Snyder, C. R., Lassegard, M., & Ford, C. E., 「Distancing after group success and failure」, JPSP 51, 382–388 (1986), 내용은 Boen 외(2002)의 설명으로 확인 · Boen, F. 외, 「Politics and basking-in-reflected-glory: A field study in Flanders」, Basic and Applied Social Psychology 24(3), 205–214 (2002) · Wann, D. L., & Branscombe, N. R., 「Die-hard and fair-weather fans」, Journal of Sport and Social Issues 14, 103–117 (1990), 원문 대신 Bernache-Assollant 외(2012, International Journal of Psychological Research 5(1))의 설명으로 확인 · Kim, Lee, & Byon, 스포츠 관중 동일시 척도(SSIS) 문항 분석, International Journal of Sports Marketing and Sponsorship 21(4) (2020) · Hirt, E. R. 외, 「Costs and benefits of allegiance」, JPSP 63, 724–738 (1992), APS Observer 「Sports Complex」(2006.5) 및 Indiana Daily Student 인터뷰(2002.4.4) · Bernhardt, P. C. 외, Physiology & Behavior 65(1), 59–62 (1998), 표본 크기는 van der Meij 외(2012)의 설명으로 확인 · van der Meij, L. 외, 「Testosterone and cortisol release among Spanish soccer fans watching the 2010 World Cup final」, PLoS ONE (2012) · Wann, D. L., Carlson, J. D., & Schrader, M. P., Journal of Social Behavior and Personality 14(2), 279–286 (1999) · OSEN 이상학, 「이런 적 하루이틀입니까」(2024.5.16) · 뉴시스 김희준, 한화 19년 만의 한국시리즈 진출(2025.10.24) · 스포티비뉴스, 한화 한국시리즈 준우승(2025.10.31)</p>
+  </div>
+</article>
+
+<div class="source">
+  <div class="box">
+    <span>새로 쓴 글 ·</span> <b>스포츠 도슨트</b>
+    <span>· 작성 <b>2026년 12월</b></span>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" href="../36_e스포츠산업의직업/index.html"><span class="lbl">◂ 이전 주제</span><br><span class="ttl">프로게이머 말고도 많다, e스포츠 경기장의 직업 지도</span></a>
+</nav>
+
+<footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
+
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.3 });
+  io.observe(f);
+});
+
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var BODY = 'M-30 46 L-30 14 Q-30 -4 -12 -6 L12 -6 Q30 -4 30 14 L30 46 Z';
+  var HAIR = {
+    short: 'M-15 -23 Q-15 -40 0 -39 Q15 -40 15 -23 Q9 -31 -15 -23 Z',
+    long: 'M-17 -2 Q-19 -40 0 -40 Q19 -40 17 -2 L11 -2 Q13 -28 0 -29 Q-13 -28 -11 -2 Z',
+    bun: 'M-15 -23 Q-15 -40 0 -39 Q15 -40 15 -23 Q9 -31 -15 -23 Z M-6 -44 a7 7 0 1 0 12 0 a7 7 0 1 0 -12 0'
+  };
+  var COLOR = { jersey: '#ff5a3c', rival: '#2f5bbf' };
+
+  /* 종이 인형 하나 만들기 */
+  function person(parent, p, withDesk) {
+    var g = el('g', { 'class': p.cls, tabindex: '0', role: 'button', 'aria-label': p.name }, parent);
+    var lift = el('g', { 'class': 'lift', filter: 'url(#' + p.filter + ')' }, g);
+    var paper = el('g', { 'class': 'paper' }, lift);
+    el('path', { d: BODY }, paper);
+    el('circle', { cx: 0, cy: -22, r: 16 }, paper);
+    el('path', { d: 'M-26 2 L-41 -29 M26 2 L41 -29', 'class': 'arms-paper', style: 'stroke-width:17;stroke-linecap:round;fill:none;transition:opacity .3s' }, paper);
+    var cloth = el('path', { 'class': 'cloth', d: BODY, fill: p.plain }, lift);
+    var arms = el('path', { 'class': 'arms', d: 'M-26 2 L-40 -28 M26 2 L40 -28', stroke: p.plain }, lift);
+    var h1 = el('circle', { 'class': 'hand', cx: -41, cy: -31, r: 5 }, lift);
+    var h2 = el('circle', { 'class': 'hand', cx: 41, cy: -31, r: 5 }, lift);
+    el('path', { 'class': 'collar', d: 'M-8 -6 L0 4 L8 -6' }, lift);
+    var num = el('text', { 'class': 'num', x: 0, y: 19, 'text-anchor': 'middle' }, lift);
+    num.textContent = p.num || '7';
+    el('circle', { 'class': 'skin head', cx: 0, cy: -22, r: 15 }, lift);
+    el('path', { 'class': 'hair', d: HAIR[p.hair || 'short'] }, lift);
+    var cap = el('path', { 'class': 'cap', d: 'M-16 -27 Q-16 -44 0 -43 Q16 -44 16 -27 Z M4 -30 L27 -28 L25 -24 L4 -26 Z' }, lift);
+    if (withDesk) {
+      el('rect', { 'class': 'desk-top', x: -46, y: 26, width: 92, height: 10, rx: 2 }, lift);
+      el('rect', { 'class': 'desk-front', x: -40, y: 36, width: 80, height: 26 }, lift);
+    }
+    el('rect', { 'class': 'ring', x: -50, y: -50, width: 100, height: 118, rx: 10 }, g);
+    var lab = el('text', { 'class': 'label', x: 0, y: withDesk ? 82 : 66, 'text-anchor': 'middle' }, g);
+    lab.textContent = p.name;
+    return {
+      g: g, wear: function (w, capOn, cheer) {
+        var c = COLOR[w] || p.plain;
+        cloth.setAttribute('fill', c); arms.setAttribute('stroke', c);
+        var team = w === 'jersey' || w === 'rival';
+        num.style.opacity = team ? 1 : 0;
+        g.querySelector('.collar').style.opacity = team ? 1 : 0;
+        cap.style.opacity = capOn ? 1 : 0;
+        var up = !!cheer;
+        arms.style.opacity = up ? 1 : 0; h1.style.opacity = up ? 1 : 0; h2.style.opacity = up ? 1 : 0;
+        g.querySelector('.arms-paper').style.opacity = up ? 1 : 0;
+      }
+    };
+  }
+
+  /* 말풍선 붙이기 */
+  function talker(fig, items, getState, afterState) {
+    var stage = fig.querySelector('.talk-stage');
+    var bub = fig.querySelector('.bubble');
+    var who = fig.querySelector('.talk-who');
+    var txt = fig.querySelector('.talk-text');
+    var cur = -1;
+    function place() {
+      if (cur < 0) return;
+      var head = items[cur].ref.g.querySelector('.head');
+      var sr = stage.getBoundingClientRect(), hr = head.getBoundingClientRect();
+      var W = sr.width, px = hr.left + hr.width / 2 - sr.left, py = hr.top - sr.top;
+      bub.style.left = '0px'; bub.style.top = '0px';
+      var w = bub.offsetWidth, h = bub.offsetHeight, gap = 14;
+      var left = Math.max(4, Math.min(W - w - 4, px - w / 2));
+      var top = py - gap - h, below = false;
+      if (top < 2) { top = hr.bottom - sr.top + 70; below = true; }
+      bub.style.left = left + 'px'; bub.style.top = top + 'px';
+      bub.style.setProperty('--tx', Math.max(16, Math.min(w - 16, px - left)) + 'px');
+      bub.classList.toggle('below', below);
+    }
+    function show(i) {
+      if (cur >= 0) items[cur].ref.g.classList.remove('sel');
+      cur = i;
+      if (i < 0) { fig.classList.remove('sel'); bub.hidden = true; return; }
+      var it = items[i], s = it[getState()];
+      fig.classList.add('sel');
+      it.ref.g.classList.add('sel');
+      bub.textContent = s.say; bub.hidden = false;
+      bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
+      who.innerHTML = '';
+      who.appendChild(document.createElement('i'));
+      var n = document.createElement('span'); n.textContent = it.name; who.appendChild(n);
+      if (s.tag) { var t = document.createElement('span'); t.className = 'tag ' + (s.tone || ''); t.textContent = s.tag; who.appendChild(t); }
+      txt.textContent = s.note;
+      setTimeout(place, 20); place();
+    }
+    items.forEach(function (it, i) {
+      it.ref.g.addEventListener('click', function (e) { e.stopPropagation(); show(i === cur ? -1 : i); });
+      it.ref.g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i === cur ? -1 : i); }
+      });
+    });
+    stage.addEventListener('click', function () { show(-1); });
+    window.addEventListener('resize', place);
+    fig.querySelectorAll('.seg button[data-st]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        fig.querySelectorAll('.seg button[data-st]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        fig.classList.toggle('win', b.dataset.st === 'win');
+        fig.classList.toggle('lose', b.dataset.st === 'lose');
+        afterState();
+        if (cur >= 0) { var k = cur; show(-1); show(k); }
+      });
+    });
+    return { refresh: function () { if (cur >= 0) setTimeout(place, 950); } };
+  }
+
+  /* 1) 월요일 교실 */
+  (function () {
+    var fig = document.getElementById('mon');
+    if (!fig) return;
+    var layer = fig.querySelector('.kids');
+    var kids = [
+      { name: '민지', x: 110, y: 186, hair: 'long', plain: '#9fb3a6', num: '7',
+        win: { wear: 'jersey', cheer: true, say: '어제 봤어? 우리가 9회에 뒤집었잖아!', tag: '반사된 영광', note: '이긴 날 민지는 팀 옷을 입고 ‘우리’라고 말합니다. 여기까지는 다른 친구들과 같아요.' },
+        lose: { wear: 'jersey', say: '그래도 우리 팀이야. 다음 주에 이기면 돼.', tag: '열성 팬', tone: 'calm', note: '진 날에도 민지는 팀 옷을 그대로 입고 ‘우리’라고 말합니다. 팀이 이미 자기의 일부인 열성 팬은 발을 잘 빼지 않습니다.' } },
+      { name: '준호', x: 300, y: 186, plain: '#b9a6c9', num: '10',
+        win: { wear: 'jersey', cheer: true, say: '우리 이번 시즌 우승 간다!', tag: '반사된 영광', note: '공 한 번 차지 않았지만 준호는 “우리가 이겼다”고 말합니다. 이긴 팀의 빛을 함께 쬐는 마음이에요.' },
+        lose: { wear: 'plain', say: '어제? 걔네 또 졌더라.', tag: '발 빼기', tone: 'cool', note: '진 날 준호의 팀 옷은 사물함에 들어갔고 ‘우리’는 ‘걔네’가 되었습니다. 실패한 쪽과 나 사이의 끈을 슬쩍 끊는 마음이에요.' } },
+      { name: '서연', x: 490, y: 186, hair: 'bun', plain: '#e3c07a', num: '3',
+        win: { wear: 'plain', cap: true, say: '오늘 왠지 수학 시험도 잘 볼 것 같아.', tag: '자신감 상승', note: '서연은 모자만 썼지만 기분이 날아갈 것 같습니다. 팀이 이기면 내 실력도 더 좋게 예상한다는 연구(허트, 1992)와 닮았어요.' },
+        lose: { wear: 'plain', say: '야구 얘기는 그만하고 급식 얘기 하자.', tag: '발 빼기', tone: 'cool', note: '진 날 서연은 모자를 벗고 아예 화제를 돌립니다. 말하지 않는 것도 발을 빼는 한 방법이에요.' } },
+      { name: '도윤', x: 110, y: 300, plain: '#a9b7c9',
+        win: { wear: 'plain', say: '난 야구 안 봐서 몰라. 축구는 어떻게 됐어?', tag: '관심 없음', tone: 'calm', note: '도윤에게 이 팀은 ‘우리’가 아닙니다. 그래서 이기든 지든 옷도 말도 그대로예요. 팀 동일시가 없으면 반사된 영광도 없습니다.' },
+        lose: { wear: 'plain', say: '난 야구 안 봐서 몰라. 축구는 어떻게 됐어?', tag: '관심 없음', tone: 'calm', note: '결과가 바뀌어도 도윤은 그대로입니다. 비교할 기준이 되어 주는 친구예요.' } },
+      { name: '하은', x: 300, y: 300, hair: 'long', plain: '#c9b29a', num: '22',
+        win: { wear: 'jersey', cap: true, cheer: true, say: '모자 어때? 어제 경기장에서 샀어!', tag: '반사된 영광', note: '하은은 이긴 다음 날 팀 모자까지 쓰고 왔습니다. 치알디니가 센 것이 바로 이런 ‘학교 옷’이었어요.' },
+        lose: { wear: 'plain', say: '모자? 오늘은 그냥 안 썼어.', tag: '발 빼기', tone: 'cool', note: '하은의 모자는 가방 속으로 들어갔습니다. 스나이더(1986) 실험에서 성적이 나빴던 모둠이 배지를 달기 싫어한 것과 같은 모습이에요.' } },
+      { name: '지훈', x: 490, y: 300, plain: '#b8c4a0', num: '5',
+        win: { wear: 'plain', say: '…걔네가 잘하긴 하더라.', tag: '상대 팀 팬', tone: 'cool', note: '지훈은 상대 팀 팬입니다. 상대 팀이 진 오늘은 파란 옷을 입지 않았고, 이긴 팀을 ‘걔네’라고 부릅니다.' },
+        lose: { wear: 'rival', cheer: true, say: '우리가 이겼지롱! 다음 경기도 우리가 이겨.', tag: '반사된 영광', note: '우리 팀이 진 날은 상대 팀 팬 지훈의 날입니다. 파란 옷을 입고 ‘우리’를 외쳐요. 누구의 팀이 이겼느냐에 따라 ‘우리’의 주인이 바뀝니다.' } }
+    ];
+    kids.forEach(function (k, i) {
+      var g = el('g', { transform: 'translate(' + k.x + ' ' + k.y + ')' }, layer);
+      k.ref = person(g, { cls: 'kid', name: k.name, hair: k.hair, plain: k.plain, num: k.num, filter: 'pc' }, true);
+      k.ref.g.style.setProperty('--d', (i * 0.13) + 's');
+    });
+    var cnt = fig.querySelector('.cnt'), meter = fig.querySelectorAll('.meter i');
+    function state() { return fig.classList.contains('lose') ? 'lose' : 'win'; }
+    function apply() {
+      var s = state(), n = 0;
+      kids.forEach(function (k) {
+        var v = k[s];
+        k.ref.wear(v.wear, v.cap, v.cheer);
+        k.ref.g.classList.toggle('jump', !!v.cheer);
+        if (v.wear === 'jersey' || v.cap) n++;
+      });
+      cnt.textContent = n + '명';
+      meter.forEach(function (m, i) { m.classList.toggle('on', i < n); });
+    }
+    apply();
+    talker(fig, kids, state, apply);
+  })();
+
+  /* 2) 팀과의 거리 */
+  (function () {
+    var fig = document.getElementById('dist');
+    if (!fig) return;
+    var layer = fig.querySelector('.fans');
+    var fans = [
+      { name: '날씨 팬', key: 'weather', plain: '#a9b7c9', hair: 'short', win: 380, lose: 70,
+        w: { say: '역시 내가 고른 팀이야! 오늘 경기 보러 갈 사람?', tag: '반사된 영광', note: '이길 때는 누구보다 빨리 팀 곁으로 옵니다. 날씨 좋은 날만 경기장에 오는 팬이에요.' },
+        l: { say: '그 팀? 요즘은 잘 안 봐.', tag: '발 빼기', tone: 'cool', note: '지면 등을 돌리고 멀리 떠납니다. 팀과 나 사이의 끈이 약하니 끊어 내기도 쉽습니다.' } },
+      { name: '보통 팬', key: 'mid', plain: '#c9b29a', hair: 'long', win: 440, lose: 255,
+        w: { say: '오늘 이겼으니 하이라이트 다시 봐야지.', tag: '반사된 영광', note: '이긴 날은 팀 가까이 다가가 영광을 함께 누립니다.' },
+        l: { say: '좀 쉬었다가 다음 경기 봐야겠다.', tag: '조금 거리 두기', tone: 'cool', note: '진 날은 한 발 물러서지만 떠나지는 않습니다. 대부분의 팬이 여기쯤 있을 거예요.' } },
+      { name: '열성 팬', key: 'die', plain: '#9fb3a6', hair: 'bun', win: 490, lose: 478,
+        w: { say: '우리가 이겼다! 원래 우리 팀이 최고야!', tag: '반사된 영광', note: '이긴 날 열성 팬은 기쁨이 몇 배입니다. 팀이 곧 ‘나’니까요.' },
+        l: { say: '그래도 우리 팀이야. 심판 판정만 아니었어도…', tag: '열성 팬', tone: 'calm', note: '진 날에도 자리를 지킵니다. 대신 아픔도 커서 심판 탓을 하거나 상대에게 화를 내기도 해요. 이 마음은 아래 ‘‘우리’가 너무 뜨거워질 때’에서 다시 다룹니다.' } }
+    ];
+    fans.forEach(function (f, i) {
+      var g = el('g', { 'class': 'fan-pos' }, layer);
+      f.pos = g;
+      var inner = el('g', { 'class': 'flip ' + f.key }, g);
+      f.ref = person(inner, { cls: 'fan ' + f.key, name: '', hair: f.hair, plain: f.plain, num: '7', filter: 'pd' }, false);
+      f.lab = el('text', { 'class': 'label', x: 0, y: 70, 'text-anchor': 'middle' }, g);
+      f.lab.textContent = f.name;
+      f.ref.g.querySelector('.label').remove();
+      f.ref.g.setAttribute('aria-label', f.name);
+      f.ref.g.style.transition = 'opacity .3s';
+      g.style.transition = 'transform .9s cubic-bezier(.4,0,.2,1)';
+      f.win = { say: f.w.say, tag: f.w.tag, tone: f.w.tone, note: f.w.note, x: f.win };
+      f.lose = { say: f.l.say, tag: f.l.tag, tone: f.l.tone, note: f.l.note, x: f.lose };
+    });
+    function state() { return fig.classList.contains('lose') ? 'lose' : 'win'; }
+    var t;
+    function apply() {
+      var s = state();
+      fans.forEach(function (f, i) {
+        f.pos.style.transform = 'translate(' + f[s].x + 'px, 140px)';
+        var jersey = !(s === 'lose' && f.key !== 'die');
+        f.ref.wear(jersey ? 'jersey' : 'plain', false, s === 'win');
+      });
+      if (t) t.refresh();
+    }
+    fans.forEach(function (f) { f.pos.style.transform = 'translate(' + f.win.x + 'px, 140px)'; });
+    apply();
+    t = talker(fig, fans, state, apply);
+  })();
+
+  /* 3) 막대 — 퀴즈 조건 바꾸기 */
+  (function () {
+    var fig = document.getElementById('birg');
+    if (!fig) return;
+    var V = { all: [32, 18], ok: [24, 22], bad: [40, 14] };
+    var bs = fig.querySelectorAll('.seg button[data-q]');
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var v = V[b.dataset.q];
+        fig.querySelectorAll('.wq, .lq').forEach(function (e) { e.style.animation = 'none'; e.style.opacity = 1; });
+        fig.querySelectorAll('.wq').forEach(function (e) { e.style.setProperty('--w', v[0] + '%'); if (e.tagName === 'EM') e.textContent = v[0] + '%'; });
+        fig.querySelectorAll('.lq').forEach(function (e) { e.style.setProperty('--w', v[1] + '%'); if (e.tagName === 'EM') e.textContent = v[1] + '%'; });
+      });
+    });
+  })();
+
+  /* 4) 나는 어떤 팬일까 */
+  (function () {
+    var fig = document.getElementById('quiz');
+    if (!fig) return;
+    var Q = [
+      '그 팀이 이기는 것이 나에게 중요하다.',
+      '나는 스스로를 그 팀의 팬이라고 생각한다.',
+      '친구들도 내가 그 팀 팬이라는 걸 안다.',
+      '그 팀이 지면 그날 하루 기분이 달라진다.',
+      '그 팀의 옷이나 물건을 갖고 있거나 몸에 지닌다.'
+    ];
+    var L = ['전혀', '조금', '보통', '꽤', '아주'];
+    var list = fig.querySelector('.quiz-list'), ans = [];
+    Q.forEach(function (q, i) {
+      var box = document.createElement('div'); box.className = 'quiz-q';
+      var p = document.createElement('p'); p.textContent = (i + 1) + '. ' + q; box.appendChild(p);
+      var ch = document.createElement('div'); ch.className = 'chips'; ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', q);
+      for (var v = 1; v <= 5; v++) (function (v) {
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+        b.innerHTML = '<b>' + v + '</b>' + L[v - 1];
+        b.addEventListener('click', function () {
+          ans[i] = v;
+          ch.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          update();
+        });
+        ch.appendChild(b);
+      })(v);
+      box.appendChild(ch); list.appendChild(box);
+    });
+    var th = fig.querySelector('.thermo'), mark = fig.querySelector('.mark'), out = fig.querySelector('.quiz-out');
+    function update() {
+      var n = 0, s = 0;
+      for (var i = 0; i < Q.length; i++) if (ans[i]) { n++; s += ans[i]; }
+      if (n < Q.length) { out.textContent = '앞으로 ' + (Q.length - n) + '문항 남았어요.'; return; }
+      var avg = s / n, p = (avg - 1) / 4 * 100;
+      th.classList.remove('empty'); th.style.setProperty('--p', p + '%'); mark.style.left = p + '%';
+      var r;
+      if (avg < 2.4) r = '<b>가볍게 즐기는 관람객</b> · 이기면 같이 기뻐하지만 지면 금방 잊는 편이에요. 진 날 ‘걔네’라고 말하기 쉬운 쪽이지만, 그만큼 패배에 크게 흔들리지 않습니다.';
+      else if (avg < 3.8) r = '<b>보통 팬</b> · 팀을 꽤 아끼지만 나와 팀 사이에 적당한 거리가 있어요. 이긴 날엔 ‘우리’, 진 날엔 한 발 물러서는 대부분의 팬이 여기에 있습니다.';
+      else r = '<b>열성 팬</b> · 팀이 나의 일부예요. 져도 쉽게 떠나지 않고, 팬끼리 이어진 소속감도 큽니다. 대신 패배의 아픔도 크니, 그 아픔이 상대·심판·선수를 향한 거친 말이 되지 않게 조심해 주세요.';
+      out.innerHTML = r + ' <span style="color:var(--ink-soft)">(평균 ' + avg.toFixed(1) + '점)</span>';
+    }
+  })();
+})();
+</script>
+
+</body>
+</html>
