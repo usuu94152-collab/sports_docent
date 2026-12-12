@@ -174,7 +174,7 @@
         <button type="button" class="chip" data-s="1" aria-pressed="false">5일 뒤</button>
         <button type="button" class="chip" data-s="2" aria-pressed="false">+ 실제로 2시간 더</button>
       </div>
-      <svg viewBox="0 0 400 260" role="img" aria-label="실제로 건반을 친 사람과 머릿속으로만 친 사람의 뇌 그림과 실력 계단. 5일 뒤 두 사람 모두 뇌에서 손가락을 맡는 부분이 같은 만큼 넓어졌고, 실력은 머릿속 연습 쪽이 실제 연습 3일 수준이었다. 머릿속 연습 쪽이 2시간 실제로 쳐 보자 실제 연습 5일 수준이 되었다">
+      <svg viewBox="0 0 400 292" role="img" aria-label="실제로 건반을 친 사람과 머릿속으로만 친 사람의 뇌 그림과 실력 계단. 5일 뒤 두 사람 모두 뇌에서 손가락을 맡는 부분이 같은 만큼 넓어졌고, 실력은 머릿속 연습 쪽이 실제 연습 3일 수준이었다. 머릿속 연습 쪽이 2시간 실제로 쳐 보자 실제 연습 5일 수준이 되었다">
         <defs><filter id="pn-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#2a1f12" flood-opacity=".28"/></filter></defs>
         <g id="pnCols"></g>
       </svg>
@@ -408,13 +408,13 @@ document.querySelectorAll('.infog').forEach(function (f) {
     var g = el('g', { transform: 'translate(' + c.x + ' 0)' }, cols);
     el('text', { x: 0, y: 16, 'text-anchor': 'middle', 'class': 'tb', style: 'font-size:12.5px' }, g).textContent = c.name;
     /* 뇌 */
-    var bg = el('g', { transform: 'translate(0 66)' }, g);
+    var bg = el('g', { transform: 'translate(32 62) scale(.8)' }, g);
     el('path', { d: 'M-44 4 C-50 -24 -24 -40 -4 -34 C10 -44 40 -38 44 -14 C56 -2 48 26 30 28 C20 38 -4 38 -14 30 C-34 34 -50 22 -44 4Z', fill: '#f7d9d0', stroke: '#0f1524', 'stroke-width': 2 }, bg);
     el('path', { d: 'M-24 -20 q10 8 0 18 M8 -30 q-6 14 6 22 M26 4 q-10 6 -4 16 M-30 10 q12 -2 14 10', fill: 'none', stroke: '#c49a8e', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, bg);
     blobs.push(el('ellipse', { 'class': 'pn-blob', cx: 4, cy: -14, rx: 9, ry: 6, fill: '#ff5a3c', opacity: .85 }, bg));
-    el('text', { x: 54, y: -30, 'class': 'ts' }, bg).textContent = i ? '' : '손가락 영역';
+    el('text', { x: 0, y: 52, 'text-anchor': 'middle', 'class': 'ts', style: 'font-size:13px' }, bg).textContent = '뇌의 손가락 영역';
     /* 사람 + 건반 */
-    var p = el('g', { transform: 'translate(-58 166)', filter: 'url(#pn-sh)' }, g);
+    var p = el('g', { transform: 'translate(-62 172)', filter: 'url(#pn-sh)' }, g);
     el('g', { 'class': 'paperfig' }, p, '<g class="paper" stroke-width="6"><path d="M-12 0 V-20 Q-12 -30 0 -30 Q12 -30 12 -20 V0Z"/><circle cx="0" cy="-40" r="10"/></g>');
     el('path', { d: 'M-12 0 V-20 Q-12 -30 0 -30 Q12 -30 12 -20 V0Z', fill: c.body }, p);
     el('circle', { cx: 0, cy: -40, r: 9.5, fill: SKIN }, p);
@@ -433,11 +433,11 @@ document.querySelectorAll('.infog').forEach(function (f) {
     /* 실력 계단 */
     var s = el('g', { transform: 'translate(8 246)' }, g);
     for (var k = 0; k < 5; k++) el('rect', { x: k * 14, y: -(k + 1) * 14, width: 14, height: (k + 1) * 14, fill: k % 2 ? '#e6dcc8' : '#efe6d4' }, s);
-    el('text', { x: 36, y: 12, 'text-anchor': 'middle', 'class': 'ts' }, s).textContent = '실력 계단';
+    el('text', { x: 36, y: 16, 'text-anchor': 'middle', 'class': 'ts' }, s).textContent = '실력 계단';
     markers.push(el('g', { 'class': 'pn-mark' }, s, '<circle cx="0" cy="-6" r="6" fill="' + c.body + '" stroke="#fff" stroke-width="2"/>'));
   });
-  var labels = [el('text', { x: 100, y: 214, 'text-anchor': 'middle', 'class': 'tb', style: 'font-size:11px' }, cols),
-                el('text', { x: 300, y: 214, 'text-anchor': 'middle', 'class': 'tb', style: 'font-size:11px;fill:#ff5a3c' }, cols)];
+  var labels = [el('text', { x: 143, y: 284, 'text-anchor': 'middle', 'class': 'tb', style: 'font-size:11px' }, cols),
+                el('text', { x: 343, y: 284, 'text-anchor': 'middle', 'class': 'tb', style: 'font-size:11px;fill:#ff5a3c' }, cols)];
   function show(si) {
     var st = ST[si];
     st.v.forEach(function (v, i) {
