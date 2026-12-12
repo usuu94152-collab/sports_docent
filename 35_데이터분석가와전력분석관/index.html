@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>숫자로 경기를 읽는 사람들, 데이터 분석가와 전력분석관 · 스포츠 도슨트</title>
+<meta name="description" content="프로구단 분석실에서 일하는 전력분석원과 데이터 분석가는 무슨 일을 할까? 분석실 사람들을 눌러 만나 보고, 가상의 투수 기록표로 작전을 세우는 전력분석관 체험, 그 자리에 가는 두 갈래 길과 관련 학과·자격증까지 살펴본다.">
+<meta property="og:title" content="숫자로 경기를 읽는 사람들, 데이터 분석가와 전력분석관 · 스포츠 도슨트">
+<meta property="og:description" content="분석실 사람들을 눌러 만나 보고, 투수 기록표로 작전을 세우며, 전력분석관과 데이터 분석가가 되는 길을 살펴본다.">
+<meta property="og:image" content="photo/cover.webp">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 style.css에 더하는 것 */
+.infog .seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
+.infog .seg button { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: .85rem; font-weight: 600; color: var(--ink); cursor: pointer; }
+.infog .seg button:hover { border-color: var(--ink); }
+.infog .seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.infog .seg button.ok[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); }
+
+/* 그림 1: 분석실 사람들 (종이 오리기) */
+.lab .ig-head .lab-count { font-size: .78rem; font-weight: 800; color: var(--ink-soft); }
+.lab-stage { position: relative; user-select: none; -webkit-user-select: none; }
+.lab .room { display: block; width: 100%; height: auto; overflow: hidden; }
+.lab .pc { filter: url(#pcShadow); }
+.lab .who { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.lab .who .lift { transform-box: fill-box; transform-origin: 50% 100%; }
+.lab .who:focus-visible .lift, .lab .who:hover .lift { transform: translateY(-3px); }
+.lab .who.up .lift { transform: translateY(-8px) scale(1.06); }
+.lab.sel .who:not(.up) { opacity: .45; }
+.lab .who.seen:not(.up) .pc { filter: url(#pcShadow) saturate(.8); }
+.lab .hint { pointer-events: none; }
+.lab-bubble {
+  position: absolute; z-index: 4; left: 0; top: 0; width: max-content; max-width: min(240px, 70%);
+  background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 7px 12px;
+  font-size: .9rem; font-weight: 700; line-height: 1.45; letter-spacing: -.02em; color: var(--ink);
+  box-shadow: 0 6px 16px rgba(15,21,36,.18); pointer-events: none;
+}
+.lab-bubble::after { content: ""; position: absolute; left: var(--tx, 50%); bottom: -8px; width: 12px; height: 12px; margin-left: -7px; background: #fff; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); }
+.lab-bubble[hidden] { display: none; }
+.lab-note { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; min-height: 96px; }
+.lab-who { font-weight: 800; font-size: .98rem; letter-spacing: -.02em; margin: 0; }
+.lab-who i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.lab-text { font-size: .9rem; line-height: 1.6; color: var(--ink); margin: 4px 0 0; }
+
+/* 그림 2: 두 갈래의 일 */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two > div { border: 1px solid var(--line); background: #fbfaf7; padding: 10px 12px 12px; }
+.two > div.b { border-color: rgba(255, 90, 60, .5); background: #fff6f3; }
+.two svg { display: block; width: 100%; max-width: 150px; height: auto; margin: 0 auto 6px; }
+.two b { display: block; font-size: 1rem; letter-spacing: -.02em; margin-bottom: 4px; }
+.two span { display: block; font-size: .82rem; line-height: 1.5; color: var(--ink); margin-top: 3px; }
+.two em { font-style: normal; font-weight: 800; color: var(--ink-soft); }
+
+/* 그림 3: 도구 상자 */
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tools > div { border: 1px solid var(--line); background: #fbfaf7; padding: 8px 10px 10px; text-align: center; }
+.tools svg { display: block; width: 100%; max-width: 110px; height: auto; margin: 0 auto 4px; }
+.tools b { display: block; font-size: .88rem; letter-spacing: -.02em; }
+.tools span { display: block; font-size: .76rem; line-height: 1.45; color: var(--ink-soft); margin-top: 2px; }
+
+/* 그림 4: 미션 */
+.mission .ms-q { font-size: .92rem; font-weight: 700; margin: 4px 0 8px; line-height: 1.5; }
+.mission .ms-no { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: .78rem; font-weight: 900; margin-right: 6px; }
+.mission .ms-ask { font-size: .92rem; font-weight: 800; margin: 14px 0 8px; color: var(--brand); }
+.mission .ms-step + .ms-step { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.mission .ms-step[hidden], .mission .ms-report[hidden] { display: none; }
+.ms-say { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; min-height: 0; }
+.ms-say:empty { display: none; }
+.ms-say svg { flex: none; width: 46px; height: 54px; }
+.ms-say p { position: relative; margin: 4px 0 0; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 8px 12px; font-size: .88rem; font-weight: 600; line-height: 1.55; box-shadow: 0 4px 12px rgba(15,21,36,.12); }
+.ms-say p::before { content: ""; position: absolute; left: -8px; top: 14px; width: 12px; height: 12px; background: #fff; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); }
+.ms-say p b { color: var(--brand); }
+.zone-wrap { margin: 12px 0 0; }
+.zone { display: block; width: 100%; max-width: 300px; margin: 0 auto; }
+.zone .zbox { fill: #fff; stroke: var(--ink); stroke-width: 2.4; }
+.zone .zl { stroke: rgba(15,21,36,.25); stroke-width: 1; }
+.zone .plate { fill: #fff; stroke: #8c8577; stroke-width: 1.4; }
+.zone .in { fill: #3d5a99; }
+.zone .out { fill: var(--brand); }
+.zone-cap { text-align: center; font-size: .78rem; color: var(--ink-soft); margin: 4px 0 0; }
+.ms-report { margin-top: 18px; border: 2px solid var(--ink); background: #fffdf6; padding: 14px 16px 10px; box-shadow: 4px 5px 0 rgba(15,21,36,.12); transform: rotate(-.4deg); }
+.ms-report .r-title { font-weight: 900; font-size: 1rem; letter-spacing: -.02em; }
+.ms-report ol { margin: 8px 0 8px; padding-left: 20px; font-size: .9rem; line-height: 1.6; }
+.ms-report .r-note { font-size: .82rem; color: var(--ink-soft); line-height: 1.55; margin: 0 0 4px; }
+
+/* 그림 5: 두 갈래 길 */
+.road .rt { fill: none; stroke: var(--brand); stroke-width: 3; stroke-dasharray: 1; stroke-linecap: round; }
+.road .st { fill: #fff; stroke: rgba(15,21,36,.3); stroke-width: 1.3; }
+.road .st.a { fill: #eef2fa; stroke: #3d5a99; }
+.road .st.b { fill: #fff6e0; stroke: #c98f20; }
+.road .st.c { fill: var(--ink); stroke: var(--ink); }
+.road .st.d { fill: #ffe9e3; stroke: var(--brand); stroke-width: 2; }
+
+/* 그림 6: 학과와 자격증 */
+.majors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.majors > div { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; border: 1px solid var(--line); background: #fbfaf7; padding: 8px 10px; }
+.majors svg { grid-row: 1 / 3; width: 52px; height: auto; }
+.majors b { font-size: .88rem; letter-spacing: -.02em; line-height: 1.35; }
+.majors span { font-size: .76rem; color: var(--ink-soft); line-height: 1.4; }
+.certs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.certs > div { position: relative; border: 1.5px dashed #c98f20; background: #fffaf0; padding: 10px 12px 10px 38px; }
+.certs > div::before { content: "🎫"; position: absolute; left: 10px; top: 9px; font-size: 1rem; }
+.certs b { display: block; font-size: .88rem; letter-spacing: -.02em; }
+.certs span { display: block; font-size: .78rem; line-height: 1.5; color: var(--ink); margin-top: 2px; }
+
+/* 그림 7: 할 일 */
+.todo { display: grid; gap: 8px; }
+.todo > div { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); background: #fbfaf7; padding: 10px 12px; }
+.todo i { flex: none; font-style: normal; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 900; font-size: .88rem; }
+.todo b { display: block; font-size: .94rem; letter-spacing: -.02em; }
+.todo span { display: block; font-size: .84rem; line-height: 1.55; color: var(--ink); margin-top: 2px; }
+
+.qlist { counter-reset: q; list-style: none; padding: 0 !important; }
+.qlist li { counter-increment: q; position: relative; padding: 10px 0 10px 40px; border-top: 1px solid var(--line); margin: 0 !important; }
+.qlist li:last-child { border-bottom: 1px solid var(--line); }
+.qlist li::before { content: "Q" counter(q); position: absolute; left: 0; top: 10px; font-weight: 900; color: var(--brand); }
+.refs { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 26px; }
+.refs b { color: var(--ink); }
+@media (max-width: 560px) {
+  .two, .certs { grid-template-columns: 1fr; }
+  .tools { grid-template-columns: 1fr 1fr; }
+  .majors { grid-template-columns: 1fr; }
+  .lab-bubble { font-size: .84rem; padding: 6px 10px; max-width: min(210px, 76%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lab .who .lift { transition: transform .3s cubic-bezier(.2,1.4,.4,1); }
+  .lab .who { transition: opacity .25s; }
+  .lab.on:not(.used) .who .lift { animation: lab-nod 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .35s); }
+  .lab-bubble.pop { animation: lab-bub .22s ease-out; }
+  .ms-say:not(:empty) { animation: lab-bub .25s ease-out; }
+  .ms-report:not([hidden]) { animation: lab-bub .35s ease-out; }
+  .zone circle { animation: ig-in .4s ease-out both; animation-delay: calc(var(--i) * 25ms); }
+}
+@keyframes lab-nod { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-5px); } 90% { transform: none; } }
+@keyframes lab-bub { from { opacity: 0; transform: translateY(4px) scale(.97); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">스포츠 <span>도슨트</span></div>
+    <a class="back" href="../index.html">← 목록으로</a>
+  </div>
+</header>
+
+<article class="article">
+  <span class="kicker">35 · 진로 이야기 · 스포츠 데이터</span>
+  <h1>숫자로 경기를 읽는 사람들<br>데이터 분석가와 전력분석관</h1>
+  <p class="lead">영화 「머니볼」에서 단장 옆에 앉아 노트북으로 선수를 고르던 젊은 분석가를 기억하나요? 그런 사람들은 지금 한국 프로구단에도 있습니다. 상대 투수의 버릇을 찾아내고, 경기 영상을 잘라 붙이고, 공 하나하나의 숫자를 정리합니다. 이 사람들은 무슨 일을 하고, 어떤 길로 그 자리에 갔을까요?</p>
+
+  <figure class="cover"><img src="photo/cover.webp" alt="헤드셋을 쓴 분석가가 경기 영상과 막대그래프, 스트라이크 존 그림이 떠 있는 큰 화면을 가리키고, 책상에는 노트북과 스톱워치, 기록 노트가 놓인 종이 오리기 그림">
+    <figcaption>경기장에서 선수들이 뛰는 동안, 분석실에서는 화면 속 숫자와 영상으로 다음 경기를 준비합니다. <span class="credit">그림: 스포츠 도슨트</span></figcaption></figure>
+
+  <div class="prose">
+    <h2>머니볼 속 그 분석가는 누구였을까</h2>
+    <p><a href="../30_머니볼과스포츠데이터/index.html">30번 글 ‘머니볼’</a>에서 오클랜드 애슬레틱스는 남들이 보지 않던 숫자로 싼값에 좋은 선수를 모았습니다. 영화에서 단장 빌리 빈 곁에서 숫자를 계산하는 ‘피터 브랜드’는 실제 인물을 그대로 옮긴 사람이 아닙니다. 빌리 빈을 돕던 여러 보좌진을 합쳐 만든 인물인데, 그 가운데 가장 잘 알려진 사람이 <strong>폴 디포데스타</strong>입니다.</p>
+    <p>디포데스타는 1995년 하버드대학교에서 <strong>경제학</strong>을 공부하고 졸업했습니다. 대학에서 야구와 미식축구 선수로도 뛰었지만, 프로 선수가 되지는 못했습니다. 그 대신 숫자로 선수를 평가하는 능력을 인정받아 빌리 빈의 단장 보좌가 되었습니다. 그는 자기 이름이 영화에 쓰이는 것을 원하지 않았고, 그래서 영화 속 이름이 바뀌었습니다.</p>
+    <p>머니볼 이후 프로구단들은 앞다투어 이런 사람을 뽑았습니다. 한국 프로야구도 마찬가지입니다. 오늘날 구단 안에서 숫자와 영상을 다루는 사람들을 직접 만나 봅시다.</p>
+
+    <h2>구단 분석실의 네 사람</h2>
+    <p>아래는 한 구단의 분석실을 그린 그림입니다. 구단마다 부서 이름과 일을 나누는 방법은 조금씩 다르지만, 대체로 이런 일을 하는 사람들이 있습니다. 사람을 하나씩 눌러 보세요.</p>
+
+    <figure class="infog lab" id="lab">
+      <div class="ig-head"><span class="ig-title">사람을 눌러 무슨 일을 하는지 들어 보세요</span><span class="lab-count" aria-live="polite">0 / 4</span></div>
+      <div class="lab-stage">
+        <svg class="room" viewBox="0 0 400 280" role="img" aria-label="구단 분석실 그림. 영상 담당, 데이터 담당 전력분석원, 데이터 분석가, 원정 전력분석원 네 사람이 일하고 있다"><defs><filter id="pcShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="4" stdDeviation="2.2" flood-color="#2a1f12" flood-opacity=".32"/></filter></defs><rect width="400" height="280" fill="#efe7da"/><line x1="0" y1="0" x2="0" y2="226" stroke="#e3d9c8"/><line x1="20" y1="0" x2="20" y2="226" stroke="#e3d9c8"/><line x1="40" y1="0" x2="40" y2="226" stroke="#e3d9c8"/><line x1="60" y1="0" x2="60" y2="226" stroke="#e3d9c8"/><line x1="80" y1="0" x2="80" y2="226" stroke="#e3d9c8"/><line x1="100" y1="0" x2="100" y2="226" stroke="#e3d9c8"/><line x1="120" y1="0" x2="120" y2="226" stroke="#e3d9c8"/><line x1="140" y1="0" x2="140" y2="226" stroke="#e3d9c8"/><line x1="160" y1="0" x2="160" y2="226" stroke="#e3d9c8"/><line x1="180" y1="0" x2="180" y2="226" stroke="#e3d9c8"/><line x1="200" y1="0" x2="200" y2="226" stroke="#e3d9c8"/><line x1="220" y1="0" x2="220" y2="226" stroke="#e3d9c8"/><line x1="240" y1="0" x2="240" y2="226" stroke="#e3d9c8"/><line x1="260" y1="0" x2="260" y2="226" stroke="#e3d9c8"/><line x1="280" y1="0" x2="280" y2="226" stroke="#e3d9c8"/><line x1="300" y1="0" x2="300" y2="226" stroke="#e3d9c8"/><line x1="320" y1="0" x2="320" y2="226" stroke="#e3d9c8"/><line x1="340" y1="0" x2="340" y2="226" stroke="#e3d9c8"/><line x1="360" y1="0" x2="360" y2="226" stroke="#e3d9c8"/><line x1="380" y1="0" x2="380" y2="226" stroke="#e3d9c8"/><line x1="0" y1="0" x2="400" y2="0" stroke="#e3d9c8"/><line x1="0" y1="20" x2="400" y2="20" stroke="#e3d9c8"/><line x1="0" y1="40" x2="400" y2="40" stroke="#e3d9c8"/><line x1="0" y1="60" x2="400" y2="60" stroke="#e3d9c8"/><line x1="0" y1="80" x2="400" y2="80" stroke="#e3d9c8"/><line x1="0" y1="100" x2="400" y2="100" stroke="#e3d9c8"/><line x1="0" y1="120" x2="400" y2="120" stroke="#e3d9c8"/><line x1="0" y1="140" x2="400" y2="140" stroke="#e3d9c8"/><line x1="0" y1="160" x2="400" y2="160" stroke="#e3d9c8"/><line x1="0" y1="180" x2="400" y2="180" stroke="#e3d9c8"/><line x1="0" y1="200" x2="400" y2="200" stroke="#e3d9c8"/><line x1="0" y1="220" x2="400" y2="220" stroke="#e3d9c8"/><rect y="226" width="400" height="54" fill="#d9c6a8"/><g class="pc"><rect x="16" y="26" width="118" height="78" rx="6" fill="#0f1524"/><rect x="22" y="32" width="106" height="66" fill="#2f6b3f"/><path d="M75 94 L40 62 A50 50 0 0 1 110 62 Z" fill="#8fc27a"/><path d="M75 94 L56 75 A26 26 0 0 1 94 75 Z" fill="#d9b48a"/><rect x="28" y="90" width="94" height="3" fill="#fff" opacity=".4"/><rect x="28" y="90" width="58" height="3" fill="#ff5a3c"/></g><g class="pc"><rect x="290" y="22" width="96" height="82" rx="4" fill="#fbfaf7"/><rect x="296" y="28" width="84" height="70" fill="#bfe0f2"/><path d="M296 98 L296 78 Q338 62 380 78 L380 98 Z" fill="#8fc27a"/><path d="M322 98 Q338 86 354 98 Z" fill="#d9b48a"/><line x1="338" y1="28" x2="338" y2="98" stroke="#fbfaf7" stroke-width="4"/></g><g class="pc"><rect x="118" y="176" width="190" height="10" rx="3" fill="#b98a5a"/><rect x="126" y="186" width="8" height="44" fill="#9c7146"/><rect x="292" y="186" width="8" height="44" fill="#9c7146"/></g><g class="who" data-k="video" tabindex="0" role="button" aria-label="영상 담당 눌러 보기" style="--i:0"><g class="lift"><g class="pc"><rect x="51" y="192" width="9" height="40" rx="3" fill="#3a4256"/><rect x="64" y="192" width="9" height="40" rx="3" fill="#3a4256"/><path d="M42 194 L42 142 Q42 128 56 128 L68 128 Q82 128 82 142 L82 194 Z" fill="#3d5a99"/><circle cx="62" cy="112" r="14" fill="#e9b892"/><path d="M48 111 A14 14 0 0 1 76 111 L76 107 Q62 100 48 109 Z" fill="#2a2320"/><g><path d="M96 232 L104 176 L112 232" fill="none" stroke="#0f1524" stroke-width="3"/><rect x="92" y="160" width="26" height="18" rx="3" fill="#0f1524"/><circle cx="105" cy="169" r="5" fill="#3d5a99"/><rect x="118" y="164" width="7" height="10" fill="#0f1524"/><path d="M72 156 Q86 160 92 166" fill="none" stroke="#3d5a99" stroke-width="7" stroke-linecap="round"/></g></g></g></g><g class="who" data-k="data" tabindex="0" role="button" aria-label="데이터 담당 전력분석원 눌러 보기" style="--i:1"><g class="lift"><g class="pc"><path d="M150 168 L150 132 Q150 118 164 118 L176 118 Q190 118 190 132 L190 168 Z" fill="#ff5a3c"/><circle cx="170" cy="102" r="14" fill="#e9b892"/><path d="M156 101 A14 14 0 0 1 184 101 L184 97 Q170 90 156 99 Z" fill="#4a3426"/><g><path d="M150 176 L190 176 L186 150 L154 150 Z" fill="#3a4256"/><path d="M157 154 L183 154 L186 172 L154 172 Z" fill="#c9d3e6"/><rect x="160" y="162" width="5" height="8" fill="#3d5a99"/><rect x="168" y="158" width="5" height="12" fill="#3d5a99"/><rect x="176" y="155" width="5" height="15" fill="#ff5a3c"/></g></g></g></g><g class="who" data-k="rnd" tabindex="0" role="button" aria-label="데이터 분석가 눌러 보기" style="--i:2"><g class="lift"><g class="pc"><path d="M240 168 L240 132 Q240 118 254 118 L266 118 Q280 118 280 132 L280 168 Z" fill="#f4b740"/><circle cx="260" cy="102" r="14" fill="#d9a27c"/><path d="M246 101 A14 14 0 0 1 274 101 L274 97 Q260 90 246 99 Z" fill="#1b1b1b"/><g><rect x="232" y="132" width="52" height="38" rx="3" fill="#0f1524"/><rect x="236" y="136" width="44" height="30" fill="#1d2740"/><rect x="240" y="141" width="18" height="3" fill="#f4b740"/><rect x="244" y="147" width="26" height="3" fill="#8fc27a"/><rect x="244" y="153" width="20" height="3" fill="#ff5a3c"/><rect x="240" y="159" width="12" height="3" fill="#f4b740"/><rect x="254" y="170" width="8" height="6" fill="#0f1524"/></g></g></g></g><g class="who" data-k="road" tabindex="0" role="button" aria-label="원정 전력분석원 눌러 보기" style="--i:3"><g class="lift"><g class="pc"><rect x="341" y="192" width="9" height="40" rx="3" fill="#3a4256"/><rect x="354" y="192" width="9" height="40" rx="3" fill="#3a4256"/><path d="M332 194 L332 142 Q332 128 346 128 L358 128 Q372 128 372 142 L372 194 Z" fill="#0f1524"/><circle cx="352" cy="112" r="14" fill="#e9b892"/><path d="M338 111 A14 14 0 0 1 366 111 L366 107 Q352 100 338 109 Z" fill="#5a3b28"/><g><rect x="318" y="196" width="22" height="30" rx="4" fill="#9c7146"/><path d="M322 196 Q329 186 336 196" fill="none" stroke="#6e5236" stroke-width="3"/><path d="M364 150 Q374 140 372 128" fill="none" stroke="#0f1524" stroke-width="7" stroke-linecap="round"/><circle cx="372" cy="122" r="9" fill="#f4b740"/><circle cx="372" cy="122" r="6" fill="#fff"/><rect x="370" y="110" width="4" height="4" fill="#0f1524"/><path d="M372 122 L372 118" stroke="#0f1524" stroke-width="1.6"/></g></g></g></g></svg>
+
+        <div class="lab-bubble" hidden></div>
+      </div>
+      <div class="lab-note" aria-live="polite">
+        <p class="lab-who">누구부터 만나 볼까요?</p>
+        <p class="lab-text">그림 속 네 사람은 모두 같은 팀의 승리를 위해 일하지만, 맡은 일이 다릅니다. 사람을 누르면 말풍선과 함께 하는 일이 나옵니다.</p>
+      </div>
+      <figcaption>말풍선 속 말은 이해를 돕기 위해 지어낸 것입니다. 아래 설명은 kt 위즈 전력분석실 취재(경기일보, 2016.1.7)와 롯데 자이언츠 R&amp;D팀 인터뷰(스포츠경향, 2021.2.4), 롯데 자이언츠 데이터 분석가 채용 공고(FanGraphs, 2021.10.29)를 바탕으로 썼습니다.</figcaption>
+    </figure>
+
+    <p>2016년 kt 위즈 전력분석실을 하루 체험한 기자에 따르면, 비시즌에는 오전 9시에서 오후 6시까지 회사원처럼 일하지만 시즌 중에는 밤을 새워 보고서와 영상을 만든다고 합니다. 한 전력분석원은 자신들이 하는 일을 이렇게 설명했습니다. <strong>“예전에는 정답을 주는 역할이었다면, 지금은 선수들이 공부할 수 있는 문제지를 준다.”</strong> 분석관이 답을 정해 주는 것이 아니라, 선수가 스스로 생각할 재료를 건넨다는 뜻입니다.</p>
+    <p>선수들도 이 재료를 적극적으로 씁니다. 키움 히어로즈의 이정후 선수는 2020년 인터뷰에서 “부진할 때마다 전력분석실을 찾는다”고 말했습니다. 타구 속도와 방향, 타격 자세까지 물어본다고 했습니다.</p>
+
+    <h2>두 갈래의 일: 오늘 경기와 쌓인 숫자</h2>
+    <p>분석실의 일은 크게 두 갈래로 나눌 수 있습니다. 하나는 <strong>다음 경기와 상대 팀</strong>을 보는 일이고, 다른 하나는 장비가 모은 <strong>많은 숫자를 정리하고 해석</strong>하는 일입니다. 앞의 일을 하는 사람을 흔히 <strong>전력분석원(전력분석관)</strong>, 뒤의 일을 하는 사람을 <strong>데이터 분석가</strong>라고 부릅니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">무엇을 보고, 누구에게 건넬까</span></div>
+      <div class="two">
+        <div>
+          <svg viewBox="0 0 160 90" aria-hidden="true"><circle cx="80" cy="45" r="34" fill="#fff" stroke="var(--ink)" stroke-width="3"/><circle cx="80" cy="45" r="22" fill="none" stroke="var(--brand)" stroke-width="3"/><circle cx="80" cy="45" r="9" fill="var(--brand)"/><path d="M118 10 L88 40" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><path d="M118 10 l-2 12 l12 -2 z" fill="var(--ink)"/></svg>
+          <b>전력분석원</b>
+          <span><em>무엇을:</em> 오늘 만날 상대 투수, 다음 주 만날 팀</span>
+          <span><em>어떻게:</em> 경기 영상, 스톱워치, 기록 프로그램</span>
+          <span><em>누구에게:</em> 경기 전 미팅에서 감독·코치·선수에게</span>
+        </div>
+        <div class="b">
+          <svg viewBox="0 0 160 90" aria-hidden="true"><g fill="#3d5a99"><rect x="28" y="54" width="14" height="26"/><rect x="48" y="42" width="14" height="38"/><rect x="68" y="30" width="14" height="50"/></g><rect x="88" y="16" width="14" height="64" fill="var(--brand)"/><line x1="20" y1="81" x2="112" y2="81" stroke="var(--ink)" stroke-width="3"/><text x="118" y="34" style="font-size:16px;font-weight:900;fill:var(--ink)">{ }</text><text x="118" y="60" style="font-size:12px;font-weight:800;fill:var(--ink-soft)">SQL</text></svg>
+          <b>데이터 분석가</b>
+          <span><em>무엇을:</em> 측정 장비가 모은 공·타구·몸의 숫자</span>
+          <span><em>어떻게:</em> R·파이썬·SQL 같은 프로그래밍</span>
+          <span><em>누구에게:</em> 훈련·선수 평가·팀 운영을 정하는 사람에게</span>
+        </div>
+      </div>
+      <figcaption>실제로는 두 일이 겹치기도 하고, 구단마다 부서를 부르는 이름도 다릅니다. 롯데 자이언츠는 2019년 10월 기존 데이터팀을 바꿔 R&amp;D(연구개발)팀을 만들었습니다(스포츠경향, 2021.2.4).</figcaption>
+    </figure>
+
+    <h2>분석실의 도구 상자</h2>
+    <p>분석관이 쓰는 도구는 생각보다 소박한 것부터 첨단 장비까지 다양합니다. 2016년 kt 위즈 전력분석실의 가방에는 카메라, 스톱워치, 노트북, 그리고 배팅 연습 때 던져 줄 야구공이 들어 있었습니다. 지금은 여기에 공과 선수를 자동으로 따라가며 재는 장비가 더해졌습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">분석관의 도구 여섯 가지</span></div>
+      <div class="tools">
+        <div><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="22" y="20" width="56" height="36" rx="6" fill="var(--ink)"/><circle cx="50" cy="38" r="12" fill="#fff"/><circle cx="50" cy="38" r="6" fill="#3d5a99"/><path d="M78 30 L100 20 L100 56 L78 46 Z" fill="var(--ink)"/><circle cx="32" cy="16" r="5" fill="var(--brand)"/></svg><b>비디오 카메라</b><span>모든 경기를 녹화하고 미팅에서 볼 장면을 잘라 냅니다.</span></div>
+        <div><svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="60" cy="40" r="24" fill="#f4b740"/><circle cx="60" cy="40" r="17" fill="#fff"/><rect x="55" y="8" width="10" height="8" fill="var(--ink)"/><path d="M60 40 V28 M60 40 L69 45" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg><b>스톱워치</b><span>투수가 공을 던지는 동작에 걸리는 시간을 잽니다.</span></div>
+        <div><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M30 50 L90 50 L84 14 L36 14 Z" fill="#3a4256"/><path d="M40 18 L80 18 L84 46 L36 46 Z" fill="#c9d3e6"/><rect x="22" y="50" width="76" height="6" rx="3" fill="var(--ink)"/><rect x="46" y="32" width="6" height="10" fill="#3d5a99"/><rect x="56" y="26" width="6" height="16" fill="#3d5a99"/><rect x="66" y="22" width="6" height="20" fill="var(--brand)"/></svg><b>노트북과 기록 프로그램</b><span>기록을 넣으면 투수 분석표가 자동으로 나옵니다.</span></div>
+        <div><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="40" y="12" width="40" height="30" rx="4" fill="var(--ink)"/><rect x="46" y="18" width="28" height="18" fill="#3d5a99"/><rect x="56" y="42" width="8" height="18" fill="var(--ink)"/><path d="M86 22 q8 5 0 10 M92 17 q14 10 0 20" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round"/><circle cx="106" cy="27" r="4" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/></svg><b>트랙맨(레이더)</b><span>전파를 쏘아 공의 속도와 타구의 속도·각도를 잽니다.</span></div>
+        <div><svg viewBox="0 0 120 70" aria-hidden="true"><g fill="var(--ink)"><rect x="12" y="12" width="20" height="13" rx="2"/><rect x="88" y="12" width="20" height="13" rx="2"/><rect x="50" y="48" width="20" height="13" rx="2"/></g><g stroke="var(--brand)" stroke-width="1.6" stroke-dasharray="3 3"><line x1="32" y1="20" x2="60" y2="34"/><line x1="88" y1="20" x2="60" y2="34"/><line x1="60" y1="48" x2="60" y2="38"/></g><circle cx="60" cy="34" r="5" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/></svg><b>호크아이(카메라)</b><span>여러 대의 카메라로 공과 선수의 움직임을 따라갑니다.</span></div>
+        <div><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="14" y="8" width="92" height="56" rx="5" fill="#1d2740"/><rect x="22" y="18" width="30" height="5" fill="#f4b740"/><rect x="30" y="29" width="46" height="5" fill="#8fc27a"/><rect x="30" y="40" width="36" height="5" fill="var(--brand)"/><rect x="22" y="51" width="20" height="5" fill="#f4b740"/></svg><b>R · 파이썬 · SQL</b><span>많은 숫자를 모으고 계산하는 프로그래밍 언어입니다.</span></div>
+      </div>
+      <figcaption>앞의 세 가지는 kt 위즈 전력분석실(경기일보, 2016.1.7), 트랙맨과 호크아이는 OSEN(2022.2.4), 프로그래밍 언어는 롯데 자이언츠 채용 공고(FanGraphs, 2021.10.29)를 바탕으로 했습니다. 트랙맨으로 선수에게 맞는 배트를 만드는 이야기는 <a href="../18_맞춤형베트제작/index.html">18번 글</a>, 공을 추적하는 로봇 심판 이야기는 <a href="../27_VAR과심판의권위/index.html">27번 글</a>에 있습니다.</figcaption>
+    </figure>
+
+    <h2>전력분석관 체험: 상대 투수를 읽어라</h2>
+    <p>이제 여러분이 전력분석관이 되어 볼 차례입니다. 오늘 상대 팀 선발은 가상의 투수 K입니다. 지난 경기들의 기록을 정리한 그래프를 보고, 경기 전 미팅에서 타자들에게 무엇을 말해 줄지 골라 보세요.</p>
+
+    <figure class="infog mission" id="mission">
+      <div class="ig-head"><span class="ig-title">미션: 투수 K의 기록표로 작전 세우기</span><button type="button" class="ig-replay ms-reset">처음부터 ↻</button></div>
+      <div class="ms-step" data-step="1">
+        <p class="ms-q"><span class="ms-no">1</span> 투수 K가 타자에게 던진 <b>첫 번째 공(초구)</b> 100개</p>
+        <div class="bars">
+          <div class="bar-row"><span>직구</span><div class="bar best" style="--w:64%;--t:0s"><i></i><em>64개</em></div></div>
+          <div class="bar-row"><span>슬라이더</span><div class="bar" style="--w:22%;--t:.15s"><i></i><em>22개</em></div></div>
+          <div class="bar-row"><span>체인지업</span><div class="bar" style="--w:14%;--t:.3s"><i></i><em>14개</em></div></div>
+        </div>
+        <p class="ms-ask">초구에 타자들에게 무엇을 노리라고 할까요?</p>
+        <div class="seg" role="group" aria-label="초구 작전 고르기">
+          <button type="button" data-a="fast" aria-pressed="false">직구를 노려라</button>
+          <button type="button" data-a="slider" aria-pressed="false">슬라이더를 노려라</button>
+          <button type="button" data-a="change" aria-pressed="false">체인지업을 노려라</button>
+        </div>
+        <div class="ms-say" aria-live="polite"></div>
+      </div>
+
+      <div class="ms-step" data-step="2" hidden>
+        <p class="ms-q"><span class="ms-no">2</span> 스트라이크가 두 개가 된 뒤(<b>투 스트라이크</b>) 던진 공 100개</p>
+        <div class="bars">
+          <div class="bar-row"><span>직구</span><div class="bar" style="--w:28%;--t:0s"><i></i><em>28개</em></div></div>
+          <div class="bar-row"><span>슬라이더</span><div class="bar best" style="--w:52%;--t:.15s"><i></i><em>52개</em></div></div>
+          <div class="bar-row"><span>체인지업</span><div class="bar" style="--w:20%;--t:.3s"><i></i><em>20개</em></div></div>
+        </div>
+        <div class="zone-wrap">
+          <svg viewBox="0 0 220 178" class="zone" role="img" aria-label="투 스트라이크 뒤 슬라이더 52개가 들어온 곳. 스트라이크 존 안은 15개, 존 아래와 바깥으로 빠진 공은 37개">
+            <rect x="40" y="16" width="96" height="114" class="zbox"/>
+            <line x1="72" y1="16" x2="72" y2="130" class="zl"/><line x1="104" y1="16" x2="104" y2="130" class="zl"/>
+            <line x1="40" y1="54" x2="136" y2="54" class="zl"/><line x1="40" y1="92" x2="136" y2="92" class="zl"/>
+            <g id="zdots"></g>
+            <path d="M74 166 h28 v4 l-14 7 l-14 -7 z" class="plate"/>
+            <text x="160" y="40" class="ts">존 안</text><text x="160" y="56" class="tb">15개</text>
+            <text x="160" y="118" class="ts">아래·바깥</text><text x="160" y="134" class="tbrand">37개</text>
+          </svg>
+          <p class="zone-cap">투 스트라이크 뒤 슬라이더 52개가 들어온 곳(포수 쪽에서 본 모습)</p>
+        </div>
+        <p class="ms-ask">투 스트라이크 뒤에는 타자들에게 뭐라고 할까요?</p>
+        <div class="seg" role="group" aria-label="투 스트라이크 작전 고르기">
+          <button type="button" data-a="chase" aria-pressed="false">슬라이더를 노려 쳐라</button>
+          <button type="button" data-a="lay" aria-pressed="false">낮게 빠지는 슬라이더는 참아라</button>
+          <button type="button" data-a="wait" aria-pressed="false">직구만 기다려라</button>
+        </div>
+        <div class="ms-say" aria-live="polite"></div>
+      </div>
+
+      <div class="ms-report" hidden>
+        <span class="r-title">📋 오늘의 전력분석 보고서</span>
+        <ol></ol>
+        <p class="r-note">상대 팀에도 전력분석관이 있습니다. 우리가 이 기록을 보는 것을 알면 투수 K는 오늘 공 배합을 바꿀 수도 있습니다. 그래서 분석관은 ‘정답’이 아니라 ‘공부할 문제지’를 건넵니다.</p>
+      </div>
+      <figcaption>설명을 위해 만든 가상의 기록입니다. 실제 전력분석원도 상대 선발 투수의 구속, 구종 비율, 최근 상태를 정리해 선수단에 나눠 줍니다(경기일보, 2016.1.7).</figcaption>
+    </figure>
+
+    <h2>야구장 밖의 분석 자리</h2>
+    <p>분석관은 야구에만 있는 것이 아닙니다. 2002년 한·일 월드컵에서 4강에 오른 한국 축구 대표팀에는 <strong>비디오 분석관</strong> 아프신 고트비가 있었습니다. 그는 1998년 프랑스 월드컵 때 미국 대표팀에서 같은 일을 했던 사람입니다. 상대 팀 자료를 꼼꼼히 모아 강점과 약점을 짚어 주었고, 평가전에서는 전반전이 끝나자마자 우리 팀의 문제점을 지적했습니다(서울신문, 2002.7.5).</p>
+    <p>경기 기록을 남기는 <strong>기록원</strong>도 숫자를 다루는 직업입니다. 프로배구 경기에는 기록원 7명이 배치되어 선수의 동작을 부르는 사람, 그것을 컴퓨터에 입력하는 사람 등으로 일을 나눕니다. 코트 옆 광고판 뒤에서 헤드셋을 쓰고 노트북 앞에 앉아, 틀린 기록이 나가지 않도록 영상을 계속 돌려 봅니다. 한 기록원은 “선수들 개개인의 연봉 협상에 우리의 콜이 들어간다”고 말했습니다(데일리안, 2024.11.26). 기록이 곧 선수의 몸값이 되는 셈입니다.</p>
+
+    <h2>어떤 길로 그 자리에 갈까</h2>
+    <p>분석관이 되는 길은 하나가 아닙니다. 크게 두 갈래가 있습니다. 2016년 kt 위즈 전력분석원들은 <strong>모두 선수 출신</strong>이었습니다. 직접 경기를 뛰어 본 경험으로 상대를 읽은 것입니다. 반면 2021년 롯데 자이언츠 R&amp;D팀에서 일하던 박주현 씨는 선수가 아니라 <strong>야구를 좋아하던 팬</strong>이었습니다. 대학에서는 공학을 전공하면서 스포츠산업을 함께 공부했고, 야구 칼럼과 영상을 만드는 모임에서 활동하며 데이터에 빠졌습니다. 그리고 구단이 낸 채용 공고에 지원해 합격했습니다.</p>
+
+    <figure class="infog road">
+      <div class="ig-head"><span class="ig-title">분석실로 가는 두 갈래 길</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 410" role="img" aria-label="두 갈래 길. 왼쪽은 선수로 뛰고 선수 생활을 마친 뒤 전력분석원이 되는 길, 오른쪽은 수학·통계·정보를 공부하고 대학에서 통계·데이터·컴퓨터·스포츠과학 등을 전공한 뒤 직접 분석한 작업물을 모으는 길. 두 길은 구단 채용에서 만나 구단 분석팀이나 데이터 회사로 이어진다">
+        <path class="rt draw" pathLength="1" d="M100 70 V150 Q100 250 200 280"/>
+        <path class="rt draw" pathLength="1" d="M300 60 V200 Q300 250 200 280"/>
+        <path class="rt draw d2" pathLength="1" d="M200 300 V350"/>
+        <g class="after" style="--t:.2s"><rect x="40" y="30" width="120" height="44" rx="22" class="st a"/><text x="100" y="57" text-anchor="middle" class="tb">선수로 뛰기</text></g>
+        <g class="after" style="--t:.9s"><rect x="30" y="128" width="140" height="56" rx="10" class="st"/><text x="100" y="152" text-anchor="middle" class="tb">경기를 보는 눈</text><text x="100" y="170" text-anchor="middle" class="ts">선수 생활을 마친 뒤</text></g>
+        <g class="after" style="--t:.2s"><rect x="230" y="22" width="140" height="50" rx="25" class="st b"/><text x="300" y="44" text-anchor="middle" class="tb">수학·통계·정보</text><text x="300" y="61" text-anchor="middle" class="ts">고등학교 과목</text></g>
+        <g class="after" style="--t:.8s"><rect x="222" y="92" width="156" height="62" rx="10" class="st"/><text x="300" y="116" text-anchor="middle" class="tb">대학 전공</text><text x="300" y="134" text-anchor="middle" class="ts">통계·데이터·컴퓨터</text><text x="300" y="148" text-anchor="middle" class="ts">스포츠과학 등</text></g>
+        <g class="after" style="--t:1.4s"><rect x="222" y="170" width="156" height="58" rx="10" class="st"/><text x="300" y="194" text-anchor="middle" class="tb">작업물 모으기</text><text x="300" y="212" text-anchor="middle" class="ts">직접 분석한 글·코드</text></g>
+        <g class="after" style="--t:2.3s"><rect x="120" y="262" width="160" height="40" rx="20" class="st c"/><text x="200" y="287" text-anchor="middle" class="tw">구단 채용에 지원</text></g>
+        <g class="after" style="--t:3.2s"><rect x="70" y="344" width="260" height="58" rx="10" class="st d"/><text x="200" y="368" text-anchor="middle" class="tb">구단 전력분석팀 · R&amp;D팀</text><text x="200" y="388" text-anchor="middle" class="ts">연맹·협회, 스포츠 데이터 회사</text></g>
+      </svg>
+      <figcaption>kt 위즈 전력분석원(경기일보, 2016.1.7)과 롯데 자이언츠 R&amp;D팀 박주현 씨(스포츠경향, 2021.2.4)의 사례를 바탕으로 단순하게 그렸습니다. 선수 출신이 데이터를 공부하기도 하고, 데이터 전공자가 현장 경험을 쌓기도 해서 두 길은 서로 섞입니다.</figcaption>
+    </figure>
+
+    <p>롯데 자이언츠가 2021년 미국 야구 분석 사이트에 낸 데이터 분석가 채용 공고를 보면, 구단이 무엇을 원하는지 알 수 있습니다. 공고는 <strong>R이나 파이썬, 그리고 SQL</strong>을 쓸 줄 알고, 세이버메트릭스를 이해하며, 날것의 숫자를 쓸모 있는 정보로 바꿔 본 경험이 있는 사람을 찾았습니다. 전공은 정해 두지 않았고, 지원할 때 <strong>직접 분석한 작업물</strong>을 함께 내라고 했습니다. 졸업장보다 “무엇을 분석해 봤는가”를 본 것입니다.</p>
+
+    <h2>관련 학과와 자격증</h2>
+    <p>그렇다면 어떤 공부가 도움이 될까요? 아래는 데이터 분석가와 전력분석관으로 가는 길에 자주 등장하는 학과와 자격증입니다. 다만 박주현 씨의 말처럼 이 일에는 <strong>꼭 따야 하는 자격증도, 정해진 직함도 없습니다.</strong></p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">이런 공부가 도움이 돼요</span></div>
+      <div class="majors">
+        <div><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M6 38 Q18 38 22 22 Q30 2 38 22 Q42 38 54 38" fill="none" stroke="#3d5a99" stroke-width="4"/><line x1="4" y1="40" x2="56" y2="40" stroke="var(--ink)" stroke-width="2"/></svg><b>통계학</b><span>숫자에서 우연과 실력을 가려내는 법</span></div>
+        <div><svg viewBox="0 0 60 44" aria-hidden="true"><rect x="8" y="6" width="44" height="30" rx="3" fill="#1d2740"/><rect x="13" y="12" width="16" height="3" fill="#f4b740"/><rect x="17" y="19" width="24" height="3" fill="#8fc27a"/><rect x="17" y="26" width="18" height="3" fill="var(--brand)"/><rect x="24" y="36" width="12" height="4" fill="var(--ink)"/></svg><b>데이터사이언스·컴퓨터공학</b><span>많은 숫자를 다루는 프로그래밍</span></div>
+        <div><svg viewBox="0 0 60 44" aria-hidden="true"><circle cx="30" cy="9" r="6" fill="var(--ink)"/><path d="M30 15 v14 M30 20 l-12 8 M30 20 l13 -6 M30 29 l-8 12 M30 29 l8 12" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="18" cy="28" r="3" fill="var(--brand)"/><circle cx="43" cy="14" r="3" fill="var(--brand)"/><circle cx="22" cy="41" r="3" fill="var(--brand)"/></svg><b>체육학·스포츠과학</b><span>몸의 움직임과 훈련을 이해하는 눈</span></div>
+        <div><svg viewBox="0 0 60 44" aria-hidden="true"><rect x="10" y="10" width="40" height="28" rx="3" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M10 18 h40" stroke="var(--ink)" stroke-width="2"/><rect x="16" y="24" width="10" height="9" fill="#f4b740"/><rect x="30" y="24" width="14" height="4" fill="#3d5a99"/><rect x="30" y="30" width="10" height="3" fill="#3d5a99"/><rect x="24" y="4" width="12" height="6" rx="2" fill="var(--ink)"/></svg><b>스포츠산업·경영, 산업공학</b><span>숫자로 팀 운영을 결정하는 법</span></div>
+      </div>
+      <div class="certs">
+        <div><b>데이터분석 준전문가(ADsP)</b><span>한국데이터산업진흥원의 국가공인 자격. 응시 자격 제한이 없어 고등학생도 도전할 수 있습니다.</span></div>
+        <div><b>SQL 개발자(SQLD)</b><span>같은 기관의 국가공인 자격. 데이터베이스에서 원하는 숫자를 꺼내는 언어 SQL을 다룹니다.</span></div>
+        <div><b>빅데이터분석기사</b><span>2020년 12월 첫 시험을 치른 국가기술자격. 관련 학과 대학 졸업(예정) 같은 응시 자격이 필요합니다.</span></div>
+        <div><b>KBO 기록강습회 수료증</b><span>KBO가 여는 공식 기록 강의. 마지막 날 기록지 작성 시험을 잘 본 사람에게 수료증을 줍니다.</span></div>
+      </div>
+      <figcaption>학과 이름은 대학마다 다릅니다. 롯데 자이언츠 공고(2021)는 전공을 정해 두지 않고 데이터사이언스·컴퓨터공학 등 계산을 다루는 분야의 경험을 보았습니다. 자격증 정보는 삼육대학교 자격검정 안내(2019), 이투데이(2019.6.4)와 청년의회 보도(2020.11), 스포츠경향(2025.1.21)을 참고했습니다. 시험 일정과 응시 자격은 해마다 바뀔 수 있으니 시행 기관에서 확인하세요.</figcaption>
+    </figure>
+
+    <h2>고등학생이 지금 해 볼 수 있는 일</h2>
+    <p>분석관이 되기 위해 꼭 대학까지 기다릴 필요는 없습니다. 2025년 1월 서울에서 열린 KBO 기록강습회는 신청 시작 36초 만에 200명이 모두 찼고, 처음으로 여성 수강생이 남성보다 많았습니다(스포츠경향, 2025.1.21). 숫자로 경기를 읽고 싶은 사람이 그만큼 많다는 뜻입니다. 지금 당장 해 볼 수 있는 일도 있습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">오늘부터 할 수 있는 분석관 연습</span></div>
+      <div class="todo">
+        <div><i>1</i><div><b>체육 시간 기록원 되기</b><span>플로어볼이나 축구 경기에서 슛 위치와 결과를 적어 봅니다. 기록하는 법은 <a href="../30_머니볼과스포츠데이터/index.html">30번 글의 ‘우리 반 슛 지도’</a>에 있습니다.</span></div></div>
+        <div><i>2</i><div><b>질문 하나를 숫자로 풀어 보기</b><span>“우리 팀은 왜 7회에 자주 질까?” 같은 질문을 정하고, 프로 리그 홈페이지의 공개 기록에서 답을 찾아봅니다.</span></div></div>
+        <div><i>3</i><div><b>분석한 것을 글로 남기기</b><span>찾은 것을 그래프 한 장과 짧은 글로 정리해 모아 둡니다. 구단이 지원서와 함께 보고 싶어 한 ‘작업물’이 바로 이것입니다.</span></div></div>
+        <div><i>4</i><div><b>엑셀부터 시작하기</b><span>표 계산 프로그램으로 평균과 비율을 구해 보고, 익숙해지면 파이썬 같은 언어에 도전합니다.</span></div></div>
+      </div>
+    </figure>
+
+    <h2>숫자 너머를 보는 사람</h2>
+    <p>분석관의 일은 숫자를 계산하는 데서 끝나지 않습니다. kt 위즈의 한 전력분석원은 힘든 밤샘 끝에 감독과 선수들이 “수고했다, 고맙다”고 한마디 건넬 때 큰 힘을 얻는다고 했습니다. 좋은 분석관은 숫자를 선수가 알아들을 수 있는 말로 바꾸고, 선수의 감각과 데이터 사이에 다리를 놓는 사람입니다. 숫자를 좋아하는 사람뿐 아니라 경기를 좋아하고 사람과 이야기하기를 좋아하는 사람에게도 어울리는 직업입니다.</p>
+
+    <h2>토론해 보기</h2>
+    <ol class="qlist">
+      <li>선수 출신 전력분석관과 데이터 전공 분석가는 각각 어떤 강점이 있을까요? 여러분이 구단 단장이라면 누구를 먼저 뽑을까요?</li>
+      <li>분석관이 ‘정답’ 대신 ‘공부할 문제지’를 준다는 말은 무슨 뜻일까요? 왜 정답을 주면 안 될까요?</li>
+      <li>기록원의 기록이 선수의 연봉 협상에 쓰입니다. 숫자로 선수를 평가할 때 생길 수 있는 좋은 점과 문제점은 무엇일까요?</li>
+    </ol>
+
+    <div class="summary3">
+      <span class="s-title">📌 3줄 요약</span>
+      <ol>
+        <li>프로구단 분석실에는 영상 담당, 데이터 담당 전력분석원, 원정 전력분석원, 장비가 모은 숫자를 다루는 데이터 분석가 같은 사람들이 일한다.</li>
+        <li>전력분석원은 다음 경기와 상대 팀을, 데이터 분석가는 많이 쌓인 숫자를 보며 선수에게 정답이 아닌 ‘공부할 문제지’를 건넨다.</li>
+        <li>선수 출신으로 가는 길과 통계·데이터를 공부해 가는 길이 있고, 꼭 필요한 자격증은 없지만 직접 분석한 작업물이 중요하다.</li>
+      </ol>
+    </div>
+
+    <blockquote class="fact"><span class="q">생각해보기 ▸</span> 우리 반 다음 체육 시간 경기의 ‘전력분석관’이 되어 봅시다. 지난 경기 기록에서 상대 모둠이 자주 쓰는 공격 방향을 하나 찾고, 우리 모둠에게 줄 ‘한 줄 보고서’를 써서 경기 전에 발표해 봅시다.</blockquote>
+
+    <p class="refs"><b>참고한 자료</b> · Wikipedia, Paul DePodesta · 경기일보, kt wiz 전력분석실 하루 체험(2016.1.7) · 스포츠경향, 롯데 R&amp;D팀 박주현 인터뷰(2021.2.4) · FanGraphs, Job Posting: Lotte Giants (KBO) Data Analyst(2021.10.29) · 스포츠경향, 이정후와 키움 전력분석팀(2020.6.10) · OSEN, ‘한국형 빌리빈’을 잘 택해야 한다(2022.2.4) · 서울신문, ‘치밀한 분석’ 이변 낳았다(2002.7.5) · 데일리안, 김안나 배구 기록원 인터뷰(2024.11.26) · 스포츠경향, 2025 KBO 기록강습회(2025.1.21) · 이투데이, 빅데이터분석기사 등 5개 국가자격 신설(2019.6.4) · 청년의회, 빅데이터 분석기사 첫 시행(2020.11) · IT위키, 빅데이터분석기사 응시자격 · 삼육대학교, 2019년 국가공인 데이터 자격검정 시행 안내 · 윈스펙, ADsP와 빅데이터분석기사 비교</p>
+  </div>
+</article>
+
+<div class="source">
+  <div class="box">
+    <span>새로 쓴 글 ·</span> <b>스포츠 도슨트</b>
+    <span>· 작성 <b>2026년 12월</b></span>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" href="../31_승부조작과스포츠도박/index.html"><span class="lbl">◂ 이전 주제</span><br><span class="ttl">결과가 정해진 경기, 승부조작과 불법 스포츠 도박</span></a>
+</nav>
+
+<footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
+
+<script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.3 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay:not(.ms-reset)');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+
+/* 그림 1: 분석실 사람들 */
+(function () {
+  var fig = document.getElementById('lab');
+  if (!fig) return;
+  var P = {
+    video: { c: '#3d5a99', name: '영상 담당 전력분석원', say: '어제 경기 장면, 미팅 전까지 잘라 둘게요!',
+      txt: '모든 경기를 녹화하고, 선수단 미팅에서 함께 볼 장면을 뽑아 편집합니다. 노트북을 큰 TV에 연결해 모두가 같은 장면을 보며 이야기합니다.' },
+    data: { c: '#ff5a3c', name: '데이터 담당 전력분석원', say: '오늘 상대 선발은 초구에 직구가 많아요.',
+      txt: '상대 선발 투수의 공 빠르기, 던지는 공의 종류와 비율, 최근 상태를 모아 선수단에 나눠 줍니다. 경기 중에도 정보를 모으고, 기록을 프로그램에 넣어 투수 분석표를 만듭니다.' },
+    rnd: { c: '#f4b740', name: '데이터 분석가 (R&D팀)', say: '트랙맨 숫자, 코치님이 보기 쉽게 바꿔 드릴게요.',
+      txt: '트랙맨 같은 측정 장비가 모은 숫자를 감독·코치·단장이 원하는 모양으로 정리하고 해석합니다. 롯데 자이언츠 공고는 이 일에 R이나 파이썬, SQL을 쓸 줄 아는 사람을 찾았습니다.' },
+    road: { c: '#0f1524', name: '원정 전력분석원', say: '다음 주에 만날 팀, 제가 먼저 보고 왔어요.',
+      txt: '다음에 만날 팀의 경기를 미리 보러 다닙니다. 투수가 공을 던지는 동작에 걸리는 시간을 스톱워치로 재고, 경기가 끝나면 수십 쪽짜리 보고서를 씁니다. 밤을 새울 때도 있습니다.' }
+  };
+  var stage = fig.querySelector('.lab-stage');
+  var bub = fig.querySelector('.lab-bubble');
+  var who = fig.querySelector('.lab-who');
+  var txt = fig.querySelector('.lab-text');
+  var cnt = fig.querySelector('.lab-count');
+  var seen = {};
+  var figs = fig.querySelectorAll('.who');
+  function place(g) {
+    var sr = stage.getBoundingClientRect();
+    var r = g.querySelector('.lift').getBoundingClientRect();
+    bub.hidden = false;
+    var bw = bub.offsetWidth, bh = bub.offsetHeight;
+    var cx = r.left + r.width / 2 - sr.left;
+    var left = Math.max(4, Math.min(sr.width - bw - 4, cx - bw / 2));
+    var top = Math.max(-bh + 18, r.top - sr.top - bh - 10);
+    bub.style.left = left + 'px';
+    bub.style.top = top + 'px';
+    bub.style.setProperty('--tx', Math.max(16, Math.min(bw - 16, cx - left)) + 'px');
+  }
+  function pick(g) {
+    var k = g.getAttribute('data-k'), p = P[k];
+    figs.forEach(function (x) { x.classList.toggle('up', x === g); x.setAttribute('aria-pressed', x === g ? 'true' : 'false'); });
+    fig.classList.add('sel', 'used');
+    g.classList.add('seen'); seen[k] = 1;
+    cnt.textContent = Object.keys(seen).length + ' / 4';
+    bub.textContent = '“' + p.say + '”';
+    bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
+    place(g);
+    who.innerHTML = '<i style="background:' + p.c + '"></i>' + p.name;
+    txt.textContent = p.txt;
+  }
+  figs.forEach(function (g) {
+    g.addEventListener('click', function () { pick(g); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g); } });
+  });
+  window.addEventListener('resize', function () { var u = fig.querySelector('.who.up'); if (u) place(u); });
+})();
+
+/* 그림 4: 전력분석관 미션 */
+(function () {
+  var fig = document.getElementById('mission');
+  if (!fig) return;
+  var face = '<svg viewBox="0 0 46 54" aria-hidden="true"><path d="M6 54 V40 Q6 30 18 30 H28 Q40 30 40 40 V54 Z" fill="#ff5a3c"/><circle cx="23" cy="18" r="12" fill="#e9b892"/><path d="M11 17 A12 12 0 0 1 35 17 L35 13 Q23 4 11 14 Z" fill="#4a3426"/><path d="M10 17 A13 13 0 0 1 36 17" fill="none" stroke="#0f1524" stroke-width="3"/><rect x="7" y="14" width="5" height="9" rx="2" fill="#0f1524"/><rect x="34" y="14" width="5" height="9" rx="2" fill="#0f1524"/></svg>';
+  var A = {
+    fast: { ok: true, say: '좋아요! 초구 100개 중 <b>64개가 직구</b>였어요. 10개 중 6개꼴이니, 첫 공은 직구 타이밍에 맞춰 준비하라고 알려 줍시다.', rep: '초구는 직구가 많다(64%). 직구 타이밍에 맞춰 준비할 것.' },
+    slider: { ok: false, say: '슬라이더는 초구 100개 중 22개뿐이에요. 슬라이더를 기다리다 <b>직구(64개)</b>가 오면 늦기 쉬워요. 다른 답도 눌러 보세요.', rep: '초구 슬라이더를 노림(22%). 직구가 오면 늦을 수 있음.' },
+    change: { ok: false, say: '체인지업은 100개 중 14개로 가장 적어요. 기록에서 가장 많은 공, <b>직구(64개)</b>를 다시 보세요.', rep: '초구 체인지업을 노림(14%). 가장 드문 공이라 위험함.' },
+    chase: { ok: false, say: '슬라이더가 52개로 가장 많지만, 그중 <b>37개는 존 밖으로</b> 빠졌어요. 쫓아가 치면 헛스윙하기 쉬워요.', rep: '투 스트라이크 뒤 슬라이더를 쫓아 침. 37개가 존 밖이라 헛스윙 위험.' },
+    lay: { ok: true, say: '정확해요! 슬라이더 52개 중 <b>37개가 존 아래·바깥으로</b> 빠졌어요. 참으면 볼이 됩니다. 존 안으로 오는 공만 짧게 맞히라고 알려 줍시다.', rep: '투 스트라이크 뒤 낮게 빠지는 슬라이더는 참는다(52개 중 37개가 존 밖).' },
+    wait: { ok: false, say: '투 스트라이크 뒤 직구는 100개 중 28개뿐이에요. 직구만 기다리면 <b>슬라이더(52개)</b>에 당하기 쉬워요.', rep: '투 스트라이크 뒤 직구만 기다림(28%). 슬라이더에 약함.' }
+  };
+  var steps = fig.querySelectorAll('.ms-step');
+  var rep = fig.querySelector('.ms-report');
+  var chosen = {};
+  // 스트라이크 존 점 찍기 (고정된 자리)
+  var g = document.getElementById('zdots');
+  var seed = 11;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  var NS = 'http://www.w3.org/2000/svg', n = 0;
+  function dot(x, y, cls) {
+    var c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', '4.2');
+    c.setAttribute('class', cls); c.style.setProperty('--i', n++); g.appendChild(c);
+  }
+  for (var i = 0; i < 15; i++) dot(48 + rnd() * 80, 24 + rnd() * 98, 'in');
+  for (var j = 0; j < 37; j++) {
+    if (rnd() < .62) dot(52 + rnd() * 92, 136 + rnd() * 18, 'out');      // 존 아래
+    else dot(141 + rnd() * 9, 60 + rnd() * 90, 'out');        // 존 바깥(오른쪽)
+  }
+  function render() {
+    var ol = rep.querySelector('ol');
+    ol.innerHTML = '';
+    ['1', '2'].forEach(function (s) { if (chosen[s]) { var li = document.createElement('li'); li.textContent = A[chosen[s]].rep; ol.appendChild(li); } });
+    rep.hidden = !(chosen['1'] && chosen['2']);
+  }
+  steps.forEach(function (st) {
+    var say = st.querySelector('.ms-say');
+    var btns = st.querySelectorAll('.seg button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var a = b.getAttribute('data-a');
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); x.classList.toggle('ok', x === b && A[a].ok); });
+        say.innerHTML = face + '<p>' + A[a].say + '</p>';
+        chosen[st.getAttribute('data-step')] = a;
+        if (st.getAttribute('data-step') === '1') {
+          var nx = fig.querySelector('.ms-step[data-step="2"]');
+          if (nx.hidden) { nx.hidden = false; }
+        }
+        render();
+      });
+    });
+  });
+  fig.querySelector('.ms-reset').addEventListener('click', function () {
+    chosen = {};
+    steps.forEach(function (st) {
+      st.querySelector('.ms-say').innerHTML = '';
+      st.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.classList.remove('ok'); });
+      if (st.getAttribute('data-step') === '2') st.hidden = true;
+    });
+    render();
+  });
+})();
+</script>
+</body>
+</html>
