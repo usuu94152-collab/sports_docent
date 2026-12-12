@@ -65,6 +65,7 @@
 .pp .desk-front { fill: #b8925f; }
 .pp .label { font-size: 15px; font-weight: 800; fill: var(--ink); }
 .pp .sub { font-size: 12px; fill: var(--ink-soft); }
+.pp .label.on-desk { fill: #fff; font-size: 15px; }
 .pp .ring { fill: none; stroke: var(--brand); stroke-width: 2; stroke-dasharray: 5 4; opacity: 0; }
 .pp .kid:focus-visible .ring, .pp .fan:focus-visible .ring { opacity: 1; }
 .pp.sel .kid:not(.sel), .pp.sel .fan:not(.sel) { opacity: .45; }
@@ -102,6 +103,8 @@
 .infog .bars.two .bar-row { grid-template-columns: 112px 1fr; }
 .infog .bar i { transition: width .6s cubic-bezier(.2,.7,.2,1); }
 .infog .bar em { transition: left .6s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: no-preference) { .infog .bar em { animation-name: ig-in-c; } }
+@keyframes ig-in-c { from { opacity: 0; transform: translateY(-30%); } to { opacity: 1; transform: translateY(-50%); } }
 .infog .bar.cool i { background: #6f8fd8; }
 .infog .sub-h { font-weight: 800; font-size: .88rem; margin: 14px 0 6px; }
 .infog .sub-h:first-of-type { margin-top: 4px; }
@@ -131,6 +134,7 @@
   .talk .bubble { font-size: .88rem; padding: 7px 11px; max-width: min(220px, 80%); }
   .seg button { font-size: .84rem; padding: 7px 6px; }
   .pp .label { font-size: 19px; }
+  .pp .label.on-desk { font-size: 18px; }
   .pp .sub { font-size: 15px; }
   .infog .bars.two .bar-row { grid-template-columns: 96px 1fr; font-size: .82rem; }
   .quiz-q .chips button { font-size: .68rem; }
@@ -267,7 +271,7 @@
             <path class="badge-o" d="M548 70 L590 88 V128 Q590 162 548 182 Q506 162 506 128 V88 Z"/>
             <path class="badge-i" d="M548 98 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2 z"/>
           </g>
-          <text class="label" x="548" y="208" text-anchor="middle">우리 팀</text>
+          <text class="label" x="548" y="58" text-anchor="middle">우리 팀</text>
           <g class="fans"></g>
         </svg>
         <div class="bubble" hidden></div>
@@ -398,7 +402,7 @@ document.querySelectorAll('.infog').forEach(function (f) {
       el('rect', { 'class': 'desk-front', x: -40, y: 36, width: 80, height: 26 }, lift);
     }
     el('rect', { 'class': 'ring', x: -50, y: -50, width: 100, height: 118, rx: 10 }, g);
-    var lab = el('text', { 'class': 'label', x: 0, y: withDesk ? 82 : 66, 'text-anchor': 'middle' }, g);
+    var lab = el('text', { 'class': withDesk ? 'label on-desk' : 'label', x: 0, y: withDesk ? 55 : 66, 'text-anchor': 'middle' }, withDesk ? lift : g);
     lab.textContent = p.name;
     return {
       g: g, wear: function (w, capOn, cheer) {
