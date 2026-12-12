@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>올림픽 종목은 누가 정하나 · 스포츠 도슨트</title>
+<meta name="description" content="파리 2024에서 처음 열린 브레이킹은 왜 LA 2028에서 빠졌을까? 올림픽 종목이 정해지는 여섯 단계와 개최도시가 고르는 추가 종목, 브리즈번 2032의 새 규칙, 그리고 3대3으로 올림픽 문을 두드리는 플로어볼까지 살펴본다.">
+<meta property="og:title" content="올림픽 종목은 누가 정하나 · 스포츠 도슨트">
+<meta property="og:description" content="파리 2024에서 처음 열린 브레이킹은 왜 LA 2028에서 빠졌을까? 올림픽 종목이 정해지는 여섯 단계와 개최도시가 고르는 추가 종목, 브리즈번 2032의 새 규칙, 그리고 3대3으로 올림픽 문을 두드리는 플로어볼까지 살펴본다.">
+<meta property="og:image" content="photo/cover.webp">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 style.css에 더하는 것 */
+.infog svg .tm { font-size: 12.5px; }
+.infog svg .tc { font-size: 11.5px; font-weight: 700; fill: var(--ink); }
+.infog svg .tq { fill: #fff; font-weight: 800; font-size: 13px; }
+.infog .step { fill: #fff; stroke: var(--line); stroke-width: 1.2; }
+.infog .stepn { fill: var(--ink); }
+.infog .lane { stroke: rgba(15,21,36,.18); stroke-width: 2; stroke-dasharray: 3 5; }
+.infog .tick { stroke: rgba(15,21,36,.08); stroke-width: 1; }
+.infog .tokB { fill: var(--brand); stroke: #fff; stroke-width: 2; }
+.infog .tokF { fill: #2f7fe0; stroke: #fff; stroke-width: 2; }
+.infog .qbub { fill: #2f7fe0; }
+.infog .qline { stroke: #2f7fe0; stroke-width: 1.5; stroke-dasharray: 2 3; }
+.infog .chip { fill: #fff; stroke: rgba(15,21,36,.35); stroke-width: 1.2; }
+.infog .chip.hot { fill: var(--brand); stroke: var(--brand); }
+.infog .chip.grad { fill: #fff4ec; stroke: var(--brand); }
+.infog .gone { fill: #fff; stroke: var(--brand); stroke-width: 1.3; stroke-dasharray: 4 3; }
+.infog .sep { stroke: rgba(15,21,36,.1); stroke-width: 1; }
+.infog .core { fill: rgba(15,21,36,.04); stroke: rgba(15,21,36,.2); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.infog .dbad { fill: var(--brand); }
+.infog .dgold { fill: #f4b740; stroke: #c98f20; stroke-width: 1.5; }
+.infog .dq { fill: #2f7fe0; }
+.infog .note { fill: var(--ink); }
+.infog .waffle.w146 { grid-template-columns: repeat(15, 1fr); gap: 3px; max-width: 420px; }
+.infog .waffle.w146 i { background: #dcd9d1; border-radius: 2px; }
+.infog .waffle.w146 i.hit { background: #2f7fe0; }
+.infog .legend b.base { background: #dcd9d1; }
+.infog .legend b.hit { background: #2f7fe0; }
+@media (max-width: 560px) {
+  .infog svg .tm { font-size: 13.5px; }
+  .infog svg .tc { font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .infog .mv { animation: igx-mv var(--d, 1.6s) ease-in-out both paused; animation-delay: var(--t, 0s); }
+  .infog.on .mv { animation-play-state: running; }
+  .infog .waffle.w146 i { animation-delay: calc(var(--i) * 12ms); }
+  .infog .waffle.w146 i.hit { animation: ig-pop .35s ease-out 1.75s both paused, igx-blink 1.2s ease-in-out 2.3s 3 paused; }
+  .infog.on .waffle.w146 i.hit { animation-play-state: running; }
+}
+@keyframes igx-mv { from { transform: translate(var(--dx), var(--dy)); } to { transform: none; } }
+@keyframes igx-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">스포츠 <span>도슨트</span></div>
+    <a class="back" href="../index.html">← 목록으로</a>
+  </div>
+</header>
+
+<article class="article">
+  <span class="kicker">25 · 사회 · 역사</span>
+  <h1>올림픽 종목은<br>누가 정하나</h1>
+  <p class="lead">2024년 여름, 파리 한복판에서 브레이킹이 처음으로 올림픽 메달을 걸고 겨뤘습니다. 그런데 4년 뒤 LA 올림픽에는 브레이킹이 없습니다. 올림픽 종목은 누가, 어떤 기준으로 정할까요? 그리고 우리가 이번 학기에 수업한 플로어볼은 올림픽에 갈 수 있을까요?</p>
+
+  <figure class="cover"><img src="photo/cover.webp" alt="올림픽 메달이 걸린 하얀 문. 오른쪽에서는 브레이킹 선수가 한 손으로 물구나무를 서며 문 밖으로 나가고, 왼쪽에서는 플로어볼 선수가 스틱으로 공을 몰며 문 쪽으로 다가온다">
+    <figcaption>올림픽이라는 문 앞에서 한 종목은 나가고, 한 종목은 들어가려 합니다. <span class="credit">그림: 스포츠 도슨트</span></figcaption></figure>
+
+  <div class="prose">
+    <h2>콩코르드 광장의 첫 배틀</h2>
+    <p>2024년 8월 9일과 10일, 파리의 <strong>콩코르드 광장</strong>에 특설 무대가 섰습니다. 브레이킹이 올림픽 정식 메달 종목으로 처음 치러진 날입니다. 첫날 여자부에서는 일본의 <strong>아미(유아사 아미)</strong>가, 이튿날 남자부에서는 캐나다의 <strong>필 위저드</strong>가 첫 금메달의 주인공이 되었습니다.</p>
+    <p>브레이킹은 일대일 배틀로 승부를 가립니다. 9명의 심판이 기술, 어휘(동작의 다양함), 완성도, 음악성, 독창성 다섯 가지를 똑같이 20%씩 따져 점수를 매깁니다. 공을 차거나 기록을 재는 대신 춤으로 겨루는 종목이 올림픽에 들어온 것입니다.</p>
+    <p>그런데 다음 올림픽인 <strong>LA 2028</strong>의 종목 명단에는 브레이킹이 없습니다. 더 놀라운 점은 그 결정이 파리 데뷔보다 <strong>10개월이나 먼저</strong>, 2023년 10월에 이미 정해졌다는 것입니다. 올림픽 종목은 도대체 어떻게 정해지는 걸까요?</p>
+
+    <h2>올림픽 종목이 되는 여섯 계단</h2>
+    <p>어떤 운동이 올림픽 종목이 되려면 여러 단계를 거쳐야 합니다. 먼저 그 종목을 세계적으로 이끄는 <strong>국제연맹</strong>이 있어야 하고, 이 연맹이 국제올림픽위원회(<strong>IOC</strong>)의 승인을 받아야 합니다. IOC의 승인을 받은 연맹은 많지만, 승인을 받았다고 모두 올림픽 무대에 서는 것은 아닙니다. 승인은 ‘올림픽 가족’이 되었다는 뜻일 뿐, 경기장에 들어가는 표는 아니기 때문입니다.</p>
+    <p>그다음 누군가 그 종목을 대회 종목으로 <strong>제안</strong>해야 합니다. 제안이 들어오면 IOC의 올림픽 프로그램 위원회가 정해 둔 기준으로 평가하고, IOC 집행위원회가 추천안을 만든 뒤, 마지막으로 IOC 위원들이 모두 모이는 <strong>IOC 총회</strong>가 승인합니다. 결국 올림픽 종목을 최종적으로 정하는 곳은 IOC 총회입니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">올림픽 종목이 되는 여섯 계단</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 362" role="img" aria-label="올림픽 종목이 되는 여섯 단계. 국제연맹 만들기, IOC 승인, 종목으로 제안, 올림픽 프로그램 위원회 검토, IOC 집행위원회 추천, IOC 총회 최종 승인. 브레이킹은 파리 2024에서 여섯 단계를 모두 올랐고, 플로어볼은 IOC 승인을 받은 뒤 브리즈번 2032에 제안한 셋째 단계에 있다"><line x1="34" y1="287" x2="34" y2="47" class="lane"/><line x1="72" y1="287" x2="72" y2="47" class="lane"/><line x1="22" y1="287" x2="100" y2="287" class="tick"/><line x1="22" y1="239" x2="100" y2="239" class="tick"/><line x1="22" y1="191" x2="100" y2="191" class="tick"/><line x1="22" y1="143" x2="100" y2="143" class="tick"/><line x1="22" y1="95" x2="100" y2="95" class="tick"/><line x1="22" y1="47" x2="100" y2="47" class="tick"/><g class="after" style="--t:0.10s"><rect x="100" y="266" width="298" height="42" rx="8" class="step"/><circle cx="122" cy="287" r="12" class="stepn"/><text x="122" y="291.5" text-anchor="middle" class="tw">1</text><text x="142" y="284" class="tb">국제연맹 만들기</text><text x="142" y="301" class="ts">세계 공통 규칙과 대회를 갖춘다</text></g><g class="after" style="--t:0.22s"><rect x="100" y="218" width="298" height="42" rx="8" class="step"/><circle cx="122" cy="239" r="12" class="stepn"/><text x="122" y="243.5" text-anchor="middle" class="tw">2</text><text x="142" y="236" class="tb">IOC 승인 받기</text><text x="142" y="253" class="ts">올림픽 가족으로 인정받는다</text></g><g class="after" style="--t:0.34s"><rect x="100" y="170" width="298" height="42" rx="8" class="step"/><circle cx="122" cy="191" r="12" class="stepn"/><text x="122" y="195.5" text-anchor="middle" class="tw">3</text><text x="142" y="188" class="tb">종목으로 제안되기</text><text x="142" y="205" class="ts">IOC나 개최도시 조직위가 제안</text></g><g class="after" style="--t:0.46s"><rect x="100" y="122" width="298" height="42" rx="8" class="step"/><circle cx="122" cy="143" r="12" class="stepn"/><text x="122" y="147.5" text-anchor="middle" class="tw">4</text><text x="142" y="140" class="tb">올림픽 프로그램 위원회 검토</text><text x="142" y="157" class="ts">정해 둔 기준으로 평가한다</text></g><g class="after" style="--t:0.58s"><rect x="100" y="74" width="298" height="42" rx="8" class="step"/><circle cx="122" cy="95" r="12" class="stepn"/><text x="122" y="99.5" text-anchor="middle" class="tw">5</text><text x="142" y="92" class="tb">IOC 집행위원회 추천</text><text x="142" y="109" class="ts">총회에 올릴 안을 정한다</text></g><g class="after" style="--t:0.70s"><rect x="100" y="26" width="298" height="42" rx="8" class="step"/><circle cx="122" cy="47" r="12" class="stepn"/><text x="122" y="51.5" text-anchor="middle" class="tw">6</text><text x="142" y="44" class="tb">IOC 총회 최종 승인</text><text x="142" y="61" class="ts">이 대회의 종목으로 확정된다</text></g><g class="mv" style="--t:0.9s;--d:2.6s;--dx:0px;--dy:240px"><circle cx="34" cy="47" r="14" class="tokB"/><text x="34" y="52" text-anchor="middle" class="tw">브</text></g><g class="mv" style="--t:1.3s;--d:1.4s;--dx:0px;--dy:96px"><circle cx="72" cy="191" r="14" class="tokF"/><text x="72" y="196" text-anchor="middle" class="tw">플</text></g><g class="after" style="--t:3.0s"><circle cx="72" cy="143" r="11" class="qbub"/><text x="72" y="147.5" text-anchor="middle" class="tq">?</text><line x1="72" y1="155" x2="72" y2="175" class="qline"/></g><g class="after" style="--t:3.6s"><text x="34" y="25" text-anchor="middle" class="tbrand">2024</text></g><g class="after" style="--t:3.4s"><circle cx="22" cy="326" r="7" class="tokB"/><text x="34" y="330" class="tm">브레이킹: 파리 2024에서 6계단 끝까지</text><circle cx="22" cy="348" r="7" class="tokF"/><text x="34" y="352" class="tm">플로어볼: 3계단(브리즈번 제안)에서 도전 중</text></g></svg>
+      <figcaption>올림픽 종목이 되는 과정을 여섯 단계로 단순하게 나타냈습니다. 브레이킹(주황)은 파리 2024에서 끝까지 올라갔고, 플로어볼(파랑)은 IOC 승인을 받은 뒤 브리즈번 2032 조직위원회에 제안한 단계에 있습니다(2026년 12월 기준).</figcaption>
+    </figure>
+
+    <h2>개최도시가 고르는 ‘추가 종목’</h2>
+    <p>예전에는 이 제안을 대부분 IOC가 했습니다. 그런데 IOC가 개혁안 <strong>‘올림픽 아젠다 2020’</strong>을 내놓으면서 길이 하나 더 생겼습니다. 대회를 여는 도시의 조직위원회가 <strong>그 대회에만 쓸 추가 종목</strong>을 제안할 수 있게 된 것입니다.</p>
+    <p>이 제도를 처음 쓴 대회가 <strong>도쿄 2020</strong>입니다. 도쿄 조직위는 야구·소프트볼, 가라테, 스케이트보드, 스포츠클라이밍, 서핑 다섯 종목을 제안했고, IOC는 2016년 8월 리우데자네이루 총회에서 이를 승인했습니다. 일본에서 인기가 높은 야구와 일본에서 시작된 가라테가 들어간 것이 눈에 띕니다.</p>
+    <p><strong>파리 2024</strong>는 ‘젊고, 도시적이고, 남녀가 균형 잡힌’ 대회를 내세웠습니다. 그래서 브레이킹, 스케이트보드, 스포츠클라이밍, 서핑을 골랐고, IOC는 2020년 12월 이를 최종 확정했습니다. 브레이킹은 그보다 앞선 2018년 부에노스아이레스 유스올림픽에서 이미 메달 종목으로 치러진 경험이 있었습니다.</p>
+    <p><strong>LA 2028</strong> 조직위가 고른 종목은 분위기가 다릅니다. 야구·소프트볼, 크리켓(T20), 플래그풋볼, 라크로스(6인제), 스쿼시 다섯 종목으로, IOC는 2023년 10월 인도 뭄바이 총회에서 이를 승인했습니다. IOC는 선정 기준으로 <strong>남녀 균형, 이미 있는 경기장 활용, 미국과 세계의 다양한 스포츠 공동체 참여, 미국과 세계에서의 인기</strong>를 들었고, 토마스 바흐 당시 IOC 위원장은 “미국의 스포츠 문화에 맞는 선택”이라고 말했습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">대회마다 바뀌는 추가 종목</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 362" role="img" aria-label="개최도시 추가 종목의 변화. 도쿄 2020은 야구·소프트볼, 가라테, 스케이트보드, 스포츠클라이밍, 서핑. 파리 2024는 브레이킹, 스케이트보드, 스포츠클라이밍, 서핑. LA 2028에서는 스케이트보드, 스포츠클라이밍, 서핑이 기본 종목이 되었고, 추가 종목은 야구·소프트볼, 크리켓, 플래그풋볼, 라크로스, 스쿼시이며 브레이킹은 빠졌다"><text x="200" y="16" text-anchor="middle" class="ts">개최도시가 고른 추가 종목</text><text x="70" y="40" text-anchor="middle" class="tb">도쿄 2020</text><text x="200" y="40" text-anchor="middle" class="tb">파리 2024</text><text x="330" y="40" text-anchor="middle" class="tb">LA 2028</text><line x1="135" y1="28" x2="135" y2="212" class="sep"/><line x1="265" y1="28" x2="265" y2="212" class="sep"/><rect x="6" y="226" width="388" height="128" rx="10" class="core"/><text x="18" y="246" class="tb">기본 종목</text><text x="18" y="262" class="ts">육상·수영·축구처럼</text><text x="18" y="276" class="ts">대회마다 이어지는 종목</text><g class="after" style="--t:0.20s"><rect x="14.0" y="58" width="112" height="26" rx="13" class="chip"/><text x="70" y="75.5" text-anchor="middle" class="tc">야구·소프트볼</text></g><g class="after" style="--t:0.35s"><rect x="14.0" y="90" width="112" height="26" rx="13" class="chip"/><text x="70" y="107.5" text-anchor="middle" class="tc">가라테</text></g><g class="after" style="--t:0.50s"><rect x="14.0" y="122" width="112" height="26" rx="13" class="chip"/><text x="70" y="139.5" text-anchor="middle" class="tc">스케이트보드</text></g><g class="after" style="--t:0.65s"><rect x="14.0" y="154" width="112" height="26" rx="13" class="chip"/><text x="70" y="171.5" text-anchor="middle" class="tc">스포츠클라이밍</text></g><g class="after" style="--t:0.80s"><rect x="14.0" y="186" width="112" height="26" rx="13" class="chip"/><text x="70" y="203.5" text-anchor="middle" class="tc">서핑</text></g><g class="after" style="--t:2.3s"><rect x="144.0" y="58" width="112" height="26" rx="13" class="chip hot"/><text x="200" y="75.5" text-anchor="middle" class="tw">브레이킹</text></g><g class="after" style="--t:1.35s"><g class="mv" style="--t:1.40s;--d:0.8s;--dx:-130px;--dy:32px"><rect x="144.0" y="90" width="112" height="26" rx="13" class="chip"/><text x="200" y="107.5" text-anchor="middle" class="tc">스케이트보드</text></g></g><g class="after" style="--t:1.35s"><g class="mv" style="--t:1.52s;--d:0.8s;--dx:-130px;--dy:32px"><rect x="144.0" y="122" width="112" height="26" rx="13" class="chip"/><text x="200" y="139.5" text-anchor="middle" class="tc">스포츠클라이밍</text></g></g><g class="after" style="--t:1.35s"><g class="mv" style="--t:1.64s;--d:0.8s;--dx:-130px;--dy:32px"><rect x="144.0" y="154" width="112" height="26" rx="13" class="chip"/><text x="200" y="171.5" text-anchor="middle" class="tc">서핑</text></g></g><g class="after" style="--t:3.1s"><g class="mv" style="--t:3.15s;--d:0.9s;--dx:-130px;--dy:-148px"><rect x="274.0" y="238" width="112" height="26" rx="13" class="chip grad"/><text x="330" y="255.5" text-anchor="middle" class="tc">스케이트보드</text></g></g><g class="after" style="--t:3.1s"><g class="mv" style="--t:3.27s;--d:0.9s;--dx:-130px;--dy:-152px"><rect x="274.0" y="274" width="112" height="26" rx="13" class="chip grad"/><text x="330" y="291.5" text-anchor="middle" class="tc">스포츠클라이밍</text></g></g><g class="after" style="--t:3.1s"><g class="mv" style="--t:3.39s;--d:0.9s;--dx:-130px;--dy:-156px"><rect x="274.0" y="310" width="112" height="26" rx="13" class="chip grad"/><text x="330" y="327.5" text-anchor="middle" class="tc">서핑</text></g></g><g class="after" style="--t:4.2s"><text x="210" y="300" text-anchor="middle" class="tbrand">기본 종목으로 →</text></g><g class="after" style="--t:4.50s"><rect x="274.0" y="58" width="112" height="26" rx="13" class="chip"/><text x="330" y="75.5" text-anchor="middle" class="tc">야구·소프트볼</text></g><g class="after" style="--t:4.65s"><rect x="274.0" y="90" width="112" height="26" rx="13" class="chip"/><text x="330" y="107.5" text-anchor="middle" class="tc">크리켓</text></g><g class="after" style="--t:4.80s"><rect x="274.0" y="122" width="112" height="26" rx="13" class="chip"/><text x="330" y="139.5" text-anchor="middle" class="tc">플래그풋볼</text></g><g class="after" style="--t:4.95s"><rect x="274.0" y="154" width="112" height="26" rx="13" class="chip"/><text x="330" y="171.5" text-anchor="middle" class="tc">라크로스</text></g><g class="after" style="--t:5.10s"><rect x="274.0" y="186" width="112" height="26" rx="13" class="chip"/><text x="330" y="203.5" text-anchor="middle" class="tc">스쿼시</text></g><g class="after" style="--t:5.5s"><rect x="148" y="190" width="104" height="24" rx="12" class="gone"/><text x="200" y="206.5" text-anchor="middle" class="tbrand">LA엔 없어요 ✕</text></g></svg>
+      <figcaption>도쿄 2020, 파리 2024, LA 2028 조직위원회가 제안해 들어간 추가 종목입니다. 스케이트보드, 스포츠클라이밍, 서핑은 두 대회 연속 추가 종목으로 치러진 뒤 LA 2028의 기본 28개 종목에 들어갔습니다. 그림은 이해를 돕기 위해 종목만 단순하게 나타냈습니다.</figcaption>
+    </figure>
+
+    <p>여기서 중요한 사실이 하나 있습니다. 개최도시가 제안한 추가 종목은 <strong>그 대회 한 번에만</strong> 열립니다. LA28 조직위가 고른 다섯 종목도 IOC 표현으로 “이번 대회에 한해” 승인된 묶음입니다. 대회가 끝나면 다음 개최도시가 다시 처음부터 고릅니다.</p>
+    <p>추가 종목에서 졸업해 기본 종목으로 올라선 경우도 있습니다. 스케이트보드, 스포츠클라이밍, 서핑은 도쿄와 파리에서 연달아 치러진 뒤, 2022년 2월 베이징 총회에서 <strong>LA 2028의 기본 28개 종목</strong>에 들어갔습니다. IOC는 세 종목이 도쿄에서 성공적으로 데뷔했다고 평가했습니다.</p>
+
+    <h2>브레이킹은 왜 빠졌을까</h2>
+    <p>브레이킹을 이끄는 세계댄스스포츠연맹(WDSF)은 IOC 총회가 LA28의 추가 종목을 승인한 날(2023년 10월 16일), “LA28 조직위가 혼자 내린 결정”이라는 성명을 냈습니다. 깊이 실망했지만 브레이킹이 이룬 일은 자랑스럽다고 밝히면서, 야구·소프트볼과 가라테도 도쿄 다음 대회인 파리에서 빠진 적이 있다는 점을 덧붙였습니다.</p>
+    <p>LA28이 고른 다섯 종목과 IOC가 밝힌 기준을 나란히 놓고 보면, 미국에서 인기가 높고 이미 있는 경기장을 쓸 수 있는 종목이 앞섰다는 점을 짐작할 수 있습니다. 다시 말해 브레이킹이 못해서 빠졌다기보다, <strong>개최도시마다 고르는 기준이 다르기 때문</strong>에 자리가 바뀐 것에 가깝습니다. 실제로 파리에서 빠졌던 야구·소프트볼은 야구의 나라 미국에서 열리는 LA 대회에 다시 돌아옵니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">브레이킹의 짧고 굵은 올림픽 이야기</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 360" role="img" aria-label="브레이킹의 올림픽 연표. 2018 부에노스아이레스 유스올림픽 메달 종목, 2019 파리 조직위 제안, 2020 IOC 최종 확정, 2023 LA 2028 추가 종목 명단에서 빠짐, 2024 파리 올림픽 데뷔, 2026 다카르 유스올림픽, 2032 브리즈번 대회에 다시 도전"><line x1="66" y1="22" x2="66" y2="310" class="axis"/><g class="after" style="--t:0.30s"><text x="50" y="31" text-anchor="end" class="tb">2018</text><circle cx="66" cy="26" r="6" class="dot"/><text x="84" y="31" class="tm">부에노스아이레스 유스올림픽 메달 종목</text></g><g class="after" style="--t:0.75s"><text x="50" y="77" text-anchor="end" class="tb">2019</text><circle cx="66" cy="72" r="6" class="dot"/><text x="84" y="77" class="tm">파리 조직위가 추가 종목으로 제안</text></g><g class="after" style="--t:1.20s"><text x="50" y="123" text-anchor="end" class="tb">2020</text><circle cx="66" cy="118" r="6" class="dot"/><text x="84" y="123" class="tm">IOC, 파리 2024 종목으로 최종 확정</text></g><g class="after" style="--t:1.65s"><text x="50" y="169" text-anchor="end" class="tb">2023</text><circle cx="66" cy="164" r="8" class="dbad"/><text x="66" y="168" text-anchor="middle" class="tw" style="font-size:10px">✕</text><text x="84" y="169" class="tbrand">LA 2028 추가 종목 명단에서 빠짐</text></g><g class="after" style="--t:2.10s"><text x="50" y="215" text-anchor="end" class="tb">2024</text><circle cx="66" cy="210" r="9" class="dgold"/><text x="84" y="215" class="tbrand">파리 콩코르드 광장에서 올림픽 데뷔</text></g><g class="after" style="--t:2.55s"><text x="50" y="261" text-anchor="end" class="tb">2026</text><circle cx="66" cy="256" r="6" class="dot"/><text x="84" y="261" class="tm">다카르 유스올림픽 종목</text></g><g class="after" style="--t:3.00s"><text x="50" y="307" text-anchor="end" class="tb">2032</text><circle cx="66" cy="302" r="8" class="dq"/><text x="66" y="306" text-anchor="middle" class="tq" style="font-size:11px">?</text><text x="84" y="307" class="tm">브리즈번 대회에 다시 도전</text></g><g class="after" style="--t:3.6s"><rect x="6" y="326" width="388" height="30" rx="8" class="note"/><text x="200" y="346" text-anchor="middle" class="tw">LA 탈락 결정(2023.10)이 데뷔(2024.8)보다 10개월 빨랐어요</text></g></svg>
+      <figcaption>브레이킹이 올림픽 무대에 오르고 내려온 과정입니다. LA 2028에서 빠진다는 결정은 파리 2024 데뷔보다 먼저 나왔습니다. 세계댄스스포츠연맹은 2032년 브리즈번 대회에 브레이킹을 다시 넣기 위해 노력하겠다고 밝혔습니다.</figcaption>
+    </figure>
+
+    <h2>브리즈번 2032, 규칙이 바뀐다</h2>
+    <p>2032년 올림픽은 호주 브리즈번에서 열립니다. 그런데 이번에는 종목을 고르는 방식부터 달라졌습니다. IOC는 <strong>‘핏 포 더 퓨처(Fit for the Future, 미래에 맞게)’</strong>라는 새 방식을 브리즈번 대회부터 처음 적용합니다.</p>
+    <ul>
+      <li><strong>종목 대신 세부 종목 단위로 평가합니다.</strong> 예를 들어 ‘사이클’ 전체가 아니라 도로·트랙·BMX처럼 세부 종목 하나하나를 따로 봅니다.</li>
+      <li><strong>정해 둔 기준으로 점수를 매깁니다.</strong> 선수 참가, 세계적인 관심, 비용, 운영의 어려움 같은 기준을 국제연맹들과 함께 만들었습니다.</li>
+      <li><strong>원래 있던 종목도 안심할 수 없습니다.</strong> 기존 세부 종목도 평가를 받아, 바로 추천되거나 새 후보들과 함께 비교되는 단계로 넘어갑니다. 비교 단계에서는 자리를 지켜 내야 합니다.</li>
+      <li><strong>선수 수에는 상한이 있습니다.</strong> 하계 올림픽 참가 선수는 모두 10,500명을 넘지 않도록 합니다.</li>
+    </ul>
+    <p>새로 들어오려는 후보에게도 문이 정해져 있습니다. 이미 브리즈번 종목에 들어 있는 국제연맹은 세부 종목 하나를 더 제안할 수 있고, 그 밖의 연맹은 <strong>도쿄 2020, 파리 2024, LA 2028에 개최도시 추가 종목으로 들어간 적이 있는 연맹</strong>만 후보를 낼 수 있습니다. 브레이킹은 파리 대회에 들어간 적이 있으니 이 문을 쓸 수 있는 셈입니다. 여기에 브리즈번 조직위원회도 따로 추가 종목을 제안할 수 있습니다.</p>
+    <p>일정도 정해져 있습니다. IOC 집행위원회가 2026년 12월에 중간 분류를 발표하고, <strong>2027년 4월 도미니카공화국 푼타카나에서 열리는 IOC 총회</strong>에서 브리즈번 2032의 종목을 최종 확정합니다.</p>
+
+    <h2>플로어볼은 올림픽에 갈 수 있을까?</h2>
+    <p>이번 학기 체육 시간에 우리가 한 <strong>플로어볼</strong>은 어떨까요? 플로어볼의 국제연맹인 국제플로어볼연맹(IFF)은 1986년 스웨덴에서 핀란드·스웨덴·스위스 세 나라가 모여 만들었습니다. IFF는 2008년 12월 IOC의 임시 승인을, <strong>2011년 7월 정식 승인</strong>을 받았습니다. 여섯 계단 가운데 두 계단은 이미 오른 것입니다.</p>
+    <p>올림픽에 없는 종목들이 겨루는 국제 종합대회인 <strong>월드게임</strong>에는 2017년 폴란드 브로츠와프 대회부터 정식 종목으로 나가고 있고, 2029년 독일 카를스루에 대회 출전도 확정되었습니다.</p>
+    <p>그리고 2026년 4월, IFF는 브리즈번 2032 조직위원회의 초청에 답해 <strong>3대3 플로어볼</strong>을 추가 종목으로 제안했다고 발표했습니다. IFF에 따르면 브리즈번 조직위가 선수 수가 적고 경기 시간이 짧은 종목을 우선하겠다고 하자, 거기에 맞춘 작은 형태를 들고 나간 것입니다.</p>
+    <ul>
+      <li><strong>남녀 각각 6팀, 한 팀에 6명</strong> — 전체 선수는 72명뿐입니다.</li>
+      <li><strong>새 경기장을 짓지 않습니다.</strong> 이미 있는 다목적 실내 경기장에서 치를 수 있습니다.</li>
+      <li><strong>짧고 빠른 경기</strong>로 젊은 관중을 겨냥했습니다.</li>
+    </ul>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">선수 10,500명 가운데 3대3 플로어볼은?</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="waffle w146" role="img" aria-label="올림픽 선수 상한 10,500명을 72명씩 나눈 약 146칸 가운데 3대3 플로어볼은 1칸"><i class="" style="--i:0"></i><i class="" style="--i:1"></i><i class="" style="--i:2"></i><i class="" style="--i:3"></i><i class="" style="--i:4"></i><i class="" style="--i:5"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="" style="--i:8"></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i><i class="" style="--i:11"></i><i class="" style="--i:12"></i><i class="" style="--i:13"></i><i class="" style="--i:14"></i><i class="" style="--i:15"></i><i class="" style="--i:16"></i><i class="" style="--i:17"></i><i class="" style="--i:18"></i><i class="" style="--i:19"></i><i class="" style="--i:20"></i><i class="" style="--i:21"></i><i class="" style="--i:22"></i><i class="" style="--i:23"></i><i class="" style="--i:24"></i><i class="" style="--i:25"></i><i class="" style="--i:26"></i><i class="" style="--i:27"></i><i class="" style="--i:28"></i><i class="" style="--i:29"></i><i class="" style="--i:30"></i><i class="" style="--i:31"></i><i class="" style="--i:32"></i><i class="" style="--i:33"></i><i class="" style="--i:34"></i><i class="" style="--i:35"></i><i class="" style="--i:36"></i><i class="" style="--i:37"></i><i class="" style="--i:38"></i><i class="" style="--i:39"></i><i class="" style="--i:40"></i><i class="" style="--i:41"></i><i class="" style="--i:42"></i><i class="" style="--i:43"></i><i class="" style="--i:44"></i><i class="" style="--i:45"></i><i class="" style="--i:46"></i><i class="" style="--i:47"></i><i class="" style="--i:48"></i><i class="" style="--i:49"></i><i class="" style="--i:50"></i><i class="" style="--i:51"></i><i class="" style="--i:52"></i><i class="" style="--i:53"></i><i class="" style="--i:54"></i><i class="" style="--i:55"></i><i class="" style="--i:56"></i><i class="" style="--i:57"></i><i class="" style="--i:58"></i><i class="" style="--i:59"></i><i class="" style="--i:60"></i><i class="" style="--i:61"></i><i class="" style="--i:62"></i><i class="" style="--i:63"></i><i class="" style="--i:64"></i><i class="" style="--i:65"></i><i class="" style="--i:66"></i><i class="" style="--i:67"></i><i class="" style="--i:68"></i><i class="" style="--i:69"></i><i class="" style="--i:70"></i><i class="" style="--i:71"></i><i class="" style="--i:72"></i><i class="" style="--i:73"></i><i class="" style="--i:74"></i><i class="" style="--i:75"></i><i class="" style="--i:76"></i><i class="" style="--i:77"></i><i class="" style="--i:78"></i><i class="" style="--i:79"></i><i class="" style="--i:80"></i><i class="" style="--i:81"></i><i class="" style="--i:82"></i><i class="" style="--i:83"></i><i class="" style="--i:84"></i><i class="" style="--i:85"></i><i class="" style="--i:86"></i><i class="" style="--i:87"></i><i class="" style="--i:88"></i><i class="" style="--i:89"></i><i class="" style="--i:90"></i><i class="" style="--i:91"></i><i class="" style="--i:92"></i><i class="" style="--i:93"></i><i class="" style="--i:94"></i><i class="" style="--i:95"></i><i class="" style="--i:96"></i><i class="" style="--i:97"></i><i class="" style="--i:98"></i><i class="" style="--i:99"></i><i class="" style="--i:100"></i><i class="" style="--i:101"></i><i class="" style="--i:102"></i><i class="" style="--i:103"></i><i class="" style="--i:104"></i><i class="" style="--i:105"></i><i class="" style="--i:106"></i><i class="" style="--i:107"></i><i class="" style="--i:108"></i><i class="" style="--i:109"></i><i class="" style="--i:110"></i><i class="" style="--i:111"></i><i class="" style="--i:112"></i><i class="" style="--i:113"></i><i class="" style="--i:114"></i><i class="" style="--i:115"></i><i class="" style="--i:116"></i><i class="" style="--i:117"></i><i class="" style="--i:118"></i><i class="" style="--i:119"></i><i class="" style="--i:120"></i><i class="" style="--i:121"></i><i class="" style="--i:122"></i><i class="" style="--i:123"></i><i class="" style="--i:124"></i><i class="" style="--i:125"></i><i class="" style="--i:126"></i><i class="" style="--i:127"></i><i class="" style="--i:128"></i><i class="" style="--i:129"></i><i class="" style="--i:130"></i><i class="" style="--i:131"></i><i class="" style="--i:132"></i><i class="" style="--i:133"></i><i class="" style="--i:134"></i><i class="" style="--i:135"></i><i class="" style="--i:136"></i><i class="" style="--i:137"></i><i class="" style="--i:138"></i><i class="" style="--i:139"></i><i class="" style="--i:140"></i><i class="" style="--i:141"></i><i class="" style="--i:142"></i><i class="" style="--i:143"></i><i class="" style="--i:144"></i><i class="hit" style="--i:145"></i></div>
+      <div class="legend"><span><b class="base"></b>72명씩 한 칸, 약 146칸 = 선수 상한 10,500명</span><span><b class="hit"></b>3대3 플로어볼 제안 72명 = 1칸</span></div>
+      <figcaption>하계 올림픽 참가 선수 상한 10,500명을 72명씩 나누면 약 146칸이 됩니다. IFF가 제안한 3대3 플로어볼(남녀 각 6팀 × 6명)은 그중 단 한 칸입니다. 선수 수를 줄이는 것이 IOC의 중요한 기준이라 이렇게 작게 제안한 것입니다.</figcaption>
+    </figure>
+
+    <p>하지만 아직 기뻐하기는 이릅니다. IFF의 필립 수만 회장도 “최종 후보 명단에 오르는 길은 무척 좁다”고 인정했습니다. 그러면서도 브리즈번과 대화하는 것만으로 플로어볼을 세계에 알리는 기회가 된다고 말했습니다. 2026년 12월 현재 플로어볼은 올림픽 종목으로 정해지지 않았고, 브리즈번 대회에 들어갈 수 있을지는 2027년 4월 총회 무렵에야 알 수 있습니다.</p>
+
+    <h2>올림픽 종목이 된다는 것</h2>
+    <p>지금까지 살펴본 이야기를 모으면, 올림픽 종목은 ‘가장 훌륭한 운동’을 뽑는 시상식이 아닙니다. 국제연맹이 얼마나 잘 갖춰져 있는지, 개최도시가 어떤 대회를 꿈꾸는지, 선수 수와 경기장, 비용, 그리고 TV와 관중의 관심까지 여러 조건이 맞아야 문이 열립니다. 브레이킹처럼 한 번 들어갔다 나올 수도 있고, 스케이트보드처럼 추가 종목에서 기본 종목으로 올라설 수도 있습니다.</p>
+    <p>우리가 체육관에서 스틱을 잡고 뛰었던 플로어볼도 지금 그 문 앞에 서 있습니다. 2032년, 여러분이 20대가 되었을 때 브리즈번의 실내 경기장에서 3대3 플로어볼 중계를 보게 될지도 모릅니다.</p>
+
+    <div class="summary3">
+      <span class="s-title">📌 3줄 요약</span>
+      <ol>
+        <li>올림픽 종목은 국제연맹 → IOC 승인 → 제안 → 프로그램 위원회 검토 → 집행위원회 추천 → IOC 총회 승인의 단계를 거쳐 정해진다.</li>
+        <li>도쿄 2020부터 개최도시가 ‘그 대회에만’ 쓸 추가 종목을 고를 수 있게 되었고, 파리가 고른 브레이킹은 미국 인기 종목을 고른 LA 2028에서 빠졌다.</li>
+        <li>브리즈번 2032부터는 세부 종목 단위로 평가하는 새 방식이 쓰이며, IOC 승인을 받은 플로어볼은 3대3 형태로 브리즈번 조직위에 추가 종목을 제안해 두었다.</li>
+      </ol>
+    </div>
+
+    <blockquote class="fact"><span class="q">생각해보기 ▸</span> 여러분이 브리즈번 2032 조직위원회라면 추가 종목으로 무엇을 제안하겠습니까? 3대3 플로어볼, 브레이킹, 또는 여러분이 좋아하는 다른 종목을 하나 골라 IOC의 기준(선수 참가, 세계적인 관심, 비용, 운영의 어려움)으로 5점 만점 점수를 매기고, 모둠끼리 비교해 토론해 봅시다.</blockquote>
+
+    <p class="refs"><b>참고한 자료</b> · IOC 뉴스 「IOC approves five new sports for Olympic Games Tokyo 2020」(2016) · IOC 뉴스 「IOC Executive Board accepts Paris 2024 proposal for new sports」(2019) · IOC 뉴스 「Gender equality and youth at the heart of the Paris 2024 Olympic Sports Programme」(2020) · IOC 뉴스 「Twenty-eight sports included in youth-focused LA28 Initial Sports Programme」(2022) · IOC 뉴스 「IOC Session approves LA28’s proposal for five additional sports」(2023) · 세계댄스스포츠연맹 LA28 결정에 대한 성명(2023) · Olympics.com 파리 2024 브레이킹 결과 기사 · ESPN 올림픽 브레이킹 경기 방식 설명 · IOC 뉴스 「Brisbane 2032 sport and discipline programme – update on eligibility process」(2026) · IOC 뉴스 「Brisbane 2032 sports programme to be finalised at 147th IOC Session in April 2027」(2026) · 국제플로어볼연맹 「IFF & Floorball History in Short」 · 국제플로어볼연맹 「IFF Engages in Official Dialogue with Brisbane 2032 Regarding Olympic Inclusion」(2026) · 로이터 브리즈번 2032 세부 종목 보도(2026.12)</p>
+  </div>
+</article>
+
+<div class="source">
+  <div class="box">
+    <span>새로 쓴 글 ·</span> <b>스포츠 도슨트</b>
+    <span>· 작성 <b>2026년 12월</b></span>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" href="../24_그림속스포츠/index.html"><span class="lbl">◂ 이전 주제</span><br><span class="ttl">그림 속 스포츠, 옛사람들은 어떻게 겨뤘을까</span></a>
+  <a class="next" href="../28_응원문화/index.html"><span class="lbl">다음 주제 ▸</span><br><span class="ttl">야구장은 왜 노래방이 될까, 한국과 일본의 응원 문화</span></a>
+</nav>
+
+<footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
+
+<script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
