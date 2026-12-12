@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>잘하던 선수는 왜 결정적 순간에 흔들릴까, 압박감과 루틴 · 스포츠 도슨트</title>
+<meta name="description" content="승부차기와 자유투처럼 모두가 지켜보는 순간, 잘하던 선수도 실수하는 이유를 스포츠 심리학 연구로 살펴보고, 선수들이 쓰는 루틴과 압박 적응 훈련을 학생의 시험과 발표에 옮겨 본다.">
+<meta property="og:title" content="잘하던 선수는 왜 결정적 순간에 흔들릴까, 압박감과 루틴 · 스포츠 도슨트">
+<meta property="og:description" content="승부차기·자유투에서 선수가 흔들리는 이유와 루틴의 힘, 그리고 시험장에서 써 보는 나만의 루틴.">
+<meta property="og:image" content="photo/cover.webp">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 style.css에 더하는 것 */
+.article .kicker { text-transform: none; }
+.refs { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 26px; }
+.refs b { color: var(--ink); }
+
+/* 종이 인형(스티커) 공통 */
+.paper-o { stroke: #fffdf6; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+
+/* ① 키커의 머릿속 — 누르면 종이 인형이 떠오르고 말풍선 */
+.mind-stage { position: relative; user-select: none; -webkit-user-select: none; }
+.mind-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mind .who { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.mind .lift { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .32s cubic-bezier(.2,1.4,.4,1), opacity .25s; }
+.mind.sel .lift { opacity: .45; }
+.mind.sel .lift.up { opacity: 1; transform: translateY(-5px) scale(1.08) rotate(-1.5deg); }
+.mind.sel .crowd-g .cd { opacity: .45; }
+.mind.sel .crowd-g.up .cd { opacity: 1; animation: crowd-jump .5s ease-in-out infinite alternate; animation-delay: calc(var(--j) * 40ms); }
+.mind .ring { fill: #fff; stroke: var(--ink); stroke-width: 2; transition: fill .2s; }
+.mind .rnum { font-weight: 900; font-size: 12px; fill: var(--ink); pointer-events: none; text-anchor: middle; }
+.mind .spot.seen .ring { fill: #ffe9e3; stroke: var(--brand); }
+.mind .spot.on .ring { fill: var(--brand); stroke: var(--brand); }
+.mind .spot.on .rnum { fill: #fff; }
+.mind .who:focus-visible .ring { stroke: #ffb400; stroke-width: 3.5; }
+.mind-bubble {
+  position: absolute; z-index: 4; left: 0; top: 0; width: max-content; max-width: min(240px, 66%);
+  background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 7px 12px;
+  font-size: .92rem; font-weight: 700; line-height: 1.45; letter-spacing: -.02em; color: var(--ink);
+  box-shadow: 0 6px 16px rgba(15,21,36,.18); pointer-events: none;
+  transform: translate(var(--bx), var(--by));
+}
+.mind-bubble::after {
+  content: ""; position: absolute; left: var(--tx, 50%); bottom: -8px; width: 12px; height: 12px; margin-left: -7px;
+  background: #fff; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg);
+}
+.mind-bubble.think { border-style: dashed; border-radius: 22px; }
+.mind-bubble.think::after { width: 9px; height: 9px; border: 2px dashed var(--ink); border-radius: 50%; transform: none; bottom: -15px; }
+.mind-bubble[hidden] { display: none; }
+.mind-bubble small { display: block; font-weight: 600; color: var(--ink-soft); font-size: .78rem; }
+.mind-note { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; min-height: 178px; }
+.mind-note .hint { font-size: .9rem; color: var(--ink-soft); line-height: 1.6; margin: 4px 0; }
+.mind-trap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-weight: 800; font-size: 1.02rem; letter-spacing: -.02em; }
+.mind-trap .n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff; display: inline-grid; place-items: center; font-size: .8rem; }
+.mind-trap .tag { font-size: .74rem; font-weight: 700; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+.mind-d { font-size: .9rem; line-height: 1.62; margin: 6px 0 8px; }
+.mind-fix { font-size: .86rem; line-height: 1.55; padding: 8px 12px; background: #0f1524; color: #fff; }
+.mind-fix b { color: #ffb4a3; margin-right: 4px; }
+.mind-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.mind-nav button, .rt-btn, .ar-btn {
+  border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px;
+  font: inherit; font-size: .82rem; font-weight: 700; color: var(--ink); cursor: pointer;
+}
+.mind-nav button:hover, .rt-btn:hover, .ar-btn:hover { border-color: var(--ink); }
+.mind-nav button:disabled { opacity: .35; cursor: default; }
+@keyframes crowd-jump { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+
+/* ② 공 열 개로 보는 성공률 */
+.balls { display: grid; gap: 14px; margin: 4px 0 6px; }
+.ball-row { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 10px; }
+.ball-row .lb { font-size: .84rem; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; }
+.ball-row .lb small { display: block; font-weight: 600; color: var(--ink-soft); font-size: .74rem; }
+.ball-row .bs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.ball-row .bs i { width: 22px; height: 22px; border-radius: 50%; display: inline-block; background: #fff; border: 2px solid #c9c7c0; position: relative; }
+.ball-row .bs i.g { background: #fff; border-color: var(--ink); background-image: radial-gradient(circle at 50% 46%, var(--ink) 0 26%, transparent 28%); }
+.ball-row.hot .bs i.g { border-color: var(--brand); background-image: radial-gradient(circle at 50% 46%, var(--brand) 0 26%, transparent 28%); }
+.ball-row .bs i.m::before, .ball-row .bs i.m::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: #b5b3ac; transform: translate(-50%,-50%) rotate(45deg); }
+.ball-row .bs i.m::after { transform: translate(-50%,-50%) rotate(-45deg); }
+.ball-row .bs em { font-style: normal; font-weight: 900; font-size: 1.05rem; margin-left: 8px; letter-spacing: -.02em; }
+.ball-row.hot .bs em { color: var(--brand); }
+.ball-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .76rem; color: var(--ink-soft); margin-top: 8px; }
+.ball-key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); margin-right: 5px; vertical-align: -2px; background-image: radial-gradient(circle at 50% 46%, var(--ink) 0 26%, transparent 28%); }
+.ball-key i.m { border-color: #c9c7c0; background: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .balls i { animation: ig-pop .3s ease-out both paused; animation-delay: calc(var(--t, 0s) + var(--i) * 70ms); }
+  .infog.on .balls i { animation-play-state: running; }
+}
+.scoreboard { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.sb { background: #0f1524; color: #fff; padding: 10px 12px 9px; text-align: center; }
+.sb .t { font-size: .72rem; letter-spacing: .14em; color: #a9b0c2; }
+.sb .s { font-weight: 900; font-size: 1.3rem; letter-spacing: .06em; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.sb .m { font-size: .84rem; font-weight: 700; }
+.sb.win .m { color: #8ff0db; } .sb.lose .m { color: #ffb4a3; }
+
+/* ③ 자유투 루틴 */
+.rt-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rt-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.rt-steps button {
+  border: 1px solid var(--line); background: #fbfaf7; padding: 8px 6px; font: inherit; font-size: .8rem; font-weight: 800;
+  color: var(--ink); cursor: pointer; line-height: 1.35; letter-spacing: -.02em; text-align: center;
+}
+.rt-steps button b { display: block; font-size: .7rem; color: var(--ink-soft); letter-spacing: .1em; }
+.rt-steps button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.rt-steps button.on b { color: #ffe1d9; }
+.rt-say { margin-top: 10px; min-height: 66px; font-size: .9rem; line-height: 1.6; }
+.rt-say b { color: var(--brand); }
+.rt-row { display: flex; justify-content: flex-end; margin-top: 4px; }
+.rt .rx { opacity: 0; transition: opacity .3s; }
+.rt.s1 .rx1, .rt.s2 .rx2, .rt.s3 .rx3, .rt.s4 .rx4 { opacity: 1; }
+.rt.s4 .hold { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .rt.s1 .bounce { animation: rt-bounce .42s ease-in infinite alternate; }
+  .rt.s2 .puff { animation: rt-puff 1.4s ease-out infinite; }
+  .rt.s2 .puff.p2 { animation-delay: .5s; }
+  .rt.s3 .sight { stroke-dasharray: 4 5; animation: rt-dash .9s linear infinite; }
+  .rt.s3 .aim { animation: rt-aim 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .rt.s4 .flyball { animation: rt-fly 1.2s cubic-bezier(.3,.1,.6,1) both; }
+}
+@keyframes rt-bounce { from { transform: translateY(0); } to { transform: translateY(46px); } }
+@keyframes rt-puff { from { opacity: .9; transform: translate(0,0) scale(.6); } to { opacity: 0; transform: translate(22px,-8px) scale(1.3); } }
+@keyframes rt-dash { to { stroke-dashoffset: -18; } }
+@keyframes rt-aim { 50% { transform: scale(1.35); } }
+@keyframes rt-fly {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(112px,-86px); }
+  85% { transform: translate(206px,-14px); }
+  100% { transform: translate(206px,22px); }
+}
+
+/* 루틴 vs 징크스 */
+.vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vs-card { border: 1px solid var(--line); background: #fbfaf7; padding: 12px 12px 10px; }
+.vs-card.r { border-top: 4px solid var(--brand); }
+.vs-card.j { border-top: 4px solid #8c8a84; }
+.vs-card svg { width: 100%; max-width: 120px; height: auto; display: block; margin: 0 auto 6px; }
+.vs-card h4 { margin: 0 0 2px; font-size: 1rem; letter-spacing: -.02em; }
+.vs-card .tag { font-size: .74rem; font-weight: 800; color: var(--ink-soft); }
+.vs-card ul { margin: 8px 0 0; padding-left: 16px; font-size: .84rem; line-height: 1.55; }
+
+/* ④ 양궁 — 조용한 훈련장과 야구장 */
+.ar-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ar .loud { opacity: 0; transition: opacity .4s; }
+.ar.noisy .loud { opacity: 1; }
+.ar .quiet { transition: opacity .4s; }
+.ar.noisy .quiet { opacity: 0; }
+.ar .arrow { transition: transform .5s cubic-bezier(.3,.1,.3,1); }
+.ar.shot .arrow { transform: translateX(218px); }
+.ar .hit { opacity: 0; transition: opacity .2s .45s; }
+.ar.shot .hit { opacity: 1; }
+.ar-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ar-btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .ar.noisy .shout { animation: ar-shout .7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  .ar.noisy .shout.b { animation-delay: .3s; }
+  .ar.noisy .fan { animation: crowd-jump .45s ease-in-out infinite alternate; animation-delay: calc(var(--j) * 50ms); }
+}
+@keyframes ar-shout { from { transform: scale(.94) rotate(-2deg); } to { transform: scale(1.06) rotate(2deg); } }
+
+/* ⑤ 나만의 루틴 만들기 */
+.my-sit { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chip {
+  border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px;
+  font: inherit; font-size: .84rem; font-weight: 700; color: var(--ink); cursor: pointer; line-height: 1.3;
+}
+.chip:hover { border-color: var(--ink); }
+.chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.my-rows { display: grid; gap: 10px; }
+.my-row { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: start; }
+.my-row .k { font-weight: 900; font-size: .86rem; padding-top: 6px; }
+.my-row .k small { display: block; font-weight: 600; color: var(--ink-soft); font-size: .7rem; }
+.my-row .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.my-row .opts .chip.on { background: var(--brand); border-color: var(--brand); }
+.my-card { margin-top: 14px; background: #fffaf2; border: 2px solid var(--ink); padding: 14px 16px 12px; position: relative; }
+.my-card .t { font-size: .72rem; letter-spacing: .16em; color: var(--ink-soft); font-weight: 700; }
+.my-card h4 { margin: 2px 0 8px; font-size: 1.05rem; letter-spacing: -.02em; }
+.my-card ol { margin: 0; padding-left: 22px; font-size: .92rem; line-height: 1.7; }
+.my-card ol li::marker { font-weight: 900; color: var(--brand); }
+.my-card .empty { color: var(--ink-soft); }
+.my-card p { margin: 8px 0 0; font-size: .8rem; color: var(--ink-soft); line-height: 1.55; }
+
+@media (max-width: 520px) {
+  .mind-bubble { font-size: .86rem; padding: 6px 10px; max-width: min(220px, 72%); }
+  .mind-note { min-height: 232px; }
+  .mind .rnum { font-size: 13px; }
+  .ball-row { grid-template-columns: 1fr; gap: 4px; }
+  .ball-row .bs i { width: 21px; height: 21px; }
+  .rt-steps { grid-template-columns: 1fr 1fr; }
+  .rt-say { min-height: 92px; }
+  .vs-grid { grid-template-columns: 1fr; }
+  .vs-card { display: grid; grid-template-columns: 88px 1fr; gap: 0 12px; align-items: start; }
+  .vs-card svg { grid-row: span 3; max-width: 88px; margin: 0; }
+  .my-row { grid-template-columns: 1fr; gap: 4px; }
+  .my-row .k { padding-top: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">스포츠 <span>도슨트</span></div>
+    <a class="back" href="../index.html">← 목록으로</a>
+  </div>
+</header>
+
+<article class="article">
+  <span class="kicker">37 · 교육 · 스포츠 심리</span>
+  <h1>잘하던 선수는 왜<br>결정적 순간에 흔들릴까</h1>
+  <p class="lead">연습에서는 열 번 차면 아홉 번 넣던 선수가 월드컵 승부차기에서 공을 하늘로 날립니다. 평소 자유투를 잘 넣던 농구 선수가 경기 종료 몇 초 전에는 림을 맞힙니다. 실력이 갑자기 사라진 걸까요? 스포츠 심리학은 이 순간을 ‘초킹(choking)’이라고 부르고, 선수들은 ‘루틴’이라는 무기로 맞섭니다.</p>
+
+  <figure class="cover"><img src="photo/cover.webp" alt="관중이 가득한 경기장에서 등번호 7번 선수가 페널티 점의 공 앞에 서 있고, 머리 위 생각 구름 안에 엉킨 선이 그려져 있다. 골대 앞에는 골키퍼가 팔을 벌리고 있고 옆에는 빨라진 심장 박동 그래프가 있다">
+    <figcaption>11미터 앞에는 골키퍼 한 명뿐이지만, 키커의 머릿속은 훨씬 복잡합니다. <span class="credit">그림: 스포츠 도슨트</span></figcaption></figure>
+
+  <div class="prose">
+    <h2>같은 11미터, 다른 무게</h2>
+    <p>2002년 6월 22일 광주, 한일 월드컵 8강 스페인전은 0대0으로 끝나 승부차기로 이어졌습니다. 한국은 황선홍, 박지성, 설기현, 안정환이 차례로 성공했고, 골키퍼 이운재가 스페인 네 번째 키커 호아킨의 공을 막았습니다. 다섯 번째 키커 홍명보까지 넣으면서 한국은 5대3으로 이겨 4강에 올랐습니다.</p>
+    <p>모두가 이렇게 끝나지는 않습니다. 축구 종가 잉글랜드는 1990년 월드컵부터 2012년 유럽선수권까지 큰 대회 승부차기에서 여섯 번 졌습니다. 이름난 선수들이 줄줄이 실축했습니다. 실력이 모자라서였을까요?</p>
+    <p>숫자를 보면 압박이 실력을 흔든다는 것을 알 수 있습니다. 미국 연구진이 2002~2003 시즌부터 2009~2010 시즌까지 NBA 자유투를 분석했더니, 점수 차가 아주 적은 경기의 마지막 몇 초에는 선수들이 평소보다 5~10%포인트 낮은 성공률을 보였습니다. 흥미롭게도 동점인 마지막 15초에는 떨어지지 않았습니다. 넣지 못하면 바로 진다는 생각이 들 때 손이 무거워진다는 뜻입니다.</p>
+    <p>승부차기도 비슷합니다. 노르웨이의 스포츠 심리학자 게이르 요르데는 월드컵, 유럽선수권, 유럽 챔피언스리그 승부차기 36번, 킥 359개를 분석했습니다. 전체로는 73.8%가 들어갔는데, ‘넣으면 우리 팀이 이기는 킥’과 ‘못 넣으면 우리 팀이 지는 킥’의 결과가 크게 달랐습니다.</p>
+
+    <figure class="infog" id="valence">
+      <div class="ig-head"><span class="ig-title">골키퍼가 방향을 맞혔을 때, 10번 차면 몇 골?</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="scoreboard">
+        <div class="sb win"><div class="t">상황 A</div><div class="s">4 : 3</div><div class="m">넣으면 우리가 이긴다</div></div>
+        <div class="sb lose"><div class="t">상황 B</div><div class="s">3 : 4</div><div class="m">못 넣으면 우리가 진다</div></div>
+      </div>
+      <div class="balls">
+        <div class="ball-row" data-goal="9" data-pct="90.9%"><span class="lb">상황 A<small>넣으면 승리</small></span><div class="bs"></div></div>
+        <div class="ball-row hot" data-goal="3" data-pct="26.7%" style="--t:.8s"><span class="lb">상황 B<small>못 넣으면 패배</small></span><div class="bs"></div></div>
+      </div>
+      <div class="ball-key"><span><i></i>골</span><span><i class="m"></i>실축·선방</span></div>
+      <figcaption>골키퍼가 공 방향으로 몸을 날린 킥만 따로 센 결과입니다. 상황 A는 11번, 상황 B는 15번이라 킥 수가 적으니 숫자는 대략으로 보세요. 공은 반올림해 그렸습니다. 출처: Jordet &amp; Hartman(2008), Journal of Sport &amp; Exercise Psychology.</figcaption>
+    </figure>
+
+    <p>같은 선수가 같은 거리에서 차는 공인데, 결과가 이렇게 다릅니다. 그렇다면 결정적 순간에 선수의 머릿속에서는 무슨 일이 벌어질까요?</p>
+
+    <h2>키커의 머릿속에서 벌어지는 일</h2>
+    <p>심리학자들은 압박이 실력을 무너뜨리는 길을 크게 두 가지로 설명합니다. 하나는 <strong>걱정이 머릿속 자리를 차지하는 것</strong>이고, 다른 하나는 <strong>저절로 되던 동작을 하나하나 의식하는 것</strong>입니다. 여기에 서두르기, 피하기, 주변 소음 같은 함정이 더해집니다. 아래 그림에서 번호를 눌러 보세요. 누른 사람이 종이 인형처럼 떠올라 말을 겁니다.</p>
+
+    <figure class="infog mind" id="mind">
+      <div class="ig-head"><span class="ig-title">승부차기 직전, 무엇이 키커를 흔들까?</span><button type="button" class="ig-replay mind-reset">처음으로 ↻</button></div>
+      <div class="mind-stage">
+        <svg viewBox="0 0 400 330" role="img" aria-label="승부차기 장면. 위쪽에 관중석, 가운데 골대 앞에 골키퍼, 아래쪽에 뒷모습의 키커와 공, 오른쪽에 휘슬을 문 심판이 있다. 다섯 곳에 번호가 붙어 있다">
+          <defs>
+            <filter id="m-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#2a1f12" flood-opacity=".28"/></filter>
+            <g id="m-keeper">
+              <circle cx="0" cy="-150" r="30" fill="#f2c9a5"/>
+              <path d="M-30 -160 a30 30 0 0 1 60 -4 q-30 -14 -60 4z" fill="#0f1524"/>
+              <circle cx="-10" cy="-148" r="4" fill="#0f1524"/><circle cx="10" cy="-148" r="4" fill="#0f1524"/>
+              <path d="M-46 -112 h92 l8 92 h-108z" fill="#14c8a6"/>
+              <path d="M-46 -104 L-120 -160 M46 -104 L120 -160" stroke="#14c8a6" stroke-width="26" stroke-linecap="round"/>
+              <circle cx="-126" cy="-166" r="17" fill="#ffd36a"/><circle cx="126" cy="-166" r="17" fill="#ffd36a"/>
+              <path d="M-40 -20 h80 v34 h-80z" fill="#0f1524"/>
+              <path d="M-28 14 L-56 70 M28 14 L56 70" stroke="#0f1524" stroke-width="24" stroke-linecap="round"/>
+            </g>
+            <g id="m-kicker">
+              <path d="M-26 110 L-34 200 M26 110 L40 196" stroke="#f2c9a5" stroke-width="26" stroke-linecap="round"/>
+              <path d="M-34 186 v30 M40 182 v30" stroke="#ff5a3c" stroke-width="28" stroke-linecap="round"/>
+              <path d="M-50 226 h34 M26 222 h36" stroke="#0f1524" stroke-width="18" stroke-linecap="round"/>
+              <path d="M-52 60 h104 l6 66 h-116z" fill="#0f1524"/>
+              <path d="M-58 -50 q58 -22 116 0 l8 116 h-132z" fill="#ff5a3c"/>
+              <path d="M-58 -42 L-86 60 M58 -42 L86 60" stroke="#ff5a3c" stroke-width="28" stroke-linecap="round"/>
+              <circle cx="-88" cy="70" r="15" fill="#f2c9a5"/><circle cx="88" cy="70" r="15" fill="#f2c9a5"/>
+              <path d="M-14 8 h28 M0 8 v54" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="-42" cy="-88" r="10" fill="#f2c9a5"/><circle cx="42" cy="-88" r="10" fill="#f2c9a5"/>
+              <rect x="-16" y="-62" width="32" height="20" fill="#e8b892"/>
+              <circle cx="0" cy="-92" r="42" fill="#0f1524"/>
+            </g>
+            <g id="m-ref">
+              <circle cx="0" cy="-150" r="28" fill="#f2c9a5"/>
+              <path d="M-28 -158 a28 28 0 0 1 56 -4 q-28 -12 -56 4z" fill="#6e6e69"/>
+              <circle cx="-14" cy="-150" r="3.5" fill="#0f1524"/>
+              <rect x="-40" y="-150" width="18" height="10" rx="4" fill="#ffd36a"/>
+              <path d="M-42 -112 h84 l6 92 h-96z" fill="#0f1524"/>
+              <path d="M-30 -104 L-58 -150" stroke="#0f1524" stroke-width="22" stroke-linecap="round"/>
+              <path d="M40 -104 L54 -30" stroke="#0f1524" stroke-width="22" stroke-linecap="round"/>
+              <path d="M-36 -20 h72 v30 h-72z" fill="#2f3b5c"/>
+              <path d="M-22 10 L-26 76 M22 10 L26 76" stroke="#0f1524" stroke-width="20" stroke-linecap="round"/>
+            </g>
+          </defs>
+          <!-- 관중석 -->
+          <g class="who crowd-g" data-k="4" tabindex="0" role="button" aria-label="5번 관중">
+            <path d="M0 64 V18 Q200 -8 400 18 V64 Z" fill="#2f3b5c"/>
+            <g id="mCrowd"></g>
+          </g>
+          <!-- 잔디와 골대 -->
+          <path d="M-10 330 L40 64 H360 L410 330Z" fill="#3fae6a"/>
+          <path d="M40 64 H360 L372 120 H28Z" fill="#46b873"/>
+          <path d="M20 170 H380 L392 240 H8Z" fill="#46b873"/>
+          <path d="M96 64 L80 156 H320 L304 64" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+          <path d="M116 150 V58 H284 V150" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" filter="url(#m-sh)"/>
+          <g stroke="#fff" stroke-opacity=".5" stroke-width="1.2"><path d="M136 62 V150 M156 62 V150 M176 62 V150 M196 62 V150 M216 62 V150 M236 62 V150 M256 62 V150 M120 82 H280 M120 104 H280 M120 126 H280"/></g>
+          <!-- 골키퍼 -->
+          <g class="who" data-k="3" tabindex="0" role="button" aria-label="4번 골키퍼">
+            <g class="lift" data-lift="3"><g transform="translate(200 128) scale(.31)" filter="url(#m-sh)"><use href="#m-keeper" class="paper-o" stroke-width="18"/><use href="#m-keeper"/></g></g>
+          </g>
+          <!-- 공 -->
+          <g transform="translate(222 286)" filter="url(#m-sh)"><circle r="13" fill="#fff" stroke="#0f1524" stroke-width="2.4"/><path d="M0 -5 l4.5 3.3 -1.7 5.2 h-5.6 l-1.7 -5.2z" fill="#0f1524"/></g>
+          <!-- 키커 (머리와 발 두 곳) -->
+          <g class="lift" data-lift="01"><g transform="translate(160 226) scale(.42)" filter="url(#m-sh)"><use href="#m-kicker" class="paper-o" stroke-width="20"/><use href="#m-kicker"/></g></g>
+          <!-- 심판 -->
+          <g class="who" data-k="2" tabindex="0" role="button" aria-label="3번 심판의 휘슬">
+            <g class="lift" data-lift="2"><g transform="translate(346 250) scale(.36)" filter="url(#m-sh)"><use href="#m-ref" class="paper-o" stroke-width="20"/><use href="#m-ref"/></g></g>
+          </g>
+          <!-- 번호 -->
+          <g class="who spot" data-k="0" tabindex="0" role="button" aria-label="1번 키커의 머리"><circle class="hit" cx="160" cy="180" r="30" fill="transparent"/><circle class="ring" cx="194" cy="168" r="11"/><text class="rnum" x="194" y="172">1</text></g>
+          <g class="who spot" data-k="1" tabindex="0" role="button" aria-label="2번 키커의 발"><circle class="hit" cx="166" cy="306" r="26" fill="transparent"/><circle class="ring" cx="118" cy="300" r="11"/><text class="rnum" x="118" y="304">2</text></g>
+          <g class="spot" data-k="2" pointer-events="none"><circle class="ring" cx="372" cy="176" r="11"/><text class="rnum" x="372" y="180">3</text></g>
+          <g class="spot" data-k="3" pointer-events="none"><circle class="ring" cx="252" cy="92" r="11"/><text class="rnum" x="252" y="96">4</text></g>
+          <g class="spot" data-k="4" pointer-events="none"><circle class="ring" cx="372" cy="36" r="11"/><text class="rnum" x="372" y="40">5</text></g>
+        </svg>
+        <div class="mind-bubble" hidden></div>
+      </div>
+      <div class="mind-note" aria-live="polite"></div>
+      <div class="mind-nav"><button type="button" class="mind-prev">◂ 이전</button><button type="button" class="mind-next">1번부터 보기 ▸</button></div>
+      <figcaption>말풍선은 연구 내용을 바탕으로 지어낸 대사입니다. 설명은 아래 ‘참고한 자료’의 연구(Beilock 외 2002, Jordet &amp; Hartman 2008, Jordet 외 2009, Clarke 외 2020)를 따랐습니다.</figcaption>
+    </figure>
+
+    <p>두 번째 함정은 특히 재미있습니다. 미국 심리학자 사이언 베일락 연구진은 경험 많은 골프 선수에게 퍼팅하면서 ‘클럽이 언제 멈추는지’처럼 동작 하나하나에 집중하게 했습니다. 그랬더니 다른 일을 하면서 칠 때보다 오히려 정확도가 떨어졌습니다. 축구 드리블도 마찬가지였습니다. 반대로 처음 배우는 사람은 동작에 집중할 때 더 잘했습니다. 익숙한 기술은 몸에 맡겨야 잘 되고, 압박이 몸을 붙잡고 조종하게 만들 때 흔들린다는 뜻입니다. 계단을 내려가면서 발 하나하나를 생각하면 오히려 발이 꼬이는 것과 비슷합니다.</p>
+
+    <h2>휘슬이 울리면, 서두르고 싶어진다</h2>
+    <p>압박이 괴로우면 사람은 그 순간을 얼른 끝내 버리고 싶어집니다. 요르데 연구진은 승부차기 366개를 다시 분석해 심판이 휘슬을 분 뒤 키커가 달려 나가기까지 걸린 시간을 쟀습니다. 빨리 뛰어나간 킥일수록 덜 들어갔습니다.</p>
+
+    <figure class="infog" id="rush">
+      <div class="ig-head"><span class="ig-title">휘슬 뒤 얼마 만에 출발했나, 10번 차면 몇 골?</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="balls">
+        <div class="ball-row hot" data-goal="6" data-pct="약 57%"><span class="lb">0.2초도 안 돼<small>휘슬과 거의 동시에</small></span><div class="bs"></div></div>
+        <div class="ball-row" data-goal="8" data-pct="약 80%" style="--t:.8s"><span class="lb">1초 넘게 기다림<small>숨을 고르고 출발</small></span><div class="bs"></div></div>
+      </div>
+      <div class="ball-key"><span><i></i>골</span><span><i class="m"></i>실축·선방</span></div>
+      <figcaption>월드컵·유럽선수권·유럽 챔피언스리그 승부차기 37번, 킥 366개를 분석한 Jordet, Hartman &amp; Sigmundstad(2009, Psychology of Sport and Exercise)의 결과를 영국심리학회 연구 소식(Research Digest)이 정리한 수치입니다. 공은 반올림해 그렸습니다.</figcaption>
+    </figure>
+
+    <p>잉글랜드는 이 문제를 정면으로 고쳤습니다. 영국 일간지 데일리 메일 보도에 따르면, 그동안 잉글랜드 선수들은 휘슬이 울린 뒤 평균 0.28초 만에 달려 나갔습니다. 1996년 유럽선수권 준결승에서 직접 승부차기를 실축했던 가레스 사우스게이트는 감독이 되자 승부차기를 매일 연습시켰고, 지친 상태를 흉내 내려고 훈련이 끝날 무렵에 차게 했습니다. 선수들에게는 서두르지 말고 공 앞에서 숨을 두 번 쉬라고 했고, 찰 곳은 훈련 때 미리 정해 바꾸지 않게 했습니다.</p>
+    <p>2018년 7월 3일 러시아 월드컵 16강 콜롬비아전, 잉글랜드는 승부차기에서 4대3으로 이겼습니다. 월드컵 역사상 첫 승부차기 승리였습니다. 키커 키어런 트리피어는 “연습하고 또 연습한 게 통했다”고 말했습니다.</p>
+
+    <h2>루틴, 늘 같은 순서의 힘</h2>
+    <p>자유투를 쏘기 전 농구 선수들을 잘 보면 저마다 정해진 동작이 있습니다. 공을 몇 번 튕기고, 숨을 내쉬고, 림을 바라본 뒤 쏩니다. 이렇게 경기 동작 직전에 늘 같은 순서로 하는 행동을 <strong>수행 전 루틴</strong>이라고 합니다.</p>
+    <p>루틴이 정말 도움이 될까요? 호주의 연구진은 NBA 플레이오프 14경기의 자유투 284개를 영상으로 분석했습니다. 선수마다 평소에 가장 자주 하는 동작 순서를 찾은 뒤, 그 순서를 지킨 슛과 벗어난 슛을 비교했습니다. 순서를 지켰을 때 83.8%, 벗어났을 때 71.4%가 들어갔습니다. 루틴이 길든 짧든 시간은 상관이 없었습니다. 중요한 것은 늘 같은 순서였습니다.</p>
+
+    <figure class="infog rt" id="rt">
+      <div class="ig-head"><span class="ig-title">자유투 루틴 따라 하기</span><button type="button" class="rt-btn rt-play">루틴 재생 ▶</button></div>
+      <div class="rt-stage">
+        <svg viewBox="0 0 400 250" role="img" aria-label="농구 코트 왼쪽의 자유투 라인에 선수가 공을 들고 서 있고 오른쪽 위에 골대가 있다. 단계를 누르면 공 튕기기, 숨 내쉬기, 림 앞쪽 바라보기, 슛 장면이 나온다">
+          <defs>
+            <filter id="r-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#2a1f12" flood-opacity=".26"/></filter>
+            <g id="r-player">
+              <path d="M-14 50 L-20 120 M14 50 L22 120" stroke="#2f3b5c" stroke-width="16" stroke-linecap="round"/>
+              <path d="M-26 122 h14 M18 122 h16" stroke="#0f1524" stroke-width="10" stroke-linecap="round"/>
+              <path d="M-26 0 h52 l4 34 h-60z" fill="#0f1524"/>
+              <path d="M-28 -66 q28 -10 56 0 l4 70 h-64z" fill="#ff5a3c"/>
+              <text x="0" y="-26" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">24</text>
+              <path d="M22 -58 L40 -30 L52 -44" stroke="#f2c9a5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="-8" y="-82" width="16" height="16" fill="#e8b892"/>
+              <circle cx="4" cy="-98" r="22" fill="#f2c9a5"/>
+              <path d="M-18 -100 a22 22 0 0 1 42 -6 q-20 -10 -42 6z" fill="#0f1524"/>
+              <circle cx="14" cy="-100" r="3" fill="#0f1524"/>
+            </g>
+          </defs>
+          <rect x="0" y="196" width="400" height="54" fill="#e9c98f"/>
+          <path d="M0 196 H400" stroke="#c99a5c" stroke-width="2"/>
+          <path d="M70 196 L60 214" stroke="#fff" stroke-width="5"/>
+          <text x="38" y="236" class="ts">자유투 라인</text>
+          <!-- 골대 -->
+          <rect x="364" y="30" width="8" height="166" fill="#8c8a84"/>
+          <rect x="346" y="40" width="10" height="56" fill="#fff" stroke="#0f1524" stroke-width="2"/>
+          <path d="M300 84 h46" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/>
+          <path d="M304 86 l6 22 h26 l6 -22" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+          <!-- 3단계: 시선 -->
+          <g class="rx rx3">
+            <path class="sight" d="M104 92 L304 84" stroke="#ff5a3c" stroke-width="2.4" fill="none" stroke-dasharray="4 5"/>
+            <circle class="aim" cx="304" cy="84" r="6" fill="none" stroke="#ff5a3c" stroke-width="2.5"/>
+          </g>
+          <!-- 선수 -->
+          <g transform="translate(88 182) scale(.82)" filter="url(#r-sh)"><use href="#r-player" class="paper-o" stroke-width="14"/><use href="#r-player"/></g>
+          <!-- 들고 있는 공 -->
+          <g class="hold"><g class="bounce"><circle cx="134" cy="136" r="13" fill="#f08a3c" stroke="#0f1524" stroke-width="2"/><path d="M121 136 h26 M134 123 v26 M125 127 q9 9 0 18 M143 127 q-9 9 0 18" stroke="#0f1524" stroke-width="1.4" fill="none"/></g></g>
+          <!-- 2단계: 숨 -->
+          <g class="rx rx2"><circle class="puff" cx="112" cy="102" r="6" fill="#c9e7f5"/><circle class="puff p2" cx="114" cy="98" r="5" fill="#c9e7f5"/></g>
+          <!-- 1단계 표시 -->
+          <g class="rx rx1"><text x="150" y="190" class="tb" fill="#0f1524">통, 통, 통</text></g>
+          <!-- 4단계: 슛 -->
+          <g class="rx rx4"><g class="flyball"><circle cx="110" cy="90" r="13" fill="#f08a3c" stroke="#0f1524" stroke-width="2"/><path d="M97 90 h26 M110 77 v26" stroke="#0f1524" stroke-width="1.4"/></g><text x="262" y="140" class="tbrand">슉!</text></g>
+        </svg>
+      </div>
+      <div class="rt-steps" role="group" aria-label="루틴 단계">
+        <button type="button" data-s="1"><b>1</b>공 세 번 튕기기</button>
+        <button type="button" data-s="2"><b>2</b>숨 길게 내쉬기</button>
+        <button type="button" data-s="3"><b>3</b>림 앞쪽 한 점 보기</button>
+        <button type="button" data-s="4"><b>4</b>생각 멈추고 쏘기</button>
+      </div>
+      <div class="rt-say" aria-live="polite">‘루틴 재생’을 누르거나 단계를 하나씩 눌러 보세요. 예로 든 루틴이고, 실제 선수마다 순서와 동작은 다릅니다.</div>
+      <div class="bars" style="margin-top:6px">
+        <div class="bar-row"><span>순서 지킴</span><div class="bar best" style="--w:83.8%;--t:.2s"><i></i><em>83.8%</em></div></div>
+        <div class="bar-row"><span>순서 벗어남</span><div class="bar" style="--w:71.4%;--t:.5s"><i></i><em>71.4%</em></div></div>
+      </div>
+      <figcaption>막대는 NBA 플레이오프 자유투 284개의 성공률입니다. 출처: Lonsdale &amp; Tam(2008), Journal of Sports Sciences.</figcaption>
+    </figure>
+
+    <p>루틴이 통하는 까닭은 앞에서 본 함정을 하나씩 막아 주기 때문입니다. 늘 하던 동작은 몸을 연습 때 상태로 데려오고, 숨을 고르는 단계는 서두르지 않게 붙잡아 줍니다. 눈과 생각을 목표 한 점에 묶어 두면 걱정이 끼어들 자리가 줄고, 마지막에 생각을 멈추면 몸에 기술을 맡길 수 있습니다.</p>
+    <p>그런데 루틴은 <a href="../16_야구파울라인징크스/index.html">16번 글의 야구 징크스</a>와 비슷해 보입니다. 파울라인을 밟지 않는 것도 늘 같은 행동이니까요. 둘은 무엇이 다를까요?</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">루틴과 징크스, 닮았지만 다르다</span></div>
+      <div class="vs-grid">
+        <div class="vs-card r">
+          <svg viewBox="0 0 120 90" aria-hidden="true">
+            <circle cx="60" cy="45" r="36" fill="#ffe9e3"/>
+            <circle cx="60" cy="45" r="22" fill="#fff" stroke="#ff5a3c" stroke-width="3"/>
+            <circle cx="60" cy="45" r="9" fill="#ff5a3c"/>
+            <path d="M14 18 L52 41" stroke="#0f1524" stroke-width="3" stroke-linecap="round"/><path d="M52 41 l-10 -1 4 -7z" fill="#0f1524"/>
+            <path d="M10 70 h22 M10 78 h14" stroke="#8c8a84" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h4>루틴</h4>
+          <span class="tag">경기력을 위해 · 내가 조절하는 것</span>
+          <ul><li>단계마다 이유가 있다(몸 깨우기, 숨 고르기, 목표 보기)</li><li>상황이 바뀌면 고쳐서 쓴다</li><li>빠뜨려도 ‘망했다’가 아니라 다시 하면 된다</li></ul>
+        </div>
+        <div class="vs-card j">
+          <svg viewBox="0 0 120 90" aria-hidden="true">
+            <path d="M60 14 l9 18 20 3 -14 14 3 20 -18 -9 -18 9 3 -20 -14 -14 20 -3z" fill="#ffd36a" stroke="#c99a1d" stroke-width="2"/>
+            <path d="M18 80 H102" stroke="#fff" stroke-width="5"/><path d="M18 80 H102" stroke="#8c8a84" stroke-width="2" stroke-dasharray="5 4"/>
+            <path d="M34 72 q4 -10 10 0" stroke="#0f1524" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <h4>징크스</h4>
+          <span class="tag">운을 위해 · 결과와 상관없는 것</span>
+          <ul><li>행동과 경기 사이에 이유가 없다</li><li>안 하면 불안해지기 쉽다</li><li>마음을 편하게 해 준다면 도움이 될 수도 있다</li></ul>
+        </div>
+      </div>
+      <figcaption>둘 다 마음을 안정시킨다는 점은 같습니다. 다만 루틴은 주의와 몸을 준비시키는 ‘이유 있는 순서’라서 연습으로 다듬을 수 있습니다.</figcaption>
+    </figure>
+
+    <h2>압박에 미리 익숙해지기</h2>
+    <p>루틴은 조용한 연습장에서만 지키면 소용이 없습니다. 그래서 한국 양궁 대표팀은 큰 국제대회를 앞두고 야구장으로 갑니다. 2018년부터 광주-기아 챔피언스필드에서 관중 함성, 응원, 장내 방송, 전광판 속에서 활을 쏘며 평소 루틴을 지키는 훈련을 해 왔습니다. 2026년 9월에도 아이치·나고야 아시안게임을 앞두고 대표 선수 12명이 이 훈련을 했습니다.</p>
+
+    <figure class="infog ar" id="ar">
+      <div class="ig-head"><span class="ig-title">같은 루틴, 다른 소음</span></div>
+      <div class="ar-stage">
+        <svg viewBox="0 0 400 220" role="img" aria-label="왼쪽에 활을 당긴 궁사, 오른쪽에 과녁이 있다. 단추를 누르면 배경이 조용한 훈련장에서 관중이 가득한 야구장으로 바뀐다">
+          <defs>
+            <filter id="a-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#2a1f12" flood-opacity=".26"/></filter>
+            <g id="a-archer">
+              <path d="M-12 40 L-18 110 M12 40 L18 110" stroke="#0f1524" stroke-width="15" stroke-linecap="round"/>
+              <path d="M-24 112 h12 M14 112 h14" stroke="#0f1524" stroke-width="9" stroke-linecap="round"/>
+              <path d="M-24 -60 q24 -8 48 0 l4 102 h-56z" fill="#fff"/>
+              <path d="M-24 -60 q24 -8 48 0 l1 20 h-50z" fill="#ff5a3c"/>
+              <path d="M18 -50 L80 -52" stroke="#f2c9a5" stroke-width="11" stroke-linecap="round"/>
+              <path d="M-6 -50 L-26 -36 L10 -56" stroke="#f2c9a5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="-6" y="-76" width="14" height="16" fill="#e8b892"/>
+              <circle cx="2" cy="-92" r="20" fill="#f2c9a5"/>
+              <path d="M-18 -94 a20 20 0 0 1 40 -6 q-18 -8 -40 6z" fill="#0f1524"/>
+              <circle cx="12" cy="-94" r="3" fill="#0f1524"/>
+              <path d="M82 -112 q30 60 0 120" stroke="#2f3b5c" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M82 -112 L-14 -54 L82 8" stroke="#8c8a84" stroke-width="1.4" fill="none"/>
+            </g>
+          </defs>
+          <!-- 조용한 배경 -->
+          <g class="quiet"><rect x="0" y="0" width="400" height="160" fill="#eaf3ea"/><path d="M0 120 q60 -30 120 -6 t120 -10 t160 4 V160 H0z" fill="#cfe3cf"/><text x="12" y="22" class="ts">진천 국가대표선수촌 양궁장</text></g>
+          <!-- 야구장 배경 -->
+          <g class="loud"><rect x="0" y="0" width="400" height="160" fill="#2f3b5c"/><g id="aCrowd"></g><rect x="296" y="10" width="92" height="40" fill="#0f1524" stroke="#ffd36a" stroke-width="2"/><text x="342" y="36" text-anchor="middle" class="tw">화이팅!</text></g>
+          <rect x="0" y="160" width="400" height="60" fill="#3fae6a"/>
+          <!-- 과녁 -->
+          <g transform="translate(340 112)" filter="url(#a-sh)"><rect x="-4" y="22" width="8" height="70" fill="#8c6d3f"/><circle r="40" fill="#fff" stroke="#0f1524" stroke-width="1.5"/><circle r="32" fill="#0f1524"/><circle r="24" fill="#3aa7e0"/><circle r="16" fill="#ff5a3c"/><circle r="8" fill="#ffd36a"/></g>
+          <!-- 궁사 -->
+          <g transform="translate(60 150) scale(.8)" filter="url(#a-sh)"><use href="#a-archer" class="paper-o" stroke-width="14"/><use href="#a-archer"/></g>
+          <!-- 화살 -->
+          <g class="arrow"><path d="M108 108 H128" stroke="#0f1524" stroke-width="2.6"/><path d="M128 104 l8 4 -8 4z" fill="#0f1524"/><path d="M106 104 l6 4 -6 4" fill="none" stroke="#ff5a3c" stroke-width="2"/></g>
+          <g class="hit"><text x="340" y="66" text-anchor="middle" class="tbrand">10점</text></g>
+          <!-- 함성 말풍선 -->
+          <g class="loud">
+            <g class="shout"><rect x="112" y="20" width="84" height="30" rx="14" fill="#fff" stroke="#0f1524" stroke-width="2"/><text x="154" y="40" text-anchor="middle" class="tb">와아아!</text></g>
+            <g class="shout b"><rect x="200" y="58" width="92" height="30" rx="14" fill="#fff" stroke="#0f1524" stroke-width="2"/><text x="246" y="78" text-anchor="middle" class="tb">삐익~ 쾅!</text></g>
+          </g>
+        </svg>
+      </div>
+      <div class="ar-row"><button type="button" class="ar-btn ar-move">야구장으로 옮기기 🏟</button><button type="button" class="ar-btn main ar-shoot">루틴대로 쏘기 ▶</button></div>
+      <figcaption>훈련 장면을 단순하게 그린 그림입니다. 훈련 내용은 머니투데이 김동윤 기자 보도(2026.9.11)를 따랐습니다.</figcaption>
+    </figure>
+
+    <p>국가대표 김우진 선수는 이렇게 말했습니다. “우리도 다 같은 사람이다. 많은 관중 앞에 나가서 무언가를 하면 긴장되고 부끄러운 것도 똑같다.” 긴장하지 않는 사람이 이기는 것이 아니라, 긴장 속에서도 하던 대로 하는 연습을 한 사람이 이긴다는 뜻입니다.</p>
+    <p>실험실 연구도 같은 이야기를 합니다. 베일락 연구진은 골프를 처음 배우는 사람들을 세 모둠으로 나눠 퍼팅을 익히게 했습니다. 한 모둠은 그냥 연습했고, 한 모둠은 다른 과제를 하며 연습했고, 한 모둠은 ‘프로 선수들이 영상을 보고 평가한다’는 말을 듣고 카메라 앞에서 연습했습니다. 상금이 걸린 시험에서 앞의 두 모둠은 성적이 떨어졌지만, 카메라 앞에서 연습한 모둠은 오히려 더 잘했습니다. 남이 지켜보는 느낌에 미리 익숙해진 덕분입니다.</p>
+
+    <h2>시험장과 발표장에서도 통할까</h2>
+    <p>결정적 순간은 운동장에만 있지 않습니다. 시험지를 받는 순간, 수행평가 자유투를 던지는 순간, 반 친구들 앞에서 발표를 시작하는 순간도 같은 원리가 작동합니다. 연구자들도 학생과 일반인을 대상으로 압박을 이기는 방법을 실험했습니다.</p>
+    <p><strong>걱정을 미리 꺼내 놓기.</strong> 미국 시카고대학교 연구진은 고등학교 1학년 학생들에게 기말시험 직전 10분 동안 시험에 대한 걱정을 솔직하게 글로 쓰게 했습니다. 시험 불안이 큰 학생들 가운데 글을 쓴 학생은 평균 B+, 쓰지 않은 학생은 B−를 받았습니다. 머릿속 자리를 차지하던 걱정을 종이에 옮겨 놓은 셈입니다.</p>
+    <p><strong>긴장을 ‘설렘’이라고 부르기.</strong> 미국 하버드 경영대학원 연구진은 사람들에게 노래방 기계로 노래를 부르게 하면서, 부르기 전에 자기 기분을 소리 내 말하게 했습니다. 두근거리는 몸은 같아도 그 느낌을 무엇이라고 부르느냐에 따라 점수가 달랐습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">노래 부르기 전에 한 말, 노래 점수는?</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="bars">
+        <div class="bar-row"><span>“설렌다”</span><div class="bar best" style="--w:80%;--t:.1s"><i></i><em>80%</em></div></div>
+        <div class="bar-row"><span>“차분하다” 등</span><div class="bar" style="--w:69%;--t:.4s"><i></i><em>69%</em></div></div>
+        <div class="bar-row"><span>“불안하다”</span><div class="bar" style="--w:53%;--t:.7s"><i></i><em>53%</em></div></div>
+      </div>
+      <figcaption>음 높이, 박자, 크기로 매긴 노래 점수입니다. ‘차분하다’ 등은 차분하다·화난다·슬프다고 말한 사람들입니다. 같은 연구에서 수학 문제도 ‘설레 보자’는 문장을 읽은 사람이 평균 8% 더 잘 풀었습니다. 출처: Brooks(2014), Journal of Experimental Psychology: General(미국심리학회 보도자료 2013.12.23).</figcaption>
+    </figure>
+
+    <p>이제 선수들의 방법을 모아 나만의 루틴을 만들어 볼 차례입니다. 상황을 고르고, 몸·숨·눈·말에서 하나씩 골라 보세요. 정한 루틴은 연습 때부터 똑같이 해야 결정적 순간에 힘을 냅니다.</p>
+
+    <figure class="infog" id="my">
+      <div class="ig-head"><span class="ig-title">나만의 4단계 루틴 만들기</span><button type="button" class="ig-replay my-reset">다시 고르기 ↻</button></div>
+      <div class="my-sit" role="group" aria-label="상황 고르기"></div>
+      <div class="my-rows"></div>
+      <div class="my-card" aria-live="polite"></div>
+    </figure>
+
+    <p>루틴은 압박을 없애 주는 마법이 아닙니다. 긴장은 결정적 순간에 누구에게나 찾아옵니다. 루틴은 그 긴장 속에서도 ‘늘 하던 나’로 돌아가는 길을 미리 닦아 두는 일입니다. 그리고 걱정이 너무 커서 일상이 힘들 정도라면 혼자 버티기보다 선생님이나 상담 선생님께 이야기하는 것이 먼저입니다.</p>
+
+    <div class="summary3">
+      <span class="s-title">📌 3줄 요약</span>
+      <ol>
+        <li>결정적 순간에는 잘하던 선수도 흔들린다. NBA 자유투는 아주 접전인 경기 마지막 몇 초에 평소보다 5~10%포인트 덜 들어갔고, 승부차기는 ‘못 넣으면 지는 킥’에서 실축이 많았다.</li>
+        <li>압박은 걱정이 머릿속 자리를 차지하게 하고, 저절로 되던 동작을 하나하나 의식하게 만들며, 빨리 끝내고 싶어 서두르게 한다. 휘슬 뒤 0.2초 안에 출발한 킥은 약 57%, 1초 넘게 기다린 킥은 약 80%가 들어갔다.</li>
+        <li>늘 같은 순서의 루틴(자유투 83.8% 대 71.4%)과 시끄러운 곳에서의 연습이 압박을 이기게 돕는다. 시험 전 걱정 쓰기, 긴장을 ‘설렘’이라 부르기처럼 학생도 바로 써 볼 수 있다.</li>
+      </ol>
+    </div>
+
+    <blockquote class="fact"><span class="q">생각해보기 ▸</span> 내가 가장 떨렸던 순간(시합, 시험, 발표)을 떠올려 봅시다. 그때 머릿속에서 일어난 일은 위 그림의 다섯 함정 가운데 무엇과 가장 닮았나요? 다음에 같은 순간이 오면 쓸 수 있는 루틴을 친구와 함께 만들어 보고, 연습 때부터 똑같이 해 봅시다.</blockquote>
+
+    <p class="refs"><b>참고한 자료</b> · Jordet, G. &amp; Hartman, E.(2008), 「Avoidance motivation and choking under pressure in soccer penalty shootouts」, Journal of Sport &amp; Exercise Psychology 30 · Jordet, G., Hartman, E. &amp; Sigmundstad, E.(2009), 「Temporal links to performing under pressure in international soccer penalty shootouts」, Psychology of Sport and Exercise 10(6) · British Psychological Society Research Digest, 「Football players who rush penalty kicks are less likely to score」 · Cao, Z., Price, J. &amp; Stone, D.(2011), 「Performance Under Pressure in the NBA」, Journal of Sports Economics 12(3) · Beilock, S. L., Carr, T. H., MacMahon, C. &amp; Starkes, J. L.(2002), 「When paying attention becomes counterproductive」, Journal of Experimental Psychology: Applied 8(1) · Beilock, S. L. &amp; Carr, T. H.(2001), Journal of Experimental Psychology: General(미국심리학회 Monitor on Psychology 2002년 2월호 소개) · Clarke, P., Sheffield, D. &amp; Akehurst, S.(2020), 「Personality Predictors of Yips and Choking Susceptibility」, Frontiers in Psychology · Lonsdale, C. &amp; Tam, J. T. M.(2008), 「On the temporal and behavioural consistency of pre-performance routines」, Journal of Sports Sciences · Ramirez, G. &amp; Beilock, S. L.(2011), 「Writing about testing worries boosts exam performance in the classroom」, Science(시카고대학교 보도 2011.1.13) · Brooks, A. W.(2014), 「Get excited: reappraising pre-performance anxiety as excitement」, Journal of Experimental Psychology: General(미국심리학회 보도자료 2013.12.23) · 독일축구협회(DFB) 데이터센터, 2002 월드컵 8강 스페인-대한민국 기록 · 경향신문, 한국-스페인 8강 승부차기 보도(2002.6.22) · ESPN, Mark Ogden, 잉글랜드 콜롬비아전 승부차기 기사(2018.7.3) · FIFA, 「Southgate's England banish penalty demons」(2018.7.4) · 데일리 메일 매트 로턴 기사(뉴질랜드 헤럴드 전재), 잉글랜드 승부차기 준비 과정 · 머니투데이 김동윤, 「한국 양궁은 왜 2018년부터 광주 챔필 찾았나」(2026.9.11)</p>
+  </div>
+</article>
+
+<div class="source">
+  <div class="box">
+    <span>새로 쓴 글 ·</span> <b>스포츠 도슨트</b>
+    <span>· 작성 <b>2026년 12월</b></span>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" href="../36_e스포츠산업의직업/index.html"><span class="lbl">◂ 이전 주제</span><br><span class="ttl">프로게이머 말고도 많다, e스포츠 경기장의 직업 지도</span></a>
+</nav>
+
+<footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
+
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.3 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay:not(.mind-reset):not(.my-reset)');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+
+/* 공 열 개 줄 */
+document.querySelectorAll('.ball-row').forEach(function (r) {
+  var g = +r.getAttribute('data-goal'), box = r.querySelector('.bs'), h = '';
+  for (var i = 0; i < 10; i++) h += '<i class="' + (i < g ? 'g' : 'm') + '" style="--i:' + i + '"></i>';
+  box.innerHTML = h + '<em>' + r.getAttribute('data-pct') + '</em>';
+  box.setAttribute('aria-label', '10번 중 약 ' + g + '골, ' + r.getAttribute('data-pct'));
+});
+
+/* 관중 점 */
+function crowd(id, rows, x0, x1, colors) {
+  var g = document.getElementById(id); if (!g) return;
+  var h = '', j = 0;
+  rows.forEach(function (r, ri) {
+    for (var x = x0 + (ri % 2) * 7; x < x1; x += 14) {
+      h += '<circle class="cd fan" style="--j:' + (j++ % 9) + '" cx="' + x + '" cy="' + r + '" r="5.2" fill="' + colors[(x * 7 + ri * 3) % colors.length] + '"/>';
+    }
+  });
+  g.innerHTML = h;
+}
+var COLS = ['#ff5a3c', '#ffd36a', '#14c8a6', '#fffdf6', '#f2c9a5', '#ffb4a3'];
+crowd('mCrowd', [24, 38, 52], 10, 392, COLS);
+crowd('aCrowd', [70, 86, 102, 118, 134, 150], 6, 396, COLS);
+
+/* ① 키커의 머릿속 */
+(function () {
+  var fig = document.getElementById('mind'); if (!fig) return;
+  var stage = fig.querySelector('.mind-stage'), svg = stage.querySelector('svg');
+  var bub = fig.querySelector('.mind-bubble'), note = fig.querySelector('.mind-note');
+  var prev = fig.querySelector('.mind-prev'), next = fig.querySelector('.mind-next');
+  var K = [
+    { lift: '01', at: [160, 160], think: true, say: '못 넣으면 다 나 때문이야… 뉴스에 나오면 어떡하지?',
+      trap: '걱정이 머릿속 자리를 차지한다', tag: '주의 분산',
+      d: '사람이 한꺼번에 붙잡고 있을 수 있는 생각의 양은 정해져 있습니다. ‘실축하면 어쩌지’라는 걱정이 그 자리를 차지하면 킥에 쓸 주의가 줄어듭니다. 심리학에서는 이것을 주의 분산으로 설명합니다.',
+      fix: '걱정을 미리 글로 꺼내 놓기, 두근거림을 ‘설렘’이라고 불러 보기' },
+    { lift: '01', at: [150, 252], think: true, say: '디딤발은 공 옆에… 발목은 단단히… 무릎은 어떻게 했더라?',
+      trap: '저절로 되던 동작을 하나하나 조종한다', tag: '과잉 의식',
+      d: '수천 번 연습해 몸에 밴 동작을, 압박을 받으면 한 단계씩 의식해서 조종하려 합니다. 숙련된 골프 선수에게 퍼팅 동작 하나하나에 집중하게 했더니 오히려 정확도가 떨어졌습니다.',
+      fix: '동작 말고 ‘왼쪽 아래 구석’처럼 목표 하나만 생각하기' },
+    { lift: '2', at: [340, 160], say: '삑!<small>키커의 속마음: “빨리 차 버리고 끝내자!”</small>',
+      trap: '얼른 끝내 버리고 싶다', tag: '서두르기',
+      d: '압박이 괴로우면 그 순간을 빨리 벗어나고 싶어집니다. 국제대회 승부차기를 분석한 연구에서 휘슬과 거의 동시에 달려 나간 킥일수록 덜 들어갔습니다.',
+      fix: '공 앞에서 숨을 두 번 내쉬고 출발하기' },
+    { lift: '3', at: [200, 66], say: '어디로 찰지 다 보이는데?',
+      trap: '무서운 것을 피하고 싶다', tag: '회피',
+      d: '못 넣으면 팀이 지는 킥에서 키커가 골키퍼를 쳐다보지 않고 등을 돌리는 행동이 더 자주 나왔습니다. 피하고 싶은 마음이 몸짓으로 드러난 것입니다.',
+      fix: '찰 곳을 미리 정하고 끝까지 바꾸지 않기' },
+    { lift: '4', at: [300, 16], say: '우우우~ 실축해라!<small>장내 방송, 카메라, 수만 명의 눈</small>',
+      trap: '낯선 소리와 눈길이 주의를 빼앗는다', tag: '주변 자극',
+      d: '연습장에는 없던 함성과 야유, 카메라가 한꺼번에 몰려옵니다. 익숙하지 않은 자극은 그것만으로 주의를 빼앗아 갑니다.',
+      fix: '시끄럽고 남이 지켜보는 곳에서 미리 연습하기' }
+  ];
+  var cur = -1, seen = {};
+  var lifts = svg.querySelectorAll('.lift'), crowdG = svg.querySelector('.crowd-g');
+  var spots = svg.querySelectorAll('.spot');
+  function placeBubble(k) {
+    var r = stage.getBoundingClientRect(), s = r.width / 400;
+    bub.hidden = false;
+    bub.className = 'mind-bubble' + (k.think ? ' think' : '');
+    bub.innerHTML = k.say;
+    var bw = bub.offsetWidth, bh = bub.offsetHeight;
+    var x = k.at[0] * s, y = k.at[1] * s;
+    var left = Math.max(4, Math.min(r.width - bw - 4, x - bw / 2));
+    var top = y - bh - 12;
+    if (top < -30) top = -30;
+    bub.style.setProperty('--bx', left + 'px');
+    bub.style.setProperty('--by', top + 'px');
+    bub.style.setProperty('--tx', Math.max(16, Math.min(bw - 16, x - left)) + 'px');
+  }
+  function show(i) {
+    cur = i; seen[i] = true;
+    var k = K[i];
+    fig.classList.add('sel');
+    lifts.forEach(function (l) { l.classList.toggle('up', l.getAttribute('data-lift') === k.lift); });
+    crowdG.classList.toggle('up', k.lift === '4');
+    spots.forEach(function (sp) {
+      var n = +sp.getAttribute('data-k');
+      sp.classList.toggle('on', n === i);
+      sp.classList.toggle('seen', !!seen[n] && n !== i);
+    });
+    placeBubble(k);
+    note.innerHTML = '<div class="mind-trap"><span class="n">' + (i + 1) + '</span>' + k.trap + '<span class="tag">' + k.tag + '</span></div>' +
+      '<p class="mind-d">' + k.d + '</p><div class="mind-fix"><b>선수의 대처</b>' + k.fix + '</div>';
+    prev.disabled = i === 0;
+    next.disabled = false;
+    next.textContent = i === K.length - 1 ? '처음으로 ↻' : '다음 ▸';
+  }
+  function reset() {
+    cur = -1; seen = {};
+    fig.classList.remove('sel'); bub.hidden = true;
+    lifts.forEach(function (l) { l.classList.remove('up'); });
+    crowdG.classList.remove('up');
+    spots.forEach(function (sp) { sp.classList.remove('on', 'seen'); });
+    note.innerHTML = '<p class="hint">번호 1~5를 눌러 보세요. 키커의 머리와 발, 심판, 골키퍼, 관중이 차례로 말을 겁니다. 다섯 가지 모두 실제 연구에서 압박이 경기력을 흔드는 길로 꼽힌 것입니다.</p>';
+    prev.disabled = true; next.textContent = '1번부터 보기 ▸';
+  }
+  svg.querySelectorAll('.who').forEach(function (w) {
+    function go() { show(+w.getAttribute('data-k')); }
+    w.addEventListener('click', go);
+    w.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  prev.addEventListener('click', function () { if (cur > 0) show(cur - 1); });
+  next.addEventListener('click', function () { if (cur === K.length - 1) reset(); else show(cur + 1); });
+  fig.querySelector('.mind-reset').addEventListener('click', reset);
+  window.addEventListener('resize', function () { if (cur >= 0) placeBubble(K[cur]); });
+  reset();
+})();
+
+/* ③ 자유투 루틴 */
+(function () {
+  var fig = document.getElementById('rt'); if (!fig) return;
+  var say = fig.querySelector('.rt-say'), btns = fig.querySelectorAll('.rt-steps button');
+  var T = {
+    1: '<b>몸 깨우기.</b> 늘 하던 동작은 몸에 ‘연습 때처럼 하자’는 신호를 보냅니다. 튕기는 횟수는 세 번이든 다섯 번이든 매번 같으면 됩니다.',
+    2: '<b>숨 고르기.</b> 숨을 길게 내쉬며 빨라진 몸을 가라앉히고, 서둘러 쏘지 않게 잠깐 멈춥니다.',
+    3: '<b>목표 한 점.</b> 림 앞쪽 한 점에 눈을 고정하면 걱정이 끼어들 자리가 줄어듭니다. 이 마지막 바라보기를 연구자들은 ‘콰이어트 아이(조용한 눈)’라고 부르고, 숙련자일수록 길다고 합니다.',
+    4: '<b>몸에 맡기기.</b> 팔꿈치 각도 같은 동작은 생각하지 않습니다. 수천 번 연습한 몸이 알아서 하게 둡니다.'
+  };
+  var timer = null;
+  function set(s) {
+    fig.classList.remove('s1', 's2', 's3', 's4');
+    void fig.offsetWidth;
+    if (s) fig.classList.add('s' + s);
+    btns.forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-s') === s); });
+    if (s) say.innerHTML = T[s];
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { clearTimeout(timer); set(+b.getAttribute('data-s')); });
+  });
+  fig.querySelector('.rt-play').addEventListener('click', function () {
+    clearTimeout(timer);
+    var s = 1;
+    (function step() { set(s); if (s < 4) { s++; timer = setTimeout(step, 2200); } })();
+  });
+})();
+
+/* ④ 양궁 */
+(function () {
+  var fig = document.getElementById('ar'); if (!fig) return;
+  var mv = fig.querySelector('.ar-move'), sh = fig.querySelector('.ar-shoot');
+  mv.addEventListener('click', function () {
+    var n = fig.classList.toggle('noisy');
+    fig.classList.remove('shot');
+    mv.textContent = n ? '조용한 훈련장으로 🌳' : '야구장으로 옮기기 🏟';
+  });
+  sh.addEventListener('click', function () {
+    fig.classList.remove('shot'); void fig.offsetWidth;
+    setTimeout(function () { fig.classList.add('shot'); }, 30);
+  });
+})();
+
+/* ⑤ 나만의 루틴 */
+(function () {
+  var fig = document.getElementById('my'); if (!fig) return;
+  var sitBox = fig.querySelector('.my-sit'), rowsBox = fig.querySelector('.my-rows'), card = fig.querySelector('.my-card');
+  var S = [
+    { n: '수행평가 자유투', w: '자유투 라인에 섰을 때',
+      o: { 몸: ['공 세 번 튕기기', '어깨 한 번 돌리기', '발끝을 림에 맞추기'],
+           숨: ['숨 두 번 길게 내쉬기', '코로 들이쉬고 입으로 내쉬기'],
+           눈: ['림 앞쪽 한 점 보기', '림 뒤쪽 고리 보기'],
+           말: ['“하던 대로”', '“설렌다”', '“부드럽게”'] } },
+    { n: '시험 시작 직전', w: '시험지를 받기 직전',
+      o: { 몸: ['손을 꽉 쥐었다 펴기', '발바닥으로 바닥 꾹 누르기', '어깨 한 번 돌리기'],
+           숨: ['숨 두 번 길게 내쉬기', '코로 들이쉬고 입으로 내쉬기'],
+           눈: ['첫 문제 번호 보기', '샤프 끝 한 점 보기'],
+           말: ['“아는 것부터”', '“설렌다”', '“한 문제씩”'] } },
+    { n: '발표 시작 직전', w: '교탁 앞에 섰을 때',
+      o: { 몸: ['양발에 힘을 고르게 싣기', '손을 꽉 쥐었다 펴기', '어깨 한 번 돌리기'],
+           숨: ['숨 두 번 길게 내쉬기', '코로 들이쉬고 입으로 내쉬기'],
+           눈: ['교실 뒤 시계 보기', '고개 끄덕여 줄 친구 한 명 보기'],
+           말: ['“첫 문장만 또박또박”', '“설렌다”', '“천천히”'] } },
+    { n: '배구 서브', w: '서브 라인에 섰을 때',
+      o: { 몸: ['공 두 번 튕기기', '공을 손바닥으로 한 바퀴 돌리기', '발끝을 표적에 맞추기'],
+           숨: ['숨 두 번 길게 내쉬기', '코로 들이쉬고 입으로 내쉬기'],
+           눈: ['상대 코트 빈 곳 한 점 보기', '네트 위 한 뼘 보기'],
+           말: ['“하던 대로”', '“설렌다”', '“가볍게”'] } }
+  ];
+  var KEYS = [['몸', '몸 깨우기'], ['숨', '숨 고르기'], ['눈', '목표 한 점'], ['말', '나에게 한마디']];
+  var si = 0, pick = {};
+  function draw() {
+    var s = S[si];
+    sitBox.innerHTML = S.map(function (x, i) { return '<button type="button" class="chip' + (i === si ? ' on' : '') + '" data-i="' + i + '">' + x.n + '</button>'; }).join('');
+    rowsBox.innerHTML = KEYS.map(function (k) {
+      return '<div class="my-row"><span class="k">' + k[0] + '<small>' + k[1] + '</small></span><div class="opts">' +
+        s.o[k[0]].map(function (t, j) { return '<button type="button" class="chip' + (pick[k[0]] === j ? ' on' : '') + '" data-k="' + k[0] + '" data-j="' + j + '">' + t + '</button>'; }).join('') +
+        '</div></div>';
+    }).join('');
+    var done = KEYS.filter(function (k) { return pick[k[0]] != null; }).length;
+    card.innerHTML = '<span class="t">MY ROUTINE</span><h4>' + s.w + ', 나의 루틴</h4><ol>' +
+      KEYS.map(function (k) {
+        return pick[k[0]] != null ? '<li>' + s.o[k[0]][pick[k[0]]] + '</li>' : '<li class="empty">' + k[1] + ' 고르기</li>';
+      }).join('') + '</ol>' +
+      (done === 4 ? '<p>완성! 다음 연습 때부터 이 순서를 매번 똑같이 해 보세요. 순서를 지키는 것이 시간보다 중요합니다. 시험이라면 전날 밤이나 쉬는 시간에 걱정을 몇 줄 적어 두는 것도 함께 해 보세요.</p>' : '<p>한 줄에 하나씩 고르면 루틴이 완성됩니다. (' + done + '/4)</p>');
+  }
+  fig.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !fig.contains(b)) return;
+    if (b.classList.contains('my-reset')) { pick = {}; draw(); return; }
+    if (b.hasAttribute('data-i')) { si = +b.getAttribute('data-i'); pick = {}; draw(); return; }
+    if (b.hasAttribute('data-k')) { pick[b.getAttribute('data-k')] = +b.getAttribute('data-j'); draw(); }
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
