@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>야구장은 왜 노래방이 될까, 한국과 일본의 응원 문화 · 스포츠 도슨트</title>
+<meta name="description" content="응원단장과 치어리더, 선수마다 다른 응원가, 막대풍선까지. 한국 야구장 응원 문화가 어떻게 생겨났는지, 트럼펫과 북으로 응원하는 일본 야구장과는 무엇이 다른지 야구장 지도로 비교해 본다.">
+<meta property="og:title" content="야구장은 왜 노래방이 될까, 한국과 일본의 응원 문화 · 스포츠 도슨트">
+<meta property="og:description" content="응원단장과 치어리더, 선수별 응원가, 막대풍선. 트럼펫과 북으로 응원하는 일본 야구장과 비교해 본 한국의 응원 문화.">
+<meta property="og:image" content="photo/cover.webp">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 응원 지도(공용 style.css에 더하는 것) */
+.cheer-tabs { display: flex; gap: 6px; margin: 2px 0 10px; }
+.cheer-tabs button { flex: 1; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 10px; font: inherit; font-size: .9rem; font-weight: 800; color: var(--ink-soft); cursor: pointer; letter-spacing: -.02em; }
+.cheer-tabs button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.cheer-state { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .84rem; margin: 0 0 6px; }
+.cheer-state b { font-weight: 800; }
+.cheer-state button { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .78rem; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.cheer-state button:hover { border-color: var(--ink); }
+.cheer-state .chip { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+.cheer svg .field { fill: #e3eedb; stroke: #b9cfae; stroke-width: 1.2; }
+.cheer svg .dirt { fill: #ecdcc4; }
+.cheer svg .chalk { stroke: #fff; stroke-width: 1.6; fill: none; }
+.cheer svg .fence { fill: none; stroke: #8fae80; stroke-width: 2; }
+.cheer svg .stand { fill: #ece9e1; stroke: #d6d1c4; stroke-width: 1; }
+.cheer svg .standA { fill: none; stroke: #ece9e1; stroke-width: 24; }
+.cheer svg .base { fill: #fff; stroke: #c9c2b0; stroke-width: 1; }
+.cheer svg .fan { transition: fill .4s, opacity .4s; }
+.cheer svg .red .fan { fill: #ff8a73; }
+.cheer svg .blue .fan { fill: #6f8fd8; }
+.cheer svg .side { transition: opacity .45s; }
+.cheer.bat-red svg .side.blue, .cheer.bat-blue svg .side.red { opacity: .28; }
+.cheer svg .waves circle { fill: none; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.cheer svg .red .waves circle { stroke: var(--brand); }
+.cheer svg .blue .waves circle { stroke: #2f5bbf; }
+.cheer svg .layer { transition: opacity .45s; }
+.cheer.jp svg .layer.kr, .cheer.kr svg .layer.jp { opacity: 0; pointer-events: none; }
+.cheer svg .ico { fill: var(--ink); }
+.cheer svg .ico-s { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cheer svg .gold { fill: #e2a521; }
+.cheer svg .gold-s { fill: none; stroke: #e2a521; stroke-width: 1.6; stroke-linecap: round; }
+.cheer svg .pill { fill: #fff; stroke: var(--line); stroke-width: 1; }
+.cheer svg .lead-line { fill: none; stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; }
+.cheer svg .big { font-size: 15px; font-weight: 800; }
+.cheer svg .stick { stroke-width: 2.4; stroke-linecap: round; }
+.cheer svg .red .stick { stroke: var(--brand); }
+.cheer svg .blue .stick { stroke: #2f5bbf; }
+@media (prefers-reduced-motion: no-preference) {
+  .cheer.bat-red svg .side.red .waves circle, .cheer.bat-blue svg .side.blue .waves circle { animation: cheer-wave 1.5s ease-out infinite; animation-delay: var(--t, 0s); }
+  .cheer.bat-red svg .side.red .jump, .cheer.bat-blue svg .side.blue .jump { animation: cheer-jump .5s ease-in-out infinite alternate; animation-delay: var(--t, 0s); }
+  .cheer.bat-red svg .side.red .sway, .cheer.bat-blue svg .side.blue .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: cheer-sway .6s ease-in-out infinite alternate; animation-delay: var(--t, 0s); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cheer.bat-red svg .side.red .waves circle, .cheer.bat-blue svg .side.blue .waves circle { opacity: .6; }
+}
+@keyframes cheer-wave { 0% { opacity: 0; transform: scale(.6); } 25% { opacity: .9; } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes cheer-jump { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes cheer-sway { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+
+/* 두 나라 연표 */
+.infog svg .tl { stroke: var(--line); stroke-width: 3; }
+.infog svg .tdot { fill: #fff; stroke: var(--brand); stroke-width: 2.4; }
+.infog svg .tdot.b { stroke: #2f5bbf; }
+.infog svg .tdot.x { fill: var(--ink); stroke: var(--ink); }
+.infog svg .lane-jp { fill: #fff3ef; }
+.infog svg .lane-kr { fill: #eef2fb; }
+
+/* 소리 나는 곳 비교 */
+.snd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 6px; }
+.snd-grid > div { border: 1px solid var(--line); background: #fbfaf7; padding: 12px 8px 10px; text-align: center; }
+.snd-grid b { display: block; font-size: 1rem; letter-spacing: -.02em; margin-bottom: 4px; }
+.snd-grid svg { width: 100%; max-width: 120px; margin: 4px auto 6px; }
+.snd-grid ul { list-style: none; margin: 0; padding: 0; font-size: .8rem; line-height: 1.5; color: var(--ink); }
+.snd-grid li + li { margin-top: 2px; }
+.snd-grid .no { color: var(--ink-soft); text-decoration: line-through; }
+.article figure.photo.jp-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+.refs { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 26px; }
+.refs b { color: var(--ink); }
+@media (max-width: 520px) {
+  .cheer-tabs button { font-size: .84rem; padding: 7px 6px; }
+  .snd-grid { gap: 5px; }
+  .snd-grid > div { padding: 10px 4px 8px; }
+  .snd-grid ul { font-size: .74rem; }
+  .cheer svg .big { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">스포츠 <span>도슨트</span></div>
+    <a class="back" href="../index.html">← 목록으로</a>
+  </div>
+</header>
+
+<article class="article">
+  <span class="kicker">28 · 문화 · 응원</span>
+  <h1>야구장은 왜 노래방이 될까,<br>한국과 일본의 응원 문화</h1>
+  <p class="lead">한국 야구장에서는 타자가 바뀔 때마다 노래가 바뀝니다. 응원단장이 마이크를 잡고, 치어리더가 춤추고, 수만 명이 한목소리로 따라 부릅니다. 이웃 일본 야구장에서는 트럼펫과 큰북 소리가 울립니다. 두 나라의 야구 응원은 어디서 시작됐고, 무엇이 다를까요? 야구장 지도 위에서 직접 비교해 봅니다.</p>
+
+  <figure class="cover"><img src="photo/cover.webp" alt="잠실야구장 관중석. 관중들이 모두 일어서서 막대풍선을 들고 응원하고 있다">
+    <figcaption>2018년 10월 서울 잠실야구장. 관중들이 일어서서 막대풍선을 들고 응원하고 있습니다. <span class="credit">사진: Christophe95 · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Baseball_supporters_at_Jamsil_Baseball_Stadium.jpg" target="_blank" rel="noopener">위키미디어 공용</a> (일부를 잘라 냄)</span></figcaption></figure>
+
+  <div class="prose">
+    <h2>타자마다 노래가 있는 경기장</h2>
+    <p>한국 프로야구 구단에는 저마다 <strong>응원단</strong>이 있습니다. 보통 응원단장 1명과 치어리더 4~5명이 내야 관중석 앞 응원단상에 올라 응원을 이끕니다. 앰프와 스피커로 음악을 틀고, 응원단장이 구호를 외치면 관중이 따라 합니다.</p>
+    <p>가장 큰 특징은 <strong>선수마다 응원가가 따로 있다</strong>는 점입니다. 대중가요나 K팝의 가락에 선수 이름과 응원 문구를 넣어 바꾼 노래가 많습니다. 타자가 타석에 들어서면 그 선수의 노래가 나오고, 관중은 가사를 외워 함께 부릅니다. 1990년대 초 LG 트윈스가 처음 들여온 <strong>막대풍선</strong>, 롯데 자이언츠 팬들이 신문지를 흔들고 주황색 비닐봉지를 머리에 쓰는 응원처럼 구단마다 고유한 응원 도구도 생겼습니다.</p>
+    <p>응원에는 리듬이 있습니다. 우리 팀이 공격할 때는 일어서서 노래하고, 수비할 때는 앉아서 숨을 고르는 관중이 많습니다. 아래 지도에서 한국과 일본을 바꿔 가며, 응원이 야구장 어디에서 어떤 소리로 일어나는지 비교해 보세요.</p>
+
+    <figure class="infog cheer kr bat-blue" id="cheer">
+      <div class="ig-head"><span class="ig-title">위에서 내려다본 야구장 응원 지도</span></div>
+      <div class="cheer-tabs" role="group" aria-label="나라 고르기">
+        <button type="button" data-mode="kr" aria-pressed="true">🇰🇷 한국 프로야구</button>
+        <button type="button" data-mode="jp" aria-pressed="false">🇯🇵 일본 프로야구</button>
+      </div>
+      <div class="cheer-state"><span><i class="chip" style="background:#2f5bbf"></i><b class="inning">1회 초</b> · <span class="who">파랑 팀 공격 중</span></span><button type="button" class="swap">공격 바꾸기 ▸</button></div>
+      <svg viewBox="0 0 400 330" role="img" aria-labelledby="cheer-desc">
+        <desc id="cheer-desc">야구장을 위에서 내려다본 그림. 한국 프로야구에서는 1루와 3루 쪽 내야 관중석 앞 응원단상에 응원단장과 치어리더가 서고, 스피커로 음악을 틀며, 관중이 막대풍선을 흔든다. 일본 프로야구에서는 외야 관중석에 모인 응원단이 트럼펫과 큰북을 직접 연주하고 깃발을 흔든다. 두 나라 모두 자기 팀이 공격할 때 응원석이 들썩인다.</desc>
+        <defs>
+          <g id="ic-spk"><rect x="-4" y="-5" width="5" height="10" rx="1" class="ico"/><path d="M1 -5 L6 -9 L6 9 L1 5 Z" class="ico"/></g>
+          <g id="ic-tp"><path d="M-8 -1.6 H2 L8 -5 V5 L2 1.6 H-8 Z" class="gold"/><path d="M-4 -1.6 V-4.5 M-1 -1.6 V-4.5" class="gold-s"/></g>
+          <g id="ic-dr"><rect x="-6" y="-4" width="12" height="9" rx="1.5" class="ico"/><ellipse cx="0" cy="-4" rx="6" ry="2.2" fill="#fff" stroke="#0f1524" stroke-width="1.2"/></g>
+        </defs>
+
+        <!-- 공통 배경: 관중석, 그라운드 -->
+        <path class="standA" d="M44 142.5 A184 184 0 0 1 187.2 56.4"/>
+        <path class="standA" d="M212.8 56.4 A184 184 0 0 1 356 142.5"/>
+        <polygon class="stand" points="233,289 311,211 328,228 250,306"/>
+        <polygon class="stand" points="167,289 89,211 72,228 150,306"/>
+        <path class="field" d="M200 300 L60 160 A161 161 0 0 1 340 160 Z"/>
+        <path class="fence" d="M60 160 A161 161 0 0 1 340 160"/>
+        <path class="dirt" d="M200 314 L262 252 Q200 178 138 252 Z"/>
+        <polygon points="200,288 233,255 200,222 167,255" fill="#e3eedb"/>
+        <path class="chalk" d="M200 300 L60 160 M200 300 L340 160"/>
+        <rect class="base" x="231" y="251" width="7" height="7" transform="rotate(45 234.5 254.5)"/>
+        <rect class="base" x="196.5" y="216.5" width="7" height="7" transform="rotate(45 200 220)"/>
+        <rect class="base" x="162" y="251" width="7" height="7" transform="rotate(45 165.5 254.5)"/>
+        <path d="M195 296 h10 v4 l-5 5 l-5 -5 z" class="base"/>
+
+        <!-- 한국 -->
+        <g class="layer kr">
+          <g class="side blue" data-band="167,289 89,211 -1">
+            <g class="crowd"></g>
+            <g class="waves"><circle cx="132" cy="244" r="16" style="--t:0s"/><circle cx="132" cy="244" r="16" style="--t:.5s"/><circle cx="132" cy="244" r="16" style="--t:1s"/></g>
+            <g transform="translate(132 244) rotate(45)"><rect x="-17" y="-4.5" width="34" height="9" rx="2" class="gold"/></g>
+            <g transform="translate(132 244) rotate(45)">
+              <circle class="jump" cx="-12" cy="0" r="2.4" fill="#2f5bbf" style="--t:.1s"/><circle class="jump" cx="-6" cy="0" r="2.4" fill="#2f5bbf" style="--t:.3s"/>
+              <circle class="jump" cx="0" cy="0" r="3.4" fill="#0f1524" style="--t:0s"/>
+              <circle class="jump" cx="6" cy="0" r="2.4" fill="#2f5bbf" style="--t:.2s"/><circle class="jump" cx="12" cy="0" r="2.4" fill="#2f5bbf" style="--t:.4s"/>
+            </g>
+            <use href="#ic-spk" transform="translate(110 214) rotate(-135) scale(-1 1)"/>
+            <use href="#ic-spk" transform="translate(160 266) rotate(-135) scale(-1 1)"/>
+          </g>
+          <g class="side red" data-band="233,289 311,211 1">
+            <g class="crowd"></g>
+            <g class="waves"><circle cx="268" cy="244" r="16" style="--t:0s"/><circle cx="268" cy="244" r="16" style="--t:.5s"/><circle cx="268" cy="244" r="16" style="--t:1s"/></g>
+            <g transform="translate(268 244) rotate(-45)"><rect x="-17" y="-4.5" width="34" height="9" rx="2" class="gold"/></g>
+            <g transform="translate(268 244) rotate(-45)">
+              <circle class="jump" cx="-12" cy="0" r="2.4" fill="#ff5a3c" style="--t:.1s"/><circle class="jump" cx="-6" cy="0" r="2.4" fill="#ff5a3c" style="--t:.3s"/>
+              <circle class="jump" cx="0" cy="0" r="3.4" fill="#0f1524" style="--t:0s"/>
+              <circle class="jump" cx="6" cy="0" r="2.4" fill="#ff5a3c" style="--t:.2s"/><circle class="jump" cx="12" cy="0" r="2.4" fill="#ff5a3c" style="--t:.4s"/>
+            </g>
+            <use href="#ic-spk" transform="translate(290 214) rotate(-45)"/>
+            <use href="#ic-spk" transform="translate(240 266) rotate(-45)"/>
+          </g>
+          <g class="quiet" data-arc="212 266|274 328"></g>
+          <g>
+            <rect class="pill" x="112" y="104" width="176" height="62" rx="10"/>
+            <text x="200" y="126" text-anchor="middle" class="big">한국: 내야에서 노래로</text>
+            <text x="200" y="145" text-anchor="middle" class="ts">응원단장 1명 + 치어리더 4~5명</text>
+            <text x="200" y="160" text-anchor="middle" class="ts">스피커로 응원가를 틀어요</text>
+          </g>
+          <path class="lead-line" d="M8 300 L60 250"/>
+          <text x="4" y="316" class="tb" style="font-size:12px">응원단상</text>
+          <path class="lead-line" d="M392 300 L345 262"/>
+          <text x="396" y="316" text-anchor="end" class="tb" style="font-size:12px">막대풍선·떼창</text>
+        </g>
+
+        <!-- 일본 -->
+        <g class="layer jp">
+          <g class="quiet" data-band="167,289 89,211 -1|233,289 311,211 1"></g>
+          <g class="side blue" data-arc="214 264">
+            <g class="crowd"></g>
+            <g class="waves"><circle cx="112" cy="84" r="18" style="--t:0s"/><circle cx="112" cy="84" r="18" style="--t:.5s"/><circle cx="112" cy="84" r="18" style="--t:1s"/></g>
+            <g class="jump" style="--t:.1s"><use href="#ic-tp" transform="translate(86 104) rotate(35)"/></g>
+            <g class="jump" style="--t:.3s"><use href="#ic-tp" transform="translate(102 92) rotate(30)"/></g>
+            <g class="jump" style="--t:.2s"><use href="#ic-tp" transform="translate(119 81) rotate(25)"/></g>
+            <use href="#ic-dr" transform="translate(140 72)"/>
+            <g class="sway" style="--t:0s"><path d="M68 112 V94" stroke="#0f1524" stroke-width="1.4"/><path d="M68 94 L82 98 L68 103 Z" fill="#2f5bbf"/></g>
+            <g class="sway" style="--t:.3s"><path d="M160 70 V52" stroke="#0f1524" stroke-width="1.4"/><path d="M160 52 L174 56 L160 61 Z" fill="#2f5bbf"/></g>
+          </g>
+          <g class="side red" data-arc="276 326">
+            <g class="crowd"></g>
+            <g class="waves"><circle cx="288" cy="84" r="18" style="--t:0s"/><circle cx="288" cy="84" r="18" style="--t:.5s"/><circle cx="288" cy="84" r="18" style="--t:1s"/></g>
+            <g class="jump" style="--t:.1s"><use href="#ic-tp" transform="translate(314 104) rotate(145)"/></g>
+            <g class="jump" style="--t:.3s"><use href="#ic-tp" transform="translate(298 92) rotate(150)"/></g>
+            <g class="jump" style="--t:.2s"><use href="#ic-tp" transform="translate(281 81) rotate(155)"/></g>
+            <use href="#ic-dr" transform="translate(260 72)"/>
+            <g class="sway" style="--t:.15s"><path d="M332 112 V94" stroke="#0f1524" stroke-width="1.4"/><path d="M332 94 L346 98 L332 103 Z" fill="#ff5a3c"/></g>
+            <g class="sway" style="--t:.45s"><path d="M240 70 V52" stroke="#0f1524" stroke-width="1.4"/><path d="M240 52 L254 56 L240 61 Z" fill="#ff5a3c"/></g>
+          </g>
+          <g>
+            <rect class="pill" x="104" y="150" width="192" height="62" rx="10"/>
+            <text x="200" y="172" text-anchor="middle" class="big">일본: 외야에서 악기로</text>
+            <text x="200" y="191" text-anchor="middle" class="ts">응원단이 트럼펫·큰북을</text>
+            <text x="200" y="206" text-anchor="middle" class="ts">직접 불고 두드려요</text>
+          </g>
+          <text x="4" y="316" class="ts" style="font-size:12px">내야석은 앉아서 관람하는 편</text>
+        </g>
+      </svg>
+      <figcaption>자기 팀이 공격할 때 응원석이 들썩이고, 수비할 때는 잦아듭니다. 한국은 1루와 3루 쪽 내야석, 일본은 외야석에서 서서 응원하는 모습이 두드러집니다. 응원석의 정확한 위치는 구장과 구단마다 조금씩 다릅니다.</figcaption>
+    </figure>
+
+    <h2>응원단장이라는 직업</h2>
+    <p>프로야구 초창기에는 지금 같은 응원이 거의 없었습니다. 관중이 박수를 치고 간단한 구호를 외치는 정도였지요. 그러다 응원을 이끄는 <strong>응원단장</strong>이 등장하고, 치어리더와 음악이 더해지면서 지금의 모습이 갖춰졌습니다. 1993년부터 OB 베어스(지금의 두산)를 이끈 송창훈 응원단장처럼, 한 구단에서 오래 활동하며 이름을 알린 응원단장들도 생겼습니다.</p>
+    <p>롯데 자이언츠의 조지훈 응원단장은 2006년부터 20년 동안 한 구단에서만 응원을 이끌었습니다. 1번부터 9번 타자, 후보 선수까지 응원가를 직접 만들었다고 합니다. 응원단장은 경기 흐름을 읽어 노래를 고르고, 수만 명의 목소리를 한 박자로 모으는 일을 합니다. 경기장 안의 지휘자인 셈입니다.</p>
+
+    <h2>일본 야구장에는 트럼펫이 울린다</h2>
+    <p>일본 프로야구 경기장에 가면 외야 관중석에서 트럼펫과 큰북 소리가 들립니다. 사설 <strong>응원단(오엔단)</strong>이 악기를 직접 연주하고, 팬들은 깃발을 흔들며 선수마다 정해진 구호와 노래를 함께 부릅니다. 녹음한 음악을 트는 한국과 달리, 소리를 사람이 직접 만들어 낸다는 점이 가장 큰 차이입니다.</p>
+
+    <figure class="photo jp-photo">
+      <img src="photo/hanshin.webp" width="1084" height="813" loading="lazy" alt="일본 프로야구 경기장의 위층 관중석. 노란 옷을 입은 한신 타이거스 팬들이 노란색과 검은색 깃발 여러 개를 흔들고 있다">
+      <figcaption>2009년 9월, 한신 타이거스 응원석의 팬들이 커다란 깃발을 흔들고 있습니다. <span class="credit">사진: ElCapitanBSC · <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Hanshin_Cheering_Section_(3894073459).jpg" target="_blank" rel="noopener">위키미디어 공용</a> (일부를 잘라 냄)</span></figcaption>
+    </figure>
+
+    <p>이 응원은 미국에서 건너왔습니다. 1905년 와세다 대학 야구부가 미국 스탠퍼드 대학을 찾아가 경기를 했는데, 조용히 지켜보기만 하던 일본 관중과 달리 미국 대학 관중은 다 함께 구호를 외치며 응원했습니다. 이 방식을 배워 온 것이 대학 야구와 고교 야구를 거쳐 프로야구로 퍼졌습니다. 1936년 프로야구가 시작된 해에 이미 관악대를 앞세운 응원이 있었다고 합니다.</p>
+    <p>트럼펫으로 선수마다 다른 곡을 연주하는 응원은 1970년대 후반 히로시마 카프에서 자리 잡았다고 알려져 있습니다. 1975년이라는 이야기와 1978년이라는 이야기가 함께 전해집니다. 늦어도 1989년쯤에는 12개 구단 모두로 퍼졌습니다. 다만 아무나 악기를 들고 들어갈 수는 없습니다. 일본야구기구(NPB) 규정에 따라 응원단은 구단에 신청해 허가를 받아야 하고, 악기 응원도 구단이 허락해야 할 수 있습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">두 나라 야구 응원이 걸어온 길</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <svg viewBox="0 0 400 432" role="img" aria-label="일본과 한국의 야구 응원 연표. 일본은 1905년 와세다 대학 야구부가 미국에서 단체 응원을 배워 왔고, 1936년 프로야구 시작과 함께 관악대 응원이 있었으며, 1970년대 후반 히로시마에서 트럼펫으로 선수별 응원가를 연주하기 시작해 1989년 무렵 12개 구단 모두로 퍼졌다. 2020년 코로나19로 소리 내는 응원이 금지되었다가 2023년 다시 허용되었다. 한국은 1982년 프로야구가 출범했을 때 박수와 구호 정도였고, 1990년대 초 막대풍선과 응원단장이 등장했으며, 2017년 응원가 저작권 다툼이 있었고, 2024년 첫 1000만 관중, 2025년 1231만 명으로 최다 관중을 기록했다">
+        <rect class="lane-jp" x="6" y="8" width="186" height="418" rx="6"/>
+        <rect class="lane-kr" x="208" y="8" width="186" height="418" rx="6"/>
+        <text x="99" y="30" text-anchor="middle" class="tb" style="font-size:14px">🇯🇵 일본</text>
+        <text x="301" y="30" text-anchor="middle" class="tb" style="font-size:14px">🇰🇷 한국</text>
+        <line class="tl" x1="200" y1="44" x2="200" y2="414"/>
+        <line class="tl-on draw" pathLength="1" x1="200" y1="44" x2="200" y2="414" style="stroke:#0f1524;stroke-width:2"/>
+        <g class="after" style="--t:.2s"><circle class="tdot" cx="200" cy="62" r="6"/><text x="186" y="60" text-anchor="end" class="tb">1905</text><text x="186" y="76" text-anchor="end" class="ts">와세다 야구부, 미국에서</text><text x="186" y="90" text-anchor="end" class="ts">단체 응원을 배워 옴</text></g>
+        <g class="after" style="--t:.45s"><circle class="tdot" cx="200" cy="104" r="6"/><text x="186" y="108" text-anchor="end" class="tb">1936</text><text x="186" y="124" text-anchor="end" class="ts">프로야구 시작, 관악대 응원</text></g>
+        <g class="after" style="--t:.7s"><circle class="tdot" cx="200" cy="146" r="6" style="fill:#ff5a3c"/><text x="186" y="144" text-anchor="end" class="tbrand">1970년대 후반</text><text x="186" y="160" text-anchor="end" class="ts">히로시마에서 트럼펫으로</text><text x="186" y="174" text-anchor="end" class="ts">선수별 응원가 연주</text></g>
+        <g class="after" style="--t:.95s"><circle class="tdot b" cx="200" cy="188" r="6"/><text x="214" y="186" class="tb">1982</text><text x="214" y="202" class="ts">프로야구 출범</text><text x="214" y="216" class="ts">박수와 간단한 구호 정도</text></g>
+        <g class="after" style="--t:1.2s"><circle class="tdot" cx="200" cy="230" r="6"/><text x="186" y="234" text-anchor="end" class="tb">1989년 무렵</text><text x="186" y="250" text-anchor="end" class="ts">12개 구단 모두 악기 응원</text></g>
+        <g class="after" style="--t:1.45s"><circle class="tdot b" cx="200" cy="272" r="6" style="fill:#2f5bbf"/><text x="214" y="270" class="tb" style="fill:#2f5bbf">1990년대</text><text x="214" y="286" class="ts">LG가 막대풍선 도입,</text><text x="214" y="300" class="ts">응원단장이 응원을 이끎</text></g>
+        <g class="after" style="--t:1.7s"><circle class="tdot b" cx="200" cy="314" r="6"/><text x="214" y="318" class="tb">2017</text><text x="214" y="334" class="ts">응원가 저작권 다툼</text></g>
+        <g class="after" style="--t:1.95s"><circle class="tdot x" cx="200" cy="356" r="6"/><text x="186" y="354" text-anchor="end" class="tb">2020 → 2023</text><text x="186" y="370" text-anchor="end" class="ts">코로나19로 소리 응원 금지,</text><text x="186" y="384" text-anchor="end" class="ts">2023년 다시 허용</text></g>
+        <g class="after" style="--t:2.2s"><circle class="tdot b" cx="200" cy="398" r="6"/><text x="214" y="380" class="tb">2024 → 2025</text><text x="214" y="396" class="ts">첫 1000만 관중,</text><text x="214" y="410" class="ts">이듬해 1231만 명 최다</text></g>
+      </svg>
+      <figcaption>일본은 미국 대학 응원을 본떠 100년 넘게 악기 응원을 키워 왔고, 한국은 1990년대부터 응원단장과 음악 중심의 응원이 자리 잡았습니다. 트럼펫 응원이 시작된 해는 1975년, 1978년 등 여러 이야기가 있습니다.</figcaption>
+    </figure>
+
+    <p>고교 야구도 빼놓을 수 없습니다. 일본 고교 야구 대회가 열리는 고시엔 구장에서는 학교마다 관악부가 관중석에 자리를 잡고, 학교 고유의 응원곡을 연주합니다. 코로나19가 퍼진 2020년에는 일본 프로야구가 관중 없이 경기를 치렀고, 관중이 돌아온 뒤에도 소리를 내는 응원과 악기 응원이 한동안 금지되었습니다. 목소리 응원이 다시 허용된 것은 2023년 시즌부터입니다. 한신 타이거스의 홈구장 고시엔에서는 7회에 팬들이 풍선을 한꺼번에 날려 보내는 응원이 2026년 4월, 7년 만에 완전히 돌아왔습니다.</p>
+
+    <h2>한국과 일본이 응원으로 맞붙은 날</h2>
+    <p>2023년 11월 도쿄돔에서 열린 아시아 프로야구 챔피언십(APBC)에서는 두 나라 응원단이 한 경기장에서 마주했습니다. 한국에서는 SSG 랜더스의 박민수 응원단장이 치어리더 4명과 함께 갔습니다. 대회 규정상 앰프를 쓸 수 없어서, 박민수 단장은 마이크 대신 육성과 호루라기로 응원을 이끌었습니다. 일본 쪽은 큰북과 트럼펫, 구호로 맞섰는데, 서서 응원할 수 있는 곳이 외야로 정해져 있었습니다.</p>
+    <p>한국식 응원은 일본 관중에게도 볼거리였습니다. 한국 응원을 보려고 표를 샀다는 일본 팬이 있었고, 일본 대표팀의 이바타 감독도 한국 응원이 대단했다고 말했습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">응원 소리는 어디서 날까</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="snd-grid">
+        <div class="after" style="--t:.1s"><b>🇰🇷 한국</b>
+          <svg viewBox="0 0 120 64" aria-hidden="true"><rect x="14" y="14" width="22" height="38" rx="3" fill="#0f1524"/><circle cx="25" cy="25" r="5" fill="#fff"/><circle cx="25" cy="41" r="8" fill="#fff"/><circle cx="25" cy="41" r="3" fill="#0f1524"/><path d="M44 28 q6 6 0 12 M50 23 q10 11 0 22" fill="none" stroke="#ff5a3c" stroke-width="2.4" stroke-linecap="round"/><path d="M78 50 l-6 -32 M86 50 l6 -32" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="54" r="4" fill="#0f1524"/></svg>
+          <ul><li>응원단장의 마이크</li><li>스피커로 트는 응원가</li><li>치어리더의 춤</li><li>막대풍선과 떼창</li></ul></div>
+        <div class="after" style="--t:.4s"><b>🇯🇵 일본</b>
+          <svg viewBox="0 0 120 64" aria-hidden="true"><path d="M8 30 H40 L58 18 V44 L40 34 H8 Z" fill="#e2a521"/><path d="M18 30 V22 M26 30 V22" stroke="#e2a521" stroke-width="3" stroke-linecap="round"/><rect x="70" y="26" width="34" height="26" rx="3" fill="#0f1524"/><ellipse cx="87" cy="26" rx="17" ry="6" fill="#fff" stroke="#0f1524" stroke-width="2"/><path d="M78 10 l8 13 M100 10 l-8 13" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <ul><li>트럼펫 직접 연주</li><li>큰북으로 박자</li><li>큰 깃발</li><li>선수별 구호와 노래</li></ul></div>
+        <div class="after" style="--t:.7s"><b>🇺🇸 미국</b>
+          <svg viewBox="0 0 120 64" aria-hidden="true"><rect x="12" y="20" width="96" height="30" rx="3" fill="#fff" stroke="#0f1524" stroke-width="2"/><g fill="#0f1524"><rect x="22" y="20" width="5" height="17"/><rect x="34" y="20" width="5" height="17"/><rect x="52" y="20" width="5" height="17"/><rect x="64" y="20" width="5" height="17"/><rect x="76" y="20" width="5" height="17"/><rect x="94" y="20" width="5" height="17"/></g><path d="M48 8 q12 -6 24 0" fill="none" stroke="#2f5bbf" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="10" r="2" fill="#2f5bbf"/></svg>
+          <ul><li>경기장 오르간과 음악</li><li>박수를 이끄는 짧은 곡</li><li class="no">응원단장·치어리더</li><li>저마다 자유롭게</li></ul></div>
+      </div>
+      <figcaption>한국은 녹음한 음악과 응원단, 일본은 직접 연주하는 악기, 미국 메이저리그는 경기장 오르간과 짧은 음악으로 분위기를 띄웁니다. 메이저리그 경기장에는 보통 응원단장이 없습니다.</figcaption>
+    </figure>
+
+    <p>미국 메이저리그 팀도 한국 응원을 직접 겪었습니다. 2024년 3월 서울에서 열린 메이저리그 개막전에서, 한국 응원단이 다저스 응원을 맡았습니다. 오명섭 응원단장이 이끄는 응원단은 48시간 만에 다저스 선수들의 응원가를 만들었습니다. 다저스의 로버츠 감독은 “경기 중에 치어리더가 있는 데 익숙하지 않다”고 말했습니다. 메이저리그 공식 사이트는 “한국 프로야구에서는 우리 팀이 공격할 때 늘 음악과 노래가 있다”는 응원단장의 말을 전했습니다.</p>
+
+    <h2>응원가에도 주인이 있다</h2>
+    <p>응원가 대부분은 원래 있던 노래의 가락에 가사를 바꿔 붙인 것입니다. 그런데 노래를 만든 사람에게는 자기 작품을 함부로 바꾸지 못하게 할 권리(동일성유지권)가 있습니다. 2017년에는 작곡가와 작사가 30여 명이 응원가가 허락 없이 바뀌어 쓰였다며 8개 구단을 상대로 소송을 준비했습니다. 그 뒤 여러 구단이 응원가를 새 곡으로 바꿨습니다. 넥센 히어로즈(지금의 키움)는 27곡 가운데 26곡을 바꿨다고 합니다.</p>
+    <p>롯데의 대표 응원가 「부산 갈매기」도 저작권 문제로 5년 가까이 야구장에서 부르지 못하다가, 작곡가의 허락을 받은 뒤에야 다시 울려 퍼졌습니다. 이 글에 응원가 가사를 싣지 않은 것도 같은 이유입니다. 응원가 역시 누군가의 창작물입니다.</p>
+
+    <h2>세계로 퍼지는 K-응원</h2>
+    <p>2024년에는 한국 응원 동작 하나가 세계로 퍼졌습니다. KIA 타이거즈가 상대 타자를 삼진으로 잡을 때 하는 ‘삐끼삐끼’ 응원입니다. 이주은 치어리더가 이 춤을 추는 19초짜리 영상은 조회 수 8000만 회를 넘겼고, 미국 프로풋볼(NFL) 댈러스 카우보이스의 치어리더와 가수 올리비아 로드리고도 따라 한 영상을 올렸습니다.</p>
+    <p>한국 치어리더가 바다를 건너 활동하기도 합니다. 대만 프로야구에서는 이다혜, 안지현 같은 한국 치어리더들이 대만 구단 소속으로 응원을 이끌고 있습니다. 한국에 온 외국인 선수들도 놀라움을 이야기합니다. SSG의 미국인 투수 드루 앤더슨은 조용한 미국 관중에 익숙했는데, 한국 팬들은 정말 열정적이라고 말했습니다.</p>
+
+    <h2>응원은 정말 팀을 도울까</h2>
+    <p>응원은 관중을 야구장으로 부르는 힘입니다. 한국야구위원회(KBO)가 2024년 7월 관중 2,006명에게 물었더니, 야구장에서 가장 기억에 남는 것으로 <strong>응원 문화</strong>를 꼽은 사람이 가장 많았습니다.</p>
+
+    <figure class="infog">
+      <div class="ig-head"><span class="ig-title">야구장에서 가장 기억에 남는 것은?</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
+      <div class="waffle" id="waffle"></div>
+      <div class="legend"><span><b class="lean"></b>응원 문화 43.2%</span><span><b></b>그 밖의 답</span></div>
+      <figcaption>KBO가 2024년 7월 2~9일 관중 2,006명에게 물은 설문 결과입니다. 100칸 가운데 43칸이 응원 문화를 꼽은 사람입니다.</figcaption>
+    </figure>
+
+    <p>2024년 한국 프로야구는 처음으로 관중 1000만 명을 넘겼고, 2025년에는 1231만 명으로 최다 기록을 세웠습니다. 2026년에는 정규 시즌이 끝나기 전에 이 기록을 또 넘어섰습니다. 응원이 경기력에도 도움이 될까요? 전문가들은 많은 사람이 지켜보고 북돋워 줄 때 힘이 더 나는 현상(사회적 촉진)을 들어, 응원이 선수에게 힘이 될 수 있다고 설명합니다. 다만 홈 경기 승률이 높은 데에는 익숙한 구장, 이동 거리 같은 다른 이유도 함께 작용할 수 있어서, 응원 덕분이라고만 단정하기는 어렵습니다.</p>
+    <p>응원에도 지켜야 할 선이 있습니다. 광주 챔피언스필드 근처 주민들은 경기장의 소음과 조명 때문에 소송을 내기도 했습니다. 상대 팀과 선수를 향한 욕설이나 폭력은 응원이 아닙니다. 응원이 어긋날 때 생기는 문제는 <a href="../22_훌리건/index.html">22번 「훌리건」</a>과 <a href="../20_팬심을가장한폭력/index.html">20번 「팬심을 가장한 폭력」</a>에서 더 자세히 다뤘습니다.</p>
+
+    <div class="summary3">
+      <span class="s-title">📌 3줄 요약</span>
+      <ol>
+        <li>한국 야구장에서는 응원단장과 치어리더가 내야 응원단상에서 응원을 이끌고, 선수마다 다른 응원가를 스피커로 틀어 관중이 함께 부른다.</li>
+        <li>일본 야구 응원은 1905년 미국 대학 응원을 본뜬 데서 시작해, 외야 응원단이 트럼펫과 큰북을 직접 연주하는 방식으로 자리 잡았다.</li>
+        <li>응원 문화는 관중을 부르는 가장 큰 매력이지만, 응원가 저작권과 소음, 상대를 향한 예의 같은 지켜야 할 선도 있다.</li>
+      </ol>
+    </div>
+
+    <blockquote class="fact"><span class="q">생각해보기 ▸</span> 우리 반 체육대회 응원을 만든다면, 스피커로 음악을 틀까요, 아니면 북과 목소리만으로 할까요? 저작권 걱정이 없는 우리만의 응원 구호와 동작을 직접 만들어 보고, 상대 반도 기분 좋게 들을 수 있는지 점검해 봅시다.</blockquote>
+
+    <p class="refs"><b>참고한 자료</b> · Michael Clair, MLB.com 일본 야구 응원단의 역사(2025.1) · MLB.com 서울 시리즈 응원단 기사(2024.3) · 太田和輝, 와세다대학 스포츠과학부 졸업논문 초록(2020) · SPAIA 일본 프로야구 악기 응원의 역사(2016) · 일본야구기구(NPB) 관전 규정 · 소프트뱅크 뉴스(2023.3) · 고베신문(2026.4) · 스타뉴스 APBC 응원 기사(2023.11) · 엑스포츠뉴스(2005.8) · 머니투데이 조지훈 응원단장 기사(2026.7) · 법률신문 응원가 저작권 기사(2017.8) · 코리아헤럴드 ‘삐끼삐끼’ 기사(2024.9) · OSEN 대만 진출 치어리더 기사(2024.4) · 스포츠경향(2024.9) · 서울신문 KBO 관중 설문 기사(2024.9) · 일간스포츠(2026.10) · 한경 JOB&JOY(2025.2) · 위키백과 「KBO 리그의 응원 문화」 관련 항목</p>
+  </div>
+</article>
+
+<div class="source">
+  <div class="box">
+    <span>새로 쓴 글 ·</span> <b>스포츠 도슨트</b>
+    <span>· 작성 <b>2026년 12월</b></span>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" href="../24_그림속스포츠/index.html"><span class="lbl">◂ 이전 주제</span><br><span class="ttl">그림 속 스포츠, 옛사람들은 어떻게 겨뤘을까</span></a>
+</nav>
+
+<footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
+
+<script src="../gallery.js"></script>
+<script>
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(f);
+  var b = f.querySelector('.ig-replay');
+  if (b) b.addEventListener('click', function () {
+    f.classList.add('reset'); void f.offsetWidth; f.classList.remove('reset'); f.classList.add('on');
+  });
+});
+
+/* 설문 와플: 100칸 가운데 43칸 */
+(function () {
+  var w = document.getElementById('waffle');
+  if (!w) return;
+  for (var i = 0; i < 100; i++) {
+    var c = document.createElement('i');
+    if (i < 43) c.className = 'lean';
+    c.style.setProperty('--i', i);
+    w.appendChild(c);
+  }
+})();
+
+/* 응원 지도 */
+(function () {
+  var fig = document.getElementById('cheer');
+  if (!fig) return;
+  var NS = 'http://www.w3.org/2000/svg', CX = 200, CY = 240;
+  function el(tag, a, p) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+  function fan(p, x, y, stick) {
+    el('circle', { 'class': 'fan', cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6, fill: '#c9c4b8' }, p);
+    if (stick) {
+      var g = el('g', { 'class': 'sway' }, p);
+      g.style.setProperty('--t', (Math.random() * .5).toFixed(2) + 's');
+      el('path', { 'class': 'stick', d: 'M' + (x - 1.5).toFixed(1) + ' ' + (y - 2).toFixed(1) + ' l-2.5 -7 M' + (x + 1.5).toFixed(1) + ' ' + (y - 2).toFixed(1) + ' l2.5 -7' }, g);
+    }
+  }
+  /* 내야 띠: "x1,y1 x2,y2 s" — 안쪽 가장자리 두 점과 바깥쪽 방향(s) */
+  function band(p, spec, stick) {
+    spec.split('|').forEach(function (one) {
+      var q = one.trim().split(/[ ,]+/).map(Number), s = q[4];
+      for (var r = 0; r < 2; r++) for (var i = 0; i < 9; i++) {
+        var t = (i + .5) / 9, off = 5 + r * 8;
+        var x = q[0] + (q[2] - q[0]) * t + s * off * .707, y = q[1] + (q[3] - q[1]) * t + off * .707;
+        fan(p, x, y, stick && (i + r) % 2 === 0);
+      }
+    });
+  }
+  /* 외야 띠: "시작각 끝각" */
+  function arc(p, spec, stick) {
+    spec.split('|').forEach(function (one) {
+      var q = one.trim().split(' ').map(Number);
+      [176, 184, 192].forEach(function (R, r) {
+        var n = 9 + r;
+        for (var i = 0; i < n; i++) {
+          var a = (q[0] + (q[1] - q[0]) * (i + .5) / n) * Math.PI / 180;
+          fan(p, CX + R * Math.cos(a), CY + R * Math.sin(a), stick);
+        }
+      });
+    });
+  }
+  fig.querySelectorAll('[data-band],[data-arc]').forEach(function (g) {
+    var crowd = g.querySelector('.crowd') || g, isKr = !!g.closest('.layer.kr'), live = g.classList.contains('side');
+    var holder = el('g', {}, crowd);
+    if (g.dataset.band) band(holder, g.dataset.band, isKr && live);
+    if (g.dataset.arc) arc(holder, g.dataset.arc, false);
+  });
+
+  var tabs = fig.querySelectorAll('.cheer-tabs button');
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      fig.classList.remove('kr', 'jp'); fig.classList.add(b.dataset.mode);
+      tabs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+
+  var half = 0, timer = null;
+  var inn = fig.querySelector('.inning'), who = fig.querySelector('.who'), chip = fig.querySelector('.chip');
+  function setHalf(h) {
+    half = h;
+    var red = h % 2 === 1;
+    fig.classList.toggle('bat-red', red); fig.classList.toggle('bat-blue', !red);
+    inn.textContent = (Math.floor(h / 2) % 9 + 1) + '회 ' + (red ? '말' : '초');
+    who.textContent = red ? '빨강 팀 공격 중' : '파랑 팀 공격 중';
+    chip.style.background = red ? '#ff5a3c' : '#2f5bbf';
+  }
+  fig.querySelector('.swap').addEventListener('click', function () {
+    if (timer) { clearInterval(timer); timer = null; }
+    setHalf(half + 1);
+  });
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !timer && !fig.dataset.stopped) timer = setInterval(function () { setHalf(half + 1); }, 3200);
+        else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+      });
+    }, { threshold: 0.3 });
+    io.observe(fig);
+    fig.querySelector('.swap').addEventListener('click', function () { fig.dataset.stopped = '1'; });
+  }
+  setHalf(0);
+})();
+</script>
+</body>
+</html>
