@@ -143,6 +143,7 @@
 .ar.noisy .loud { opacity: 1; }
 .ar .quiet { transition: opacity .4s; }
 .ar.noisy .quiet { opacity: 0; }
+.brk .bar-row { grid-template-columns: 104px 1fr; }
 .ar .arrow { transition: transform .5s cubic-bezier(.3,.1,.3,1); }
 .ar.shot .arrow { transform: translate(206px, 18px); }
 .ar .hit { opacity: 0; transition: opacity .2s .45s; }
@@ -472,7 +473,7 @@
           </g>
         </svg>
       </div>
-      <div class="ar-row"><button type="button" class="ar-btn ar-move">야구장으로 옮기기 🏟</button><button type="button" class="ar-btn main ar-shoot">루틴대로 쏘기 ▶</button></div>
+      <div class="ar-row"><button type="button" class="ar-btn ar-move">야구장으로 옮기기 ⚾</button><button type="button" class="ar-btn main ar-shoot">루틴대로 쏘기 ▶</button></div>
       <figcaption>훈련 장면을 단순하게 그린 그림입니다. 훈련 내용은 머니투데이 김동윤 기자 보도(2026.9.11)를 따랐습니다.</figcaption>
     </figure>
 
@@ -484,7 +485,7 @@
     <p><strong>걱정을 미리 꺼내 놓기.</strong> 미국 시카고대학교 연구진은 고등학교 1학년 학생들에게 기말시험 직전 10분 동안 시험에 대한 걱정을 솔직하게 글로 쓰게 했습니다. 시험 불안이 큰 학생들 가운데 글을 쓴 학생은 평균 B+, 쓰지 않은 학생은 B−를 받았습니다. 머릿속 자리를 차지하던 걱정을 종이에 옮겨 놓은 셈입니다.</p>
     <p><strong>긴장을 ‘설렘’이라고 부르기.</strong> 미국 하버드 경영대학원 연구진은 사람들에게 노래방 기계로 노래를 부르게 하면서, 부르기 전에 자기 기분을 소리 내 말하게 했습니다. 두근거리는 몸은 같아도 그 느낌을 무엇이라고 부르느냐에 따라 점수가 달랐습니다.</p>
 
-    <figure class="infog">
+    <figure class="infog brk">
       <div class="ig-head"><span class="ig-title">노래 부르기 전에 한 말, 노래 점수는?</span><button type="button" class="ig-replay">다시 보기 ↻</button></div>
       <div class="bars">
         <div class="bar-row"><span>“설렌다”</span><div class="bar best" style="--w:80%;--t:.1s"><i></i><em>80%</em></div></div>
@@ -687,7 +688,7 @@ crowd('aCrowd', [70, 86, 102, 118, 134, 150], 6, 396, COLS);
   mv.addEventListener('click', function () {
     var n = fig.classList.toggle('noisy');
     fig.classList.remove('shot');
-    mv.textContent = n ? '조용한 훈련장으로 🌳' : '야구장으로 옮기기 🏟';
+    mv.textContent = n ? '조용한 훈련장으로 🌳' : '야구장으로 옮기기 ⚾';
   });
   sh.addEventListener('click', function () {
     fig.classList.remove('shot'); void fig.offsetWidth;
