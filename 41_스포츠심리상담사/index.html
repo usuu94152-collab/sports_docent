@@ -304,7 +304,7 @@
 
     <blockquote class="fact"><span class="q">생각해보기 ▸</span> 감독이 상담사에게 “우리 팀 선수가 상담에서 무슨 말을 했는지 알려 달라”고 한다면 상담사는 어떻게 해야 할까요? ‘선수의 비밀’과 ‘팀의 승리’, ‘선수의 안전’을 함께 놓고 이야기해 봅시다.</blockquote>
 
-    <p class="refs"><b>참고한 자료</b> · 한국스포츠심리학회 누리집, 스포츠심리상담사 자격 안내(자격 규정·시행 세칙) · 한국스포츠심리학회, 「스포츠심리상담사 윤리 규정」 제1조·제7조·제11조 · 한명우 외, 「스포츠심리상담사 자격연수 평가와 발전을 위한 구상」, 한국스포츠심리학회지 16권 4호(2005) · 박혜주·이건영, 「학생선수의 심리기술 향상을 위한 메타버스 기반 집단상담의 효과」, 한국체육과학회지 36권 1호(2025) · 서울신문, 김기중 기자, NC 다이노스 최건용 멘털 코치 인터뷰(2026.2.27) · 머니투데이, 김동윤 기자, kt 위즈 안영명 심리 상담 코디네이터 인터뷰(2025.12.17) · CBS노컷뉴스, 동규 기자, 대한체육회 파리 올림픽 지원 프로그램 보도(2024.6.21) · 정책브리핑, 김윤경 정책기자, 한국스포츠과학원 취재기(2024.10.31) · 정책브리핑, 자살예방 상담번호 109 통합 안내(2023.10.27) · <i>확인하지 못한 것: 스포츠심리상담사의 민간자격 등록번호와 지금까지 자격을 받은 사람 수</i></p>
+    <p class="refs"><b>참고한 자료</b> · 한국스포츠심리학회 누리집, 스포츠심리상담사 자격 안내(자격 규정·시행 세칙) · 한국스포츠심리학회, 「스포츠심리상담사 윤리 규정」 제1조·제7조·제11조 · 한명우 외, 「스포츠심리상담사 자격연수 평가와 발전을 위한 구상」, 한국스포츠심리학회지 16권 4호(2005) · 박혜주·이건영, 「학생선수의 심리기술 향상을 위한 메타버스 기반 집단상담의 효과」, 「체육과학연구」 36권 1호(2025) · 서울신문, 김기중 기자, NC 다이노스 최건용 멘털 코치 인터뷰(2026.2.27) · 머니투데이, 김동윤 기자, kt 위즈 안영명 심리 상담 코디네이터 인터뷰(2025.12.17) · CBS노컷뉴스, 동규 기자, 대한체육회 파리 올림픽 지원 프로그램 보도(2024.6.21) · 정책브리핑, 김윤경 정책기자, 한국스포츠과학원 취재기(2024.10.31) · 정책브리핑, 자살예방 상담번호 109 통합 안내(2023.10.27) · <i>확인하지 못한 것: 스포츠심리상담사의 민간자격 등록번호와 지금까지 자격을 받은 사람 수</i></p>
   </div>
 </article>
 
@@ -403,17 +403,19 @@ function figure(kind, opt) {
       title: '부상 복귀와 은퇴를 함께 준비한다',
       text: '몸은 다 나았는데 다시 다칠까 무서워 제대로 뛰지 못하는 선수가 있습니다. 운동을 그만두거나 은퇴를 앞둔 선수도 큰 변화를 겪습니다. 학회 시험 과목에도 ‘재활·운동중단·은퇴 상담’이 따로 있습니다. 부상 치료는 <a href="../33_스포츠의학과재활/index.html">33번 글</a>의 사람들이 맡습니다.' }
   ];
-  var groups = [], whos = [], cur = -1;
+  var groups = [], whos = [], counselors = [], cur = -1;
   ROOMS.forEach(function (r, i) {
     var g = el('g', { 'class': 'dy-room', tabindex: '0', role: 'button', 'aria-label': (i + 1) + '번 ' + r.name, style: '--i:' + i }, host);
     el('rect', { 'class': 'tile', x: r.x, y: r.y, width: r.w, height: r.h, rx: 6, fill: r.fill, filter: 'url(#dy-sh)' }, g);
     el('g', {}, g, r.deco);
     var who = el('g', { 'class': 'who', filter: 'url(#dy-sh)' }, g);
-    var cPos = null;
+    var cEl = null;
     r.people.forEach(function (p) {
-      el('g', { transform: 'translate(' + p[1] + ' ' + p[2] + ')' + (p[0] === 'c' && p[1] > r.x + r.w / 2 ? ' scale(-1 1)' : '') }, who, figure(p[0], p[3]));
-      if (p[0] === 'c') cPos = p;
+      var flip = p[0] === 'c' && p[1] > r.x + r.w / 2;
+      var pg = el('g', { transform: 'translate(' + p[1] + ' ' + p[2] + ') scale(' + (flip ? '-1.3 1.3' : '1.3') + ')' }, who, figure(p[0], p[3]));
+      if (p[0] === 'c') cEl = pg;
     });
+    counselors.push(cEl);
     var bd = el('g', { 'class': 'badge' }, g);
     el('circle', { cx: r.x + 16, cy: r.y + 16, r: 11 }, bd);
     el('text', { x: r.x + 16, y: r.y + 20, 'text-anchor': 'middle' }, bd).textContent = i + 1;
@@ -424,7 +426,7 @@ function figure(kind, opt) {
     g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
   function place(i) {
-    var w = whos[i].getBoundingClientRect(), s = stage.getBoundingClientRect();
+    var w = counselors[i].getBoundingClientRect(), s = stage.getBoundingClientRect();
     bub.hidden = false; bub.classList.remove('below', 'pop');
     var bw = bub.offsetWidth, bh = bub.offsetHeight;
     var cx = w.left + w.width / 2 - s.left;
