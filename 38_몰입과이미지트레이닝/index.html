@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>머릿속에서 먼저 뛴다, 몰입과 이미지 트레이닝 · 스포츠 도슨트</title>
+<meta name="description" content="선수들은 경기 전에 머릿속으로 경기를 미리 그린다. 펠프스의 ‘머릿속 비디오테이프’, 머릿속 피아노 연습 실험, 몰입이 일어나는 조건, 그리고 시험 준비에 쓰는 ‘과정 상상’까지 연구로 살펴본다.">
+<meta property="og:title" content="머릿속에서 먼저 뛴다, 몰입과 이미지 트레이닝 · 스포츠 도슨트">
+<meta property="og:description" content="펠프스의 머릿속 비디오테이프, 머릿속 연습 실험, 몰입의 조건, 시험에 쓰는 과정 상상.">
+<meta property="og:image" content="photo/cover.webp">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* 이 페이지의 설명 그림 — 공용 style.css에 더하는 것 */
+.article .kicker { text-transform: none; }
+.refs { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 26px; }
+.refs b { color: var(--ink); }
+.paperfig .paper { fill: #fffdf6; stroke: #fffdf6; stroke-linejoin: round; stroke-linecap: round; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btnrow button, .chip {
+  border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px;
+  font: inherit; font-size: .84rem; font-weight: 700; color: var(--ink); cursor: pointer;
+}
+.btnrow button:hover, .chip:hover { border-color: var(--ink); }
+.btnrow button.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btnrow button[aria-pressed="true"], .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btnrow button:disabled { opacity: .45; cursor: default; }
+
+/* ① 마지막 50m */
+.sw-stage svg { touch-action: manipulation; }
+.sw-fog { opacity: 0; transition: opacity .5s; pointer-events: none; }
+.sw.fog .sw-fog { opacity: 1; }
+.sw .sw-view { transition: filter .5s; }
+.sw.fog .sw-view { filter: blur(3.5px); }
+.sw-count { font-weight: 900; font-size: 34px; fill: var(--ink); }
+.sw-bub text { font-size: 12.5px; font-weight: 800; }
+.sw-arm { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .12s; }
+.sw-arm.up { transform: rotate(-70deg); }
+.sw-note { font-size: .86rem; line-height: 1.6; margin-top: 8px; min-height: 2.9em; }
+.sw-note b { color: var(--brand); }
+
+/* ② 피아노 실험 */
+.pn-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.pn-blob { transform-box: fill-box; transform-origin: center; transition: transform .6s cubic-bezier(.2,1.3,.4,1), opacity .4s; }
+.pn-mark { transition: transform .6s cubic-bezier(.3,1.3,.4,1); }
+.pn-msg { font-size: .88rem; line-height: 1.6; margin-top: 6px; min-height: 4.8em; }
+.pn-msg b { color: var(--brand); }
+
+/* ③ PETTLEP 카드 */
+.pl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pl-card { position: relative; height: 150px; perspective: 700px; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; color: var(--ink); text-align: left; }
+.pl-in { position: absolute; inset: 0; transition: transform .5s cubic-bezier(.3,1.2,.4,1); transform-style: preserve-3d; }
+.pl-card.flip .pl-in { transform: rotateY(180deg); }
+.pl-f, .pl-b { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--line); padding: 10px; display: flex; flex-direction: column; }
+.pl-f { background: #fbfaf7; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 3px 0 #e6dcc8; }
+.pl-f .lt { font-size: 2.3rem; font-weight: 900; color: var(--brand); line-height: 1; }
+.pl-f .en { font-size: .7rem; font-weight: 700; color: var(--ink-soft); letter-spacing: .08em; }
+.pl-f .ko { font-size: .92rem; font-weight: 800; }
+.pl-b { background: #0f1524; color: #fff; transform: rotateY(180deg); font-size: .8rem; line-height: 1.5; }
+.pl-b b { color: #ffb4a3; font-size: .86rem; margin-bottom: 4px; }
+.pl-card:focus-visible .pl-f { outline: 3px solid #ffb400; }
+.pl-tip { font-size: .8rem; color: var(--ink-soft); margin-top: 8px; }
+
+/* ④ 몰입 지도 */
+.fl-zone text { font-weight: 900; font-size: 15px; }
+.fl-zone .sub { font-weight: 700; font-size: 10.5px; fill: var(--ink-soft); }
+.fl-me { transition: transform .25s ease-out; }
+.fl-ctrl { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; font-size: .84rem; font-weight: 700; margin-top: 10px; }
+.fl-ctrl input { width: 100%; accent-color: var(--brand); }
+.fl-ctrl output { font-weight: 800; color: var(--ink-soft); min-width: 3em; text-align: right; }
+.fl-say { margin-top: 10px; border-left: 4px solid var(--brand); padding: 6px 12px; background: #fbfaf7; font-size: .9rem; line-height: 1.55; min-height: 4.4em; }
+.fl-say b { display: block; font-size: 1rem; }
+.fl-cond { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.fl-cond div { border: 1px solid var(--line); padding: 8px 10px; font-size: .8rem; line-height: 1.45; background: #fff; }
+.fl-cond div strong { display: block; font-size: .9rem; margin-bottom: 2px; }
+.fl-cond div span.i { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .74rem; font-weight: 900; margin-right: 6px; vertical-align: 1px; }
+
+/* ⑤ 시험 상상 */
+.ex-stage { position: relative; }
+.ex-kid { cursor: pointer; outline: none; }
+.ex-kid .ring { fill: transparent; stroke: transparent; stroke-width: 3; }
+.ex-kid:focus-visible .ring { stroke: #ffb400; }
+.ex-th { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.7); transition: opacity .3s, transform .35s cubic-bezier(.3,1.5,.5,1); }
+.ex-kid.on .ex-th { opacity: 1; transform: none; }
+.ex-tap { font-size: 11px; font-weight: 800; fill: var(--brand); }
+.ex-kid.on .ex-tap { opacity: 0; }
+.ex-res { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.ex-res div { border: 1px solid var(--line); padding: 8px 10px; font-size: .84rem; line-height: 1.5; }
+.ex-res div.win { border-color: var(--brand); background: #fff5f2; }
+.ex-res div strong { display: block; font-size: .92rem; }
+.ex-res[hidden] { display: none; }
+.sc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.sc-box { background: #fbfaf7; border: 1px solid var(--line); padding: 12px 14px; font-size: .9rem; line-height: 1.7; }
+.sc-box ol { margin: 6px 0 0; padding-left: 20px; }
+.sc-box li { margin-bottom: 4px; }
+.sc-box .sense { display: inline-block; font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 0 7px; margin-right: 4px; background: #0f1524; color: #fff; vertical-align: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-in, .pn-blob, .pn-mark, .fl-me, .ex-th, .sw-arm { transition: none; }
+}
+@media (max-width: 520px) {
+  .pl-grid { grid-template-columns: repeat(2, 1fr); }
+  .pl-card { height: 140px; }
+  .fl-cond { grid-template-columns: 1fr; }
+  .ex-res { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">스포츠 <span>도슨트</span></div>
+    <a class="back" href="../index.html">← 목록으로</a>
+  </div>
+</header>
+
+<article class="article">
+  <span class="kicker">38 · 과학·기술 · 스포츠 심리</span>
+  <h1>머릿속에서 먼저 뛴다,<br>몰입과 이미지 트레이닝</h1>
+  <p class="lead">출발대 위의 수영 선수가 눈을 감고 있습니다. 쉬는 게 아니라 머릿속으로 경기를 한 번 미리 헤엄치는 중입니다. 몸을 움직이지 않고 머릿속으로만 하는 연습이 정말 실력을 키울까요? 선수들이 말하는 ‘몰입’은 언제 찾아올까요? 그리고 이 방법을 시험공부에도 쓸 수 있을까요?</p>
+
+  <figure class="cover"><img src="photo/cover.webp" alt="출발대 위에서 눈을 감은 수영 선수가 생각 거품 속 필름으로 출발, 스트로크, 벽 터치 장면을 미리 보는 종이 오리기 그림">
+    <figcaption>경기는 출발 신호보다 먼저, 머릿속 필름에서 시작됩니다. <span class="credit">그림: 스포츠 도슨트</span></figcaption></figure>
+
+  <div class="prose">
+    <h2>펠프스의 ‘비디오테이프’</h2>
+    <p>올림픽 금메달을 23개 딴 수영 선수 마이클 펠프스에게는 어릴 때부터 코치 밥 보먼이 내 준 숙제가 있었습니다. “잠들기 전에, 그리고 일어나자마자 비디오테이프를 봐라.” 여기서 비디오테이프는 진짜 영상이 아니었습니다. 출발대에 서는 순간부터 벽을 짚는 순간까지, <strong>완벽하게 해낸 경기를 머릿속으로 처음부터 끝까지 떠올리는 것</strong>이었습니다. 보먼은 훈련 중에도 경기 속도로 헤엄치게 할 때 “비디오테이프 틀어!”라고 외쳤습니다.</p>
+    <p>2008년 베이징 올림픽 200m 접영 결승에서 이 숙제가 빛을 봤습니다. 물에 뛰어들자마자 고글 안으로 물이 스며들더니, 마지막 바퀴에는 앞이 거의 보이지 않았습니다. 펠프스는 당황하지 않고 머릿속 테이프대로 팔 젓기(스트로크) 수를 셌습니다. 열여덟 번째부터 벽이 가까워졌다고 느꼈고, 스물한 번째 크게 뻗은 손이 벽에 닿았습니다. 전광판에는 세계 신기록이 떴습니다.</p>
+    <p>아래 수영장에서 직접 해 보세요. 고글에 물을 채운 다음 헤엄치게 하면, 앞이 흐려져도 선수가 스트로크를 세면서 벽을 찾아갑니다.</p>
+
+    <figure class="infog sw" id="sw">
+      <div class="ig-head"><span class="ig-title">앞이 안 보여도 벽을 찾는 법</span><button type="button" class="ig-replay sw-reset">처음으로 ↻</button></div>
+      <div class="sw-stage">
+        <svg viewBox="0 0 400 210" role="img" aria-label="수영장 레인 하나를 옆에서 본 그림. 선수가 왼쪽에서 오른쪽 벽까지 스트로크 21번으로 헤엄친다. 고글에 물이 차면 화면이 흐려지지만 선수는 스트로크 수를 세어 벽에 닿는다">
+          <defs>
+            <filter id="sw-sh" x="-30%" y="-40%" width="160%" height="190%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#2a1f12" flood-opacity=".3"/></filter>
+            <radialGradient id="sw-fg" cx="50%" cy="50%" r="70%"><stop offset="35%" stop-color="#7fc8e0" stop-opacity=".25"/><stop offset="100%" stop-color="#2f86b0" stop-opacity=".85"/></radialGradient>
+          </defs>
+          <g class="sw-view">
+            <rect x="0" y="40" width="400" height="140" fill="#bfe4f0"/>
+            <path d="M0 96 Q50 88 100 96 T200 96 T300 96 T400 96 V180 H0Z" fill="#7fc8e0"/>
+            <path d="M0 132 Q50 126 100 132 T200 132 T300 132 T400 132 V180 H0Z" fill="#4fa9cc"/>
+            <g stroke="#fffdf6" stroke-width="3" stroke-dasharray="8 6"><path d="M0 172 H372"/></g>
+            <g id="swMarks"></g>
+            <rect x="372" y="40" width="28" height="140" fill="#fffdf6"/>
+            <rect x="372" y="86" width="28" height="38" fill="#ffd36a"/>
+            <g id="swSwim" filter="url(#sw-sh)"></g>
+          </g>
+          <rect class="sw-fog" x="0" y="40" width="400" height="140" fill="url(#sw-fg)"/>
+          <g id="swBub"></g>
+          <text x="10" y="30" class="ts">스트로크</text>
+          <text x="66" y="32" class="sw-count" id="swCount">0</text>
+          <text x="392" y="30" text-anchor="end" class="ts">벽까지 마지막 50m</text>
+          <text x="386" y="200" text-anchor="middle" class="ts">벽</text>
+        </svg>
+      </div>
+      <div class="btnrow">
+        <button type="button" class="main sw-go">▶ 마지막 50m 헤엄치기</button>
+        <button type="button" class="sw-fogbtn" aria-pressed="false">💧 고글에 물 채우기</button>
+      </div>
+      <p class="sw-note" aria-live="polite">먼저 그냥 헤엄쳐 보고, 다음에 고글에 물을 채워 다시 해 보세요.</p>
+      <figcaption>찰스 두히그의 『습관의 힘』에 실린 베이징 올림픽 200m 접영 결승 장면을 단순하게 그렸습니다. ‘18번째에 벽을 예상하고 21번째 스트로크로 터치’는 책의 서술을 따랐고, 선수가 움직이는 속도는 실제와 다릅니다.</figcaption>
+    </figure>
+
+    <p>골프 선수 잭 니클라우스도 비슷한 말을 남겼습니다. “연습에서조차 머릿속에 또렷한 그림이 없으면 한 번도 공을 치지 않았다.” 그는 이 그림을 ‘컬러 영화’라고 불렀습니다. 이렇게 몸을 움직이지 않고 동작이나 경기를 머릿속에 그려 보는 연습을 <strong>이미지 트레이닝</strong>(심상 훈련, 머릿속 연습)이라고 합니다.</p>
+
+    <h2>머릿속 연습, 정말 실력이 늘까</h2>
+    <p>1995년 미국 국립보건원의 파스쿠알레오네 연구팀은 악기를 다뤄 본 적 없는 사람들에게 한 손으로 치는 다섯 손가락 연습곡을 가르쳤습니다. 한 모둠은 하루 2시간씩 5일 동안 실제로 건반을 쳤고, 다른 모둠은 같은 시간 동안 피아노 앞에 앉아 <strong>손가락은 움직이지 않고 치는 장면만 떠올렸습니다.</strong> 연구팀은 날마다 머리 밖에서 자기장을 쏘는 장치(경두개 자기 자극)로 뇌에서 손가락을 움직이는 부분이 얼마나 넓은지 쟀습니다.</p>
+
+    <figure class="infog pn" id="pn">
+      <div class="ig-head"><span class="ig-title">5일 동안 피아노 연습, 뇌와 실력은?</span><button type="button" class="ig-replay pn-reset">처음으로 ↻</button></div>
+      <div class="pn-tabs" role="group" aria-label="볼 시점 고르기">
+        <button type="button" class="chip" data-s="0" aria-pressed="true">첫날</button>
+        <button type="button" class="chip" data-s="1" aria-pressed="false">5일 뒤</button>
+        <button type="button" class="chip" data-s="2" aria-pressed="false">+ 실제로 2시간 더</button>
+      </div>
+      <svg viewBox="0 0 400 260" role="img" aria-label="실제로 건반을 친 사람과 머릿속으로만 친 사람의 뇌 그림과 실력 계단. 5일 뒤 두 사람 모두 뇌에서 손가락을 맡는 부분이 같은 만큼 넓어졌고, 실력은 머릿속 연습 쪽이 실제 연습 3일 수준이었다. 머릿속 연습 쪽이 2시간 실제로 쳐 보자 실제 연습 5일 수준이 되었다">
+        <defs><filter id="pn-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#2a1f12" flood-opacity=".28"/></filter></defs>
+        <g id="pnCols"></g>
+      </svg>
+      <p class="pn-msg" aria-live="polite"></p>
+      <figcaption>Pascual-Leone 외(1995), 「Journal of Neurophysiology」 74권 3호의 결과를 그림으로 옮겼습니다. 뇌 그림의 크기와 계단 높이는 논문이 말한 비교(같다, 3일 수준, 5일 수준)를 나타낼 뿐 실제 측정값이 아닙니다. ‘2시간 더’ 날의 뇌 지도는 논문에 따로 나오지 않아 그대로 두었습니다.</figcaption>
+    </figure>
+
+    <p>결과를 정리하면 이렇습니다. 머릿속 연습만으로도 <strong>뇌는 실제로 연습한 것과 똑같이 바뀌었고</strong>, 실력도 늘었습니다. 하지만 실력은 실제 연습을 따라가지 못했습니다. 재미있는 건 그다음입니다. 머릿속으로 5일 연습한 사람들이 실제로 딱 2시간 쳐 보자, 5일 내내 실제로 친 사람들만큼 잘 치게 되었습니다.</p>
+    <p>이후 연구들도 비슷한 결론을 냅니다. 여러 실험을 모아 분석한 드리스켈 연구팀(1994)은 머릿속 연습이 수행을 분명히 높인다고 결론 내렸습니다. 다만 효과는 과제의 종류, 연습한 시간, 연습과 시합 사이의 간격에 따라 달랐습니다. 이미지 트레이닝은 몸 연습을 <strong>대신하는 것이 아니라 보태는 것</strong>입니다. 다쳐서 쉬는 동안, 경기장에 가기 전, 같은 동작을 수백 번 반복하기 힘들 때 특히 쓸모가 있습니다.</p>
+
+    <h2>‘생생하게’가 핵심이다: PETTLEP</h2>
+    <p>그냥 막연히 ‘잘하는 나’를 떠올리면 효과가 적습니다. 영국의 스포츠심리학자 홈스와 콜린스(2001)는 머릿속 장면이 실제 경기와 최대한 닮도록 일곱 가지를 점검하라고 했습니다. 일곱 단어의 첫 글자를 따서 <strong>PETTLEP</strong>이라고 부릅니다. 카드를 눌러 농구 자유투에 어떻게 쓰는지 보세요.</p>
+
+    <figure class="infog pl">
+      <div class="ig-head"><span class="ig-title">자유투 한 번을 생생하게 그리는 7장의 카드</span><button type="button" class="ig-replay pl-reset">모두 덮기 ↻</button></div>
+      <div class="pl-grid" id="plGrid"></div>
+      <p class="pl-tip">카드를 누르면 뒤집힙니다.</p>
+      <figcaption>Holmes &amp; Collins(2001), 「Journal of Applied Sport Psychology」 13권 1호의 일곱 요소입니다. 자유투 예시는 이해를 돕기 위해 스포츠 도슨트가 만든 것입니다.</figcaption>
+    </figure>
+
+    <h2>몰입: 시간이 사라지는 순간</h2>
+    <p>선수들은 최고의 경기를 하고 나서 종종 “아무 생각도 안 났다”, “시간이 어떻게 갔는지 모르겠다”고 말합니다. 심리학자 미하이 칙센트미하이는 이렇게 하는 일에 푹 빠져서 집중이 저절로 되는 상태를 <strong>몰입(플로, flow)</strong>이라고 불렀습니다. 몰입은 아무 때나 오지 않습니다. 연구자들은 세 가지 조건을 꼽습니다. <strong>목표가 분명하고, 잘하고 있는지 바로 알 수 있고, 과제의 어려움(도전)과 내 실력이 균형을 이룰 때</strong>입니다.</p>
+    <p>특히 마지막 조건이 중요합니다. 도전과 실력이 둘 다 평소보다 높을 때 몰입이 오고, 도전만 높으면 불안해지고, 실력만 높으면 지루해집니다. 둘 다 낮으면 관심이 사라집니다. 아래 막대를 움직여 배드민턴 랠리를 하는 학생의 마음이 어떻게 바뀌는지 보세요.</p>
+
+    <figure class="infog fl" id="fl">
+      <div class="ig-head"><span class="ig-title">도전과 실력, 지금 내 마음은 어디에?</span><button type="button" class="ig-replay fl-reset">처음으로 ↻</button></div>
+      <svg viewBox="0 0 400 300" role="img" aria-label="가로축은 내 실력, 세로축은 도전의 어려움인 네 칸 지도. 왼쪽 위는 불안, 오른쪽 위는 몰입, 오른쪽 아래는 지루함, 왼쪽 아래는 무관심. 막대를 움직이면 학생 얼굴이 해당 칸으로 옮겨 간다">
+        <defs><filter id="fl-sh" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#2a1f12" flood-opacity=".3"/></filter></defs>
+        <g class="fl-zone">
+          <rect x="50" y="14" width="170" height="125" fill="#ffe2da"/><text x="62" y="40">불안</text><text x="62" y="56" class="sub">너무 어려워요</text>
+          <rect x="220" y="14" width="170" height="125" fill="#ffd36a" opacity=".55"/><text x="378" y="40" text-anchor="end">몰입</text><text x="378" y="56" text-anchor="end" class="sub">어렵지만 해낼 만해요</text>
+          <rect x="50" y="139" width="170" height="125" fill="#e9e6df"/><text x="62" y="252">무관심</text><text x="62" y="236" class="sub">하고 싶지 않아요</text>
+          <rect x="220" y="139" width="170" height="125" fill="#d8eef5"/><text x="378" y="252" text-anchor="end">지루함</text><text x="378" y="236" text-anchor="end" class="sub">너무 쉬워요</text>
+        </g>
+        <path class="guide" d="M220 14 V264 M50 139 H390"/>
+        <path class="axis" d="M50 14 V264 H390"/>
+        <text x="220" y="282" text-anchor="middle" class="ts">평소 수준</text>
+        <text x="390" y="282" text-anchor="end" class="tb" style="font-size:12px">내 실력 →</text>
+        <text x="40" y="18" text-anchor="end" class="tb" style="font-size:12px" transform="rotate(-90 40 18)">도전 →</text>
+        <g class="fl-me" id="flMe"></g>
+      </svg>
+      <div class="fl-ctrl">
+        <label for="flC">도전</label><input type="range" id="flC" min="0" max="100" value="80"><output id="flCo"></output>
+        <label for="flS">실력</label><input type="range" id="flS" min="0" max="100" value="25"><output id="flSo"></output>
+      </div>
+      <div class="fl-say" aria-live="polite"></div>
+      <div class="fl-cond">
+        <div><strong><span class="i">1</span>분명한 목표</strong>“이번 랠리는 상대 백핸드 쪽으로 보내기”처럼 지금 할 일이 또렷하다.</div>
+        <div><strong><span class="i">2</span>바로 오는 피드백</strong>공이 넘어갔는지, 점수가 났는지 곧바로 알 수 있다.</div>
+        <div><strong><span class="i">3</span>도전과 실력의 균형</strong>쉽지 않지만 내 실력을 끝까지 쓰면 해낼 수 있다.</div>
+      </div>
+      <figcaption>칙센트미하이와 동료들이 쓴 ‘네 칸 모델’을 Abuhamdeh(2020, 「Frontiers in Psychology」)의 정리를 바탕으로 그렸습니다. 이 모델에서 ‘높다’는 그 사람의 평소 수준보다 높다는 뜻입니다. 말풍선과 배드민턴 예시는 스포츠 도슨트가 만든 것입니다.</figcaption>
+    </figure>
+
+    <p>이미지 트레이닝과 몰입은 이어져 있습니다. 경기를 미리 그려 보면 ‘이번에 할 일’이 또렷해지고, 실제 경기에서 처음 겪는 일도 줄어듭니다. 펠프스가 고글에 물이 찼을 때 당황하지 않은 것도, 머릿속 테이프에 스트로크 수까지 들어 있었기 때문입니다. 경기 직전의 떨림을 다스리는 루틴이나 징크스 이야기는 <a href="../16_야구파울라인징크스/index.html">16번 글, 야구 파울라인 징크스</a>에서 더 볼 수 있습니다.</p>
+
+    <h2>시험공부에도 쓸 수 있을까</h2>
+    <p>미국 UCLA의 팸과 테일러(1999)는 중간고사를 앞둔 대학 신입생들을 모둠으로 나눴습니다. 한 모둠은 시험 전 5~7일 동안 <strong>좋은 성적을 받고 기뻐하는 자기 모습</strong>을 떠올렸습니다. 다른 모둠은 <strong>책상에 앉아 계획대로 공부하는 자기 모습</strong>을 떠올렸습니다. 두 학생을 눌러 각자 무엇을 상상하는지 보세요.</p>
+
+    <figure class="infog ex" id="ex">
+      <div class="ig-head"><span class="ig-title">같은 시험, 다른 상상</span><button type="button" class="ig-replay ex-reset">처음으로 ↻</button></div>
+      <div class="ex-stage">
+        <svg viewBox="0 0 400 230" role="img" aria-label="두 학생이 책상에 앉아 눈을 감고 있다. 왼쪽 학생은 성적표에 A를 받는 결과를, 오른쪽 학생은 계획표를 보며 문제를 풀고 틀린 문제를 다시 보는 과정을 상상한다">
+          <defs><filter id="ex-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#2a1f12" flood-opacity=".28"/></filter></defs>
+          <g id="exKids"></g>
+        </svg>
+      </div>
+      <div class="btnrow"><button type="button" class="main ex-show">결과 보기</button></div>
+      <div class="ex-res" hidden>
+        <div><strong>결과를 상상한 모둠</strong>과정을 상상한 모둠보다 성적이 낮았습니다. 결과만 떠올리는 것은 공부로 이어지지 않았습니다.</div>
+        <div class="win"><strong>과정을 상상한 모둠</strong>공부를 더 많이 했고 성적이 더 좋았습니다. 계획을 더 잘 세웠고 불안도 줄었습니다.</div>
+      </div>
+      <figcaption>Pham &amp; Taylor(1999), 「Personality and Social Psychology Bulletin」 25권 2호. 결과와 과정을 함께 상상한 모둠과 아무것도 상상하지 않은 모둠도 있었지만 그림에서는 뺐습니다. 실제 점수 차이는 논문 원문을 보지 못해 적지 않았습니다.</figcaption>
+    </figure>
+
+    <p>‘원하는 결과’를 떠올리면 기분은 좋지만 그걸로 끝나기 쉽습니다. ‘거기까지 가는 과정’을 떠올리면 할 일이 보이고, 걱정은 계획으로 바뀝니다. 펠프스가 떠올린 것도 메달이 아니라 출발부터 터치까지의 과정이었습니다. 시험 전에 해 볼 수 있는 과정 상상 대본을 골라 보세요.</p>
+
+    <figure class="infog sc">
+      <div class="ig-head"><span class="ig-title">나의 ‘시험 비디오테이프’ 만들기</span></div>
+      <div class="sc-chips" role="group" aria-label="장면 고르기">
+        <button type="button" class="chip" data-k="night" aria-pressed="true">시험 전날 저녁</button>
+        <button type="button" class="chip" data-k="room" aria-pressed="false">시험장에 들어갈 때</button>
+        <button type="button" class="chip" data-k="stuck" aria-pressed="false">모르는 문제를 만났을 때</button>
+      </div>
+      <div class="sc-box" aria-live="polite"></div>
+      <figcaption>연구 결과와 PETTLEP의 생각을 바탕으로 스포츠 도슨트가 만든 예시입니다. 눈을 감고 실제 속도로, 보이고 들리고 만져지는 것까지 떠올려 보세요. 내 상황에 맞게 바꿔 쓰면 됩니다.</figcaption>
+    </figure>
+
+    <div class="summary3">
+      <span class="s-title">📌 3줄 요약</span>
+      <ol>
+        <li>이미지 트레이닝은 몸을 움직이지 않고 동작이나 경기를 머릿속에 생생하게 그리는 연습이다. 펠프스는 이것을 ‘비디오테이프’라고 불렀다.</li>
+        <li>머릿속 연습만으로도 뇌가 바뀌고 실력이 늘지만 몸 연습보다는 덜하다. 몸 연습에 보탤 때 가장 쓸모가 있다.</li>
+        <li>몰입은 목표가 분명하고, 피드백이 바로 오고, 도전과 실력이 맞을 때 찾아온다. 시험 준비에는 결과보다 과정을 상상하는 쪽이 도움이 됐다.</li>
+      </ol>
+    </div>
+
+    <blockquote class="fact"><span class="q">생각해보기 ▸</span> 다음 체육 시간에 할 동작 하나(서브, 자유투, 앞구르기)를 골라 1분 동안 PETTLEP 카드대로 머릿속에서 먼저 해 봅시다. 해 보기 전과 후에 무엇이 달랐나요? 수업 중에 ‘몰입’ 칸에 들어갔다고 느낀 순간이 있었다면, 그때 도전과 실력은 어땠나요?</blockquote>
+
+    <p class="refs"><b>참고한 자료</b> · Charles Duhigg, 『The Power of Habit』 중 펠프스 부분 발췌(The Globe and Mail, ‘How good habits can win gold medals’) · Golf Digest, The Wisdom of Jack(2018.10.4) · Pascual-Leone A. 외, Modulation of muscle responses evoked by transcranial magnetic stimulation during the acquisition of new fine motor skills, Journal of Neurophysiology 74(3), 1037–1045(1995) · Driskell J. E., Copper C., Moran A., Does mental practice enhance performance?, Journal of Applied Psychology 79(4), 481–492(1994) · Holmes P. S., Collins D. J., The PETTLEP approach to motor imagery, Journal of Applied Sport Psychology 13(1), 60–83(2001) · Abuhamdeh S., Investigating the “Flow” Experience: Key Conceptual and Operational Issues, Frontiers in Psychology 11:158(2020) · Pham L. B., Taylor S. E., From thought to action: Effects of process- versus outcome-based mental simulations on performance, Personality and Social Psychology Bulletin 25(2), 250–260(1999)</p>
+  </div>
+</article>
+
+<div class="source">
+  <div class="box">
+    <span>새로 쓴 글 ·</span> <b>스포츠 도슨트</b>
+    <span>· 작성 <b>2026년 12월</b></span>
+  </div>
+</div>
+
+<nav class="pager">
+  <a class="prev" href="../36_e스포츠산업의직업/index.html"><span class="lbl">◂ 이전 주제</span><br><span class="ttl">프로게이머 말고도 많다, e스포츠 경기장의 직업 지도</span></a>
+</nav>
+
+<footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
+
+<script src="../gallery.js"></script>
+<script>
+var NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, html) {
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (html) e.innerHTML = html;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+var SKIN = '#f2c9a5';
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 화면에 들어오면 애니메이션 시작 */
+document.querySelectorAll('.infog').forEach(function (f) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } });
+  }, { threshold: 0.25 });
+  io.observe(f);
+});
+
+/* ① 마지막 50m */
+(function () {
+  var fig = document.getElementById('sw'); if (!fig) return;
+  var swim = document.getElementById('swSwim'), bubG = document.getElementById('swBub'),
+      cnt = document.getElementById('swCount'), marks = document.getElementById('swMarks'),
+      note = fig.querySelector('.sw-note'), go = fig.querySelector('.sw-go'), fogBtn = fig.querySelector('.sw-fogbtn');
+  var X0 = 24, X1 = 346, N = 21, timer = null, n = 0;
+  /* 선수: 머리가 (0,0) */
+  var pos = el('g', { transform: 'translate(' + X0 + ' 112)' }, swim);
+  el('g', { 'class': 'paperfig' }, pos, '<g class="paper" stroke-width="7"><ellipse cx="-34" cy="6" rx="34" ry="8"/><circle cx="0" cy="0" r="12"/></g>');
+  el('ellipse', { cx: -34, cy: 6, rx: 33, ry: 7.5, fill: SKIN }, pos);
+  el('rect', { x: -44, y: 0, width: 16, height: 13, fill: '#ff5a3c' }, pos);
+  el('path', { d: 'M-66 4 l-14 -6 M-66 8 l-14 6', stroke: SKIN, 'stroke-width': 5, 'stroke-linecap': 'round' }, pos);
+  var arm = el('path', { 'class': 'sw-arm', d: 'M-8 4 L22 6', stroke: SKIN, 'stroke-width': 6, 'stroke-linecap': 'round', fill: 'none' }, pos);
+  el('circle', { cx: 0, cy: 0, r: 11, fill: '#ff5a3c' }, pos);
+  el('rect', { x: 2, y: -4, width: 9, height: 6, rx: 2, fill: '#9fd3ea', stroke: '#0f1524', 'stroke-width': 1.4 }, pos);
+  /* 말풍선 */
+  var bub = el('g', { 'class': 'sw-bub', opacity: 0 }, bubG);
+  var bRect = el('rect', { x: 0, y: 0, width: 10, height: 26, rx: 9, fill: '#fff', stroke: '#0f1524', 'stroke-width': 2 }, bub);
+  var bTail = el('path', { d: '', fill: '#fff', stroke: '#0f1524', 'stroke-width': 2 }, bub);
+  var bText = el('text', { x: 0, y: 17, 'text-anchor': 'middle' }, bub);
+  function say(t, x) {
+    if (!t) { bub.setAttribute('opacity', 0); return; }
+    bText.textContent = t;
+    var w = Math.max(44, t.length * 12.5 + 18);
+    var bx = Math.min(Math.max(x - w / 2, 4), 396 - w);
+    bRect.setAttribute('x', bx); bRect.setAttribute('width', w); bRect.setAttribute('y', 62);
+    bText.setAttribute('x', bx + w / 2); bText.setAttribute('y', 79);
+    bTail.setAttribute('d', 'M' + (x - 5) + ' 87 L' + x + ' 98 L' + (x + 5) + ' 87');
+    bub.setAttribute('opacity', 1);
+  }
+  function place(i) {
+    var x = X0 + (X1 - X0) * i / N;
+    pos.setAttribute('transform', 'translate(' + x + ' 112)');
+    return x;
+  }
+  function reset() {
+    clearInterval(timer); timer = null; n = 0; place(0); cnt.textContent = '0'; say('');
+    marks.innerHTML = ''; go.disabled = false; arm.classList.remove('up');
+    note.textContent = fig.classList.contains('fog')
+      ? '고글에 물이 찼습니다. 앞이 흐려졌어요. 이제 헤엄쳐 보세요.'
+      : '먼저 그냥 헤엄쳐 보고, 다음에 고글에 물을 채워 다시 해 보세요.';
+  }
+  function step() {
+    n++;
+    var x = place(n);
+    cnt.textContent = n;
+    arm.classList.toggle('up');
+    el('circle', { cx: x + 10, cy: 104, r: 2.2, fill: '#fffdf6', opacity: .8 }, marks);
+    var fog = fig.classList.contains('fog');
+    if (n < 18) say(fog ? n + '…' : '', x);
+    else if (n < 21) say(fog ? n + '… 곧 벽!' : '벽이 보인다', x);
+    if (n >= N) {
+      clearInterval(timer); timer = null; go.disabled = false; arm.classList.remove('up');
+      say(fog ? '21! 터치!' : '터치!', x);
+      note.innerHTML = fog
+        ? '앞이 안 보였지만 <b>머릿속에 저장된 스트로크 수</b>로 벽을 찾았습니다. 펠프스는 이 경기에서 세계 신기록을 세웠습니다.'
+        : '눈으로 벽을 보고 터치했습니다. 이번엔 <b>고글에 물을 채우고</b> 다시 헤엄쳐 보세요.';
+    }
+  }
+  go.addEventListener('click', function () {
+    reset(); go.disabled = true;
+    note.textContent = fig.classList.contains('fog') ? '앞이 안 보입니다. 선수는 스트로크를 셉니다…' : '헤엄치는 중…';
+    timer = setInterval(step, REDUCED ? 90 : 230);
+  });
+  fogBtn.addEventListener('click', function () {
+    var on = !fig.classList.contains('fog');
+    fig.classList.toggle('fog', on); fogBtn.setAttribute('aria-pressed', on);
+    fogBtn.textContent = on ? '👓 고글 비우기' : '💧 고글에 물 채우기';
+    reset();
+  });
+  fig.querySelector('.sw-reset').addEventListener('click', function () {
+    fig.classList.remove('fog'); fogBtn.setAttribute('aria-pressed', false); fogBtn.textContent = '💧 고글에 물 채우기'; reset();
+  });
+  reset();
+})();
+
+/* ② 피아노 실험 */
+(function () {
+  var fig = document.getElementById('pn'); if (!fig) return;
+  var cols = document.getElementById('pnCols'), msg = fig.querySelector('.pn-msg');
+  var COLS = [
+    { x: 100, name: '실제로 건반을 친 사람', body: '#2f3b5c', mind: false },
+    { x: 300, name: '머릿속으로만 친 사람', body: '#ff5a3c', mind: true }
+  ];
+  /* 상태별 [뇌 크기, 계단 칸] */
+  var ST = [
+    { v: [[1, 0], [1, 0]], m: '연습 첫날. 두 사람 모두 처음 보는 곡이라 틀리는 곳이 많습니다. 뇌에서 손가락을 맡는 부분(주황색)도 같은 크기에서 출발합니다.' },
+    { v: [[2.1, 5], [2.1, 3]], m: '5일 뒤. <b>뇌에서 손가락을 맡는 부분은 두 사람 모두 똑같이 넓어졌습니다.</b> 실력도 둘 다 늘었지만 머릿속 연습 쪽은 실제 연습 3일 수준에 머물렀습니다.' },
+    { v: [[2.1, 5], [2.1, 5]], m: '머릿속으로 연습한 사람이 이제 실제로 2시간 쳐 봅니다. <b>단 한 번 만에 실제 연습 5일 수준</b>까지 올라왔습니다. 머릿속 연습이 몸 연습의 바탕을 미리 깔아 둔 셈입니다.' }
+  ];
+  var blobs = [], markers = [];
+  COLS.forEach(function (c, i) {
+    var g = el('g', { transform: 'translate(' + c.x + ' 0)' }, cols);
+    el('text', { x: 0, y: 16, 'text-anchor': 'middle', 'class': 'tb', style: 'font-size:12.5px' }, g).textContent = c.name;
+    /* 뇌 */
+    var bg = el('g', { transform: 'translate(0 66)' }, g);
+    el('path', { d: 'M-44 4 C-50 -24 -24 -40 -4 -34 C10 -44 40 -38 44 -14 C56 -2 48 26 30 28 C20 38 -4 38 -14 30 C-34 34 -50 22 -44 4Z', fill: '#f7d9d0', stroke: '#0f1524', 'stroke-width': 2 }, bg);
+    el('path', { d: 'M-24 -20 q10 8 0 18 M8 -30 q-6 14 6 22 M26 4 q-10 6 -4 16 M-30 10 q12 -2 14 10', fill: 'none', stroke: '#c49a8e', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, bg);
+    blobs.push(el('ellipse', { 'class': 'pn-blob', cx: 4, cy: -14, rx: 9, ry: 6, fill: '#ff5a3c', opacity: .85 }, bg));
+    el('text', { x: 54, y: -30, 'class': 'ts' }, bg).textContent = i ? '' : '손가락 영역';
+    /* 사람 + 건반 */
+    var p = el('g', { transform: 'translate(-58 166)', filter: 'url(#pn-sh)' }, g);
+    el('g', { 'class': 'paperfig' }, p, '<g class="paper" stroke-width="6"><path d="M-12 0 V-20 Q-12 -30 0 -30 Q12 -30 12 -20 V0Z"/><circle cx="0" cy="-40" r="10"/></g>');
+    el('path', { d: 'M-12 0 V-20 Q-12 -30 0 -30 Q12 -30 12 -20 V0Z', fill: c.body }, p);
+    el('circle', { cx: 0, cy: -40, r: 9.5, fill: SKIN }, p);
+    el('path', { d: 'M-9.5 -42 a9.5 9.5 0 0 1 19 -2 Q2 -50 -9.5 -42Z', fill: '#0f1524' }, p);
+    if (c.mind) {
+      el('path', { d: 'M-5 -40 q2.5 2 5 0 M2 -40 q2.5 2 5 0', stroke: '#0f1524', 'stroke-width': 1.3, fill: 'none' }, p);
+      el('g', {}, p, '<circle cx="14" cy="-54" r="3" fill="#fff" stroke="#0f1524" stroke-width="1.2"/><circle cx="22" cy="-64" r="4.5" fill="#fff" stroke="#0f1524" stroke-width="1.2"/><rect x="24" y="-88" width="30" height="18" rx="7" fill="#fff" stroke="#0f1524" stroke-width="1.4"/><path d="M30 -79 h4 M37 -79 h4 M44 -79 h4" stroke="#0f1524" stroke-width="3"/>');
+      el('path', { d: 'M10 -14 L26 -8', stroke: SKIN, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, p);
+    } else {
+      el('circle', { cx: 4, cy: -41, r: 1.3, fill: '#0f1524' }, p);
+      el('path', { d: 'M10 -16 L28 -4', stroke: SKIN, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, p);
+    }
+    el('rect', { x: 18, y: -6, width: 34, height: 10, fill: '#fff', stroke: '#0f1524', 'stroke-width': 1.4 }, p);
+    el('path', { d: 'M25 -6 v6 M32 -6 v6 M39 -6 v6 M46 -6 v6', stroke: '#0f1524', 'stroke-width': 2.4 }, p);
+    el('rect', { x: 14, y: 4, width: 42, height: 12, fill: '#2f3b5c' }, p);
+    /* 실력 계단 */
+    var s = el('g', { transform: 'translate(8 246)' }, g);
+    for (var k = 0; k < 5; k++) el('rect', { x: k * 14, y: -(k + 1) * 14, width: 14, height: (k + 1) * 14, fill: k % 2 ? '#e6dcc8' : '#efe6d4' }, s);
+    el('text', { x: 36, y: 12, 'text-anchor': 'middle', 'class': 'ts' }, s).textContent = '실력 계단';
+    markers.push(el('g', { 'class': 'pn-mark' }, s, '<circle cx="0" cy="-6" r="6" fill="' + c.body + '" stroke="#fff" stroke-width="2"/>'));
+  });
+  var labels = [el('text', { x: 100, y: 214, 'text-anchor': 'middle', 'class': 'tb', style: 'font-size:11px' }, cols),
+                el('text', { x: 300, y: 214, 'text-anchor': 'middle', 'class': 'tb', style: 'font-size:11px;fill:#ff5a3c' }, cols)];
+  function show(si) {
+    var st = ST[si];
+    st.v.forEach(function (v, i) {
+      blobs[i].style.transform = 'scale(' + v[0] + ')';
+      var lv = v[1];
+      markers[i].style.transform = lv ? 'translate(' + ((lv - 1) * 14 + 7) + 'px,' + (-(lv) * 14) + 'px)' : 'translate(-10px,0)';
+      labels[i].textContent = lv ? '실제 연습 ' + lv + '일 수준' : '출발';
+    });
+    msg.innerHTML = st.m;
+    fig.querySelectorAll('.pn-tabs .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s == si); });
+  }
+  fig.querySelectorAll('.pn-tabs .chip').forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.s); }); });
+  fig.querySelector('.pn-reset').addEventListener('click', function () { show(0); });
+  show(0);
+})();
+
+/* ③ PETTLEP 카드 */
+(function () {
+  var grid = document.getElementById('plGrid'); if (!grid) return;
+  var CARDS = [
+    ['P', 'Physical', '몸', '실제와 같은 자세', '운동복을 입고 공을 손에 든 채, 자유투 라인에 선 자세로 떠올린다.'],
+    ['E', 'Environment', '환경', '그 장소 그대로', '우리 학교 체육관의 바닥 소리, 골대 그물, 조명을 그대로 그린다.'],
+    ['T', 'Task', '과제', '내 동작 그대로', '프로 선수 슛이 아니라 지금 내가 쏘는 방식 그대로 떠올린다.'],
+    ['T', 'Timing', '타이밍', '실제 속도로', '공 튀기기 세 번, 숨 한 번, 슛. 느린 화면이 아니라 실제 빠르기로.'],
+    ['L', 'Learning', '배움', '실력에 맞춰 바꾸기', '처음엔 손목 모양에 집중하고, 익숙해지면 경기 막판 장면으로 바꾼다.'],
+    ['E', 'Emotion', '감정', '떨림까지 느끼기', '1점 지고 있는 마지막 자유투. 심장이 뛰는 느낌까지 함께 떠올린다.'],
+    ['P', 'Perspective', '관점', '누구의 눈으로?', '내 눈으로 골대를 보는 장면, 또는 밖에서 나를 찍은 영상처럼 본다.']
+  ];
+  CARDS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pl-card'; b.setAttribute('aria-label', c[0] + ' ' + c[1] + ' ' + c[2] + '. ' + c[3] + '. ' + c[4]);
+    b.innerHTML = '<span class="pl-in"><span class="pl-f"><span class="lt">' + c[0] + '</span><span class="en">' + c[1] + '</span><span class="ko">' + c[2] + '</span></span>' +
+      '<span class="pl-b"><b>' + c[3] + '</b>' + c[4] + '</span></span>';
+    b.addEventListener('click', function () { b.classList.toggle('flip'); });
+    grid.appendChild(b);
+  });
+  document.querySelector('.pl-reset').addEventListener('click', function () {
+    grid.querySelectorAll('.pl-card').forEach(function (b) { b.classList.remove('flip'); });
+  });
+})();
+
+/* ④ 몰입 지도 */
+(function () {
+  var fig = document.getElementById('fl'); if (!fig) return;
+  var me = document.getElementById('flMe'), c = document.getElementById('flC'), s = document.getElementById('flS'),
+      co = document.getElementById('flCo'), so = document.getElementById('flSo'), say = fig.querySelector('.fl-say');
+  /* 얼굴: 중심 (0,0) */
+  el('g', { 'class': 'paperfig', filter: 'url(#fl-sh)' }, me, '<g class="paper" stroke-width="7"><circle r="17"/></g><circle r="16" fill="' + SKIN + '"/><path d="M-16 -3 a16 16 0 0 1 32 -2 Q2 -16 -16 -3Z" fill="#0f1524"/>');
+  var face = el('g', {}, me);
+  var FACES = {
+    anx: '<circle cx="-5" cy="2" r="2.4" fill="#0f1524"/><circle cx="6" cy="2" r="2.4" fill="#0f1524"/><path d="M-6 11 q3 -3 6 0 q3 3 6 0" fill="none" stroke="#0f1524" stroke-width="1.6"/><path d="M14 -6 q4 5 0 8 q-4 -3 0 -8Z" fill="#9fd3ea"/>',
+    flow: '<path d="M-8 2 q3 -3 6 0 M3 2 q3 -3 6 0" fill="none" stroke="#0f1524" stroke-width="1.8" stroke-linecap="round"/><path d="M-6 8 q6 6 12 0" fill="none" stroke="#0f1524" stroke-width="1.8" stroke-linecap="round"/><g stroke="#ff5a3c" stroke-width="2" stroke-linecap="round"><path d="M-24 -14 l-5 -4 M24 -14 l5 -4 M0 -24 v-6 M-20 4 h-6 M20 4 h6"/></g>',
+    bore: '<path d="M-8 3 h6 M3 3 h6" stroke="#0f1524" stroke-width="2" stroke-linecap="round"/><ellipse cx="0" cy="10" rx="3.5" ry="4.5" fill="#0f1524"/><text x="18" y="-10" style="font-size:11px;font-weight:800;fill:#6e6e69">z z</text>',
+    apa: '<circle cx="-5" cy="3" r="2" fill="#0f1524"/><circle cx="6" cy="3" r="2" fill="#0f1524"/><path d="M-5 11 h10" stroke="#0f1524" stroke-width="1.8" stroke-linecap="round"/>'
+  };
+  var MSG = {
+    anx: ['불안', '“상대 스매시가 너무 빨라… 라켓을 대기도 무서워.” 도전이 실력보다 한참 높습니다. 목표를 잘게 나누거나(일단 3번 넘기기) 실력을 키우면 몰입 칸으로 갈 수 있어요.'],
+    flow: ['몰입', '“어? 벌써 수업 끝났어?” 도전도 실력도 높아서, 쉽지는 않지만 해낼 만합니다. 시간 가는 줄 모르고 집중이 저절로 되는 상태예요.'],
+    bore: ['지루함', '“눈 감고도 받겠다. 하품 나와.” 실력에 비해 도전이 낮습니다. 목표를 조금 높이면(구석으로만 보내기, 왼손으로 치기) 다시 몰입에 가까워져요.'],
+    apa: ['무관심', '“딱히 하고 싶지도, 잘하고 싶지도 않아.” 도전도 실력도 낮은 상태입니다. 작은 목표 하나부터 정해 보는 게 출발점이에요.']
+  };
+  function upd() {
+    var cv = +c.value, sv = +s.value;
+    co.textContent = cv; so.textContent = sv;
+    var x = 50 + sv / 100 * 340, y = 264 - cv / 100 * 250;
+    x = Math.min(Math.max(x, 70), 370); y = Math.min(Math.max(y, 34), 244);
+    me.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    var k = cv >= 50 ? (sv >= 50 ? 'flow' : 'anx') : (sv >= 50 ? 'bore' : 'apa');
+    face.innerHTML = FACES[k];
+    say.innerHTML = '<b>' + MSG[k][0] + '</b>' + MSG[k][1];
+  }
+  c.addEventListener('input', upd); s.addEventListener('input', upd);
+  fig.querySelector('.fl-reset').addEventListener('click', function () { c.value = 80; s.value = 25; upd(); });
+  upd();
+})();
+
+/* ⑤ 시험 상상 */
+(function () {
+  var fig = document.getElementById('ex'); if (!fig) return;
+  var kidsG = document.getElementById('exKids'), res = fig.querySelector('.ex-res');
+  var KIDS = [
+    { x: 100, body: '#2f3b5c', hair: '#3a2a1c', label: '결과 상상',
+      th: '<rect x="-74" y="-84" width="148" height="70" rx="16" fill="#fff" stroke="#0f1524" stroke-width="2"/>' +
+          '<rect x="-46" y="-76" width="44" height="54" fill="#fbfaf7" stroke="#0f1524" stroke-width="1.4"/><path d="M-40 -66 h32 M-40 -58 h32 M-40 -50 h22" stroke="#c5ccda" stroke-width="2"/><text x="-24" y="-28" text-anchor="middle" style="font-size:16px;font-weight:900;fill:#ff5a3c">A+</text>' +
+          '<path d="M14 -60 l5 10 11 1 -8 8 2 11 -10 -6 -10 6 2 -11 -8 -8 11 -1z" fill="#ffd36a" stroke="#c99a1d" stroke-width="1"/><text x="40" y="-26" text-anchor="middle" style="font-size:10.5px;font-weight:800">야호, 1등!</text>' },
+    { x: 300, body: '#14c8a6', hair: '#0f1524', label: '과정 상상',
+      th: '<rect x="-74" y="-84" width="148" height="70" rx="16" fill="#fff" stroke="#0f1524" stroke-width="2"/>' +
+          '<rect x="-64" y="-76" width="40" height="30" fill="#ffd36a"/><path d="M-60 -68 h30 M-60 -61 h30 M-60 -54 h20" stroke="#0f1524" stroke-width="1.6"/><text x="-44" y="-36" text-anchor="middle" style="font-size:9.5px;font-weight:800">계획표</text>' +
+          '<rect x="-16" y="-76" width="34" height="42" fill="#fbfaf7" stroke="#0f1524" stroke-width="1.4"/><path d="M-11 -68 h22 M-11 -60 h22 M-11 -52 h14" stroke="#c5ccda" stroke-width="2"/><circle cx="12" cy="-50" r="6" fill="none" stroke="#ff5a3c" stroke-width="2"/>' +
+          '<path d="M30 -70 l6 6 12 -14" fill="none" stroke="#14c8a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="44" y="-36" text-anchor="middle" style="font-size:9.5px;font-weight:800">틀린 문제 다시</text>' }
+  ];
+  var kids = KIDS.map(function (k) {
+    var g = el('g', { 'class': 'ex-kid', tabindex: 0, role: 'button', 'aria-label': k.label + ' 하는 학생', transform: 'translate(' + k.x + ' 196)' }, kidsG);
+    el('rect', { 'class': 'ring', x: -80, y: -190, width: 160, height: 216, rx: 10 }, g);
+    var th = el('g', { 'class': 'ex-th' }, g, '<circle cx="-4" cy="-66" r="3" fill="#fff" stroke="#0f1524" stroke-width="1.3"/><circle cx="-10" cy="-78" r="5" fill="#fff" stroke="#0f1524" stroke-width="1.3"/>');
+    el('g', { transform: 'translate(0 -76)' }, th, k.th);
+    var p = el('g', { filter: 'url(#ex-sh)' }, g);
+    el('g', { 'class': 'paperfig' }, p, '<g class="paper" stroke-width="7"><path d="M-16 0 V-22 Q-16 -34 0 -34 Q16 -34 16 -22 V0Z"/><circle cx="0" cy="-46" r="12"/></g>');
+    el('path', { d: 'M-16 0 V-22 Q-16 -34 0 -34 Q16 -34 16 -22 V0Z', fill: k.body }, p);
+    el('circle', { cx: 0, cy: -46, r: 11.5, fill: SKIN }, p);
+    el('path', { d: 'M-11.5 -48 a11.5 11.5 0 0 1 23 -2 Q2 -58 -11.5 -48Z', fill: k.hair }, p);
+    el('path', { d: 'M-6 -45 q2.5 2 5 0 M2 -45 q2.5 2 5 0', stroke: '#0f1524', 'stroke-width': 1.4, fill: 'none' }, p);
+    el('rect', { x: -48, y: -6, width: 96, height: 8, fill: '#b9a784' }, g);
+    el('rect', { x: -42, y: 2, width: 6, height: 24, fill: '#b9a784' }, g);
+    el('rect', { x: 36, y: 2, width: 6, height: 24, fill: '#b9a784' }, g);
+    el('rect', { x: -28, y: -12, width: 30, height: 6, fill: '#fff', stroke: '#0f1524', 'stroke-width': 1 }, g);
+    el('text', { x: 0, y: 30, 'text-anchor': 'middle', 'class': 'tb', style: 'font-size:12.5px' }, g).textContent = k.label;
+    el('text', { x: 0, y: -100, 'text-anchor': 'middle', 'class': 'ex-tap' }, g).textContent = '눌러 보기';
+    function tog() { g.classList.toggle('on'); }
+    g.addEventListener('click', tog);
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+    return g;
+  });
+  var show = fig.querySelector('.ex-show');
+  show.addEventListener('click', function () { res.hidden = false; kids.forEach(function (g) { g.classList.add('on'); }); });
+  fig.querySelector('.ex-reset').addEventListener('click', function () { res.hidden = true; kids.forEach(function (g) { g.classList.remove('on'); }); });
+})();
+
+/* 시험 비디오테이프 대본 */
+(function () {
+  var box = document.querySelector('.sc-box'); if (!box) return;
+  var SC = {
+    night: ['시험 전날 저녁 9시, 내 방 책상', [
+      ['보기', '책상 위 포스트잇에 오늘 볼 단원 세 개를 적는 내 손.'],
+      ['하기', '첫 단원 문제를 풀고, 틀린 문제 번호에 빨간 동그라미를 친다.'],
+      ['하기', '동그라미 친 문제의 풀이를 다시 읽고, 한 번 더 혼자 풀어 본다.'],
+      ['느끼기', '모르는 게 나와도 “이걸 오늘 찾아서 다행이다”라고 생각한다.'],
+      ['하기', '11시에 책을 덮고 가방에 필통과 수험표를 넣고 불을 끈다.']]],
+    room: ['시험 날 아침, 시험 보는 교실', [
+      ['듣기', '교실 문을 열면 의자 끄는 소리, 친구들이 책장 넘기는 소리.'],
+      ['하기', '내 자리에 앉아 필통을 열고 펜 두 자루를 꺼내 놓는다.'],
+      ['느끼기', '심장이 빨리 뛴다. 4초 들이쉬고 6초 내쉬기를 두 번 한다.'],
+      ['보기', '시험지를 받으면 이름과 번호부터 쓰고, 문항 수를 한 번 훑는다.'],
+      ['하기', '가장 자신 있는 문제부터 펜을 댄다.']]],
+    stuck: ['시험 중, 처음 보는 문제 앞', [
+      ['보기', '7번 문제가 낯설다. 손이 멈춘다.'],
+      ['하기', '문제 번호에 동그라미만 치고 다음 문제로 넘어간다.'],
+      ['하기', '끝까지 푼 다음 돌아와, 문제에 주어진 조건부터 여백에 적는다.'],
+      ['느끼기', '“한 문제 못 풀어도 괜찮다. 시간은 아직 있다.”'],
+      ['보기', '끝나기 5분 전, 답안지 표기를 처음부터 확인하는 내 모습.']]]
+  };
+  function show(k) {
+    var s = SC[k];
+    box.innerHTML = '<strong>' + s[0] + '</strong><ol>' + s[1].map(function (r) { return '<li><span class="sense">' + r[0] + '</span>' + r[1] + '</li>'; }).join('') + '</ol>';
+    document.querySelectorAll('.sc-chips .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === k); });
+  }
+  document.querySelectorAll('.sc-chips .chip').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.k); }); });
+  show('night');
+})();
+</script>
+</body>
+</html>
