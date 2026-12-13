@@ -42,8 +42,8 @@
         <button type="button" class="btn-add" id="addBtn">＋ 다른 주제에 대한 의견 추가</button>
 
         <div class="field">
-          <label for="reflection">2026학년도 체육수업 소감 (선택)</label>
-          <textarea id="reflection" name="reflection" placeholder="2026학년도 체육수업 중 본인이 배운 것들, 느낀 점들을 간단하게 적어주세요."></textarea>
+          <label for="reflection">2026학년도 소감 및 자기평가서<span class="req">*</span></label>
+          <textarea id="reflection" name="reflection" placeholder="2026학년도 체육수업에서 배운 것, 느낀 점, 스스로 잘한 점과 아쉬운 점을 적어주세요." required></textarea>
           <p class="hint-sm">제출한 내용은 선생님만 확인할 수 있습니다.</p>
         </div>
 
@@ -90,6 +90,23 @@
         <option>21 도핑을 허용하는 대회 (인핸스드 게임)</option>
         <option>22 응원석의 그림자, 훌리건</option>
         <option>23 살 빼는 주사의 시대, 운동은 필요 없을까</option>
+        <option>24 그림 속 스포츠, 옛사람들은 어떻게 겨뤘을까</option>
+        <option>25 올림픽 종목은 누가 정하나</option>
+        <option>26 e스포츠는 스포츠일까, 놀이·게임·스포츠를 나누는 기준</option>
+        <option>27 VAR과 로봇 심판, 판정은 공정해졌을까</option>
+        <option>28 야구장은 왜 노래방이 될까, 한국과 일본의 응원 문화</option>
+        <option>29 같은 우승, 다른 상금, 남녀 상금 차이는 공정할까</option>
+        <option>30 머니볼, 숫자로 이긴 가난한 구단</option>
+        <option>31 결과가 정해진 경기, 승부조작과 불법 스포츠 도박</option>
+        <option>32 경기장 속 직업 지도</option>
+        <option>33 다친 선수를 다시 뛰게 하는 사람들, 스포츠 의학과 재활</option>
+        <option>34 선수만 뛰는 게 아니다, 스포츠 마케팅과 구단 프런트</option>
+        <option>35 숫자로 경기를 읽는 사람들, 데이터 분석가와 전력분석관</option>
+        <option>36 프로게이머 말고도 많다, e스포츠 경기장의 직업 지도</option>
+        <option>37 잘하던 선수는 왜 결정적 순간에 흔들릴까, 압박감과 루틴</option>
+        <option>38 머릿속에서 먼저 뛴다, 몰입과 이미지 트레이닝</option>
+        <option>39 메달보다 마음이 먼저, 시몬 바일스가 멈춘 이유</option>
+        <option>41 선수의 마음을 코치하는 사람, 스포츠 심리상담사</option>
       </select>
     </div>
 
@@ -200,6 +217,11 @@
 
     if (!학번 || !이름 || invalid || 항목.length === 0) {
       show('err', '모든 항목을 빠짐없이 입력해 주세요.');
+      return;
+    }
+    if (!수업소감) {
+      show('err', '소감 및 자기평가서를 입력해 주세요.');
+      document.getElementById('reflection').focus();
       return;
     }
     if (duplicated) {
