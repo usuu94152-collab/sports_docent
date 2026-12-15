@@ -73,13 +73,14 @@ function doPost(e) {
     if (!/^[a-f0-9]{32}$/.test(요청ID)) {
       return jsonOut({ result: 'error', message: '제출 요청 정보가 올바르지 않습니다.' });
     }
-    if (!Array.isArray(항목) || 항목.length === 0) {
+    var 평가전용 = body['유형'] === '자기평가';
+    if (!Array.isArray(항목) || (평가전용 ? 항목.length !== 0 : 항목.length === 0)) {
       return jsonOut({ result: 'error', message: '주제별 의견이 없습니다.' });
     }
     if (항목.length > TOPICS.length) {
       return jsonOut({ result: 'error', message: '주제가 너무 많습니다.' });
     }
-    if (!수업소감) {
+    if (평가전용 && !수업소감) {
       return jsonOut({ result: 'error', message: '소감 및 자기평가서를 입력해 주세요.' });
     }
     if (수업소감.length > 5000) {
@@ -89,6 +90,9 @@ function doPost(e) {
     // 주제 1개당 1행. 학번/이름/수업소감은 각 행에 함께 기록합니다.
     var now = new Date();
     var rows = [];
+    if (평가전용) {
+      rows.push([now, 학번, safeCellText(이름), '학기말 자기평가', '', safeCellText(수업소감), 요청ID]);
+    }
     var seen = {};
 
     for (var i = 0; i < 항목.length; i++) {

@@ -536,3 +536,17 @@ body:has(.lightbox.open) { overflow:hidden; }
   .pager a { min-width:0; padding:14px 10px; }
   .infog { overflow-x:auto; }
 }
+
+#opinionForm fieldset { border:0; padding:0; min-width:0; margin:0; }
+#opinionForm .mode { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:24px; font-size:.95rem; }
+.mode legend { font-weight:700; margin-bottom:8px; }
+.mode input { accent-color:var(--ink); }
+.count, #draftNote, #opinionForm .privacy { display:block; font-size:.82rem; line-height:1.65; color:#575954; }
+.count { text-align:right; }
+#sid:invalid:not(:placeholder-shown) + #sidHint { color:#a2331c; }
+#clearDraft { border:none; color:#595853; background:none; padding:12px 0; cursor:pointer; text-decoration:underline; }
+#preview, #complete { width:min(92vw,530px); padding:24px; border:none; border-radius:18px; color:var(--ink); }
+#preview::backdrop, #complete::backdrop { background:#11152188; }
+#summary { white-space:pre-wrap; overflow-wrap:anywhere; max-height:52vh; overflow:auto; line-height:1.65; margin-bottom:24px; }
+#preview button, #complete button, #continue { font:inherit; border-radius:30px; border:1px solid var(--line); padding:10px 16px; cursor:pointer; }
+#preview #send, #continue { background:var(--ink); color:white; }

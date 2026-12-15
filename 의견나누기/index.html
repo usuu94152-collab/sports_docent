@@ -12,7 +12,7 @@
 <header class="topbar">
   <div class="wrap">
     <div class="brand">스포츠 <span>도슨트</span></div>
-    <a class="back" href="../index.html">← 목록으로</a>
+    <a class="back" href="../index.html#list">← 목록으로</a>
   </div>
 </header>
 
@@ -23,31 +23,39 @@
 
   <div class="prose">
     <div class="form-card">
-      <form id="opinionForm" novalidate>
+      <form id="opinionForm" autocomplete="off">
 
+        <fieldset class="mode">
+          <legend>작성할 내용</legend>
+          <label><input type="radio" name="mode" checked> 주제별 의견</label>
+          <label><input type="radio" name="mode" id="evaluation"> 학기말 자기평가</label>
+        </fieldset>
         <div class="row2">
           <div class="field">
             <label for="sid">학번<span class="req">*</span></label>
-            <input type="text" id="sid" name="sid" placeholder="예: 10203" autocomplete="off" required>
-            <p class="hint-sm">학년·반·번호 (예: 1학년 2반 3번 → 10203)</p>
+            <input type="text" id="sid" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" name="sid" placeholder="예: 10203" autocomplete="off" required>
+            <p class="hint-sm" id="sidHint">학년·반·번호 (예: 1학년 2반 3번 → 10203)</p>
           </div>
           <div class="field">
-            <label for="name">이름<span class="req">*</span></label>
-            <input type="text" id="name" name="name" placeholder="예: 홍길동" autocomplete="off" required>
+            <label for="name">이름 (20자 이내)<span class="req">*</span></label>
+            <input type="text" id="name" maxlength="20" name="name" placeholder="예: 홍길동" autocomplete="off" required>
           </div>
         </div>
 
-        <div id="topicList"></div>
+        <fieldset id="topics"><div id="topicList"></div>
 
-        <button type="button" class="btn-add" id="addBtn">＋ 다른 주제에 대한 의견 추가</button>
+        <button type="button" class="btn-add" id="addBtn">＋ 다른 주제에 대한 의견 추가</button></fieldset>
 
-        <div class="field">
+        <div class="field" id="assessment" hidden>
           <label for="reflection">2026학년도 소감 및 자기평가서<span class="req">*</span></label>
-          <textarea id="reflection" name="reflection" placeholder="2026학년도 체육수업에서 배운 것, 느낀 점, 스스로 잘한 점과 아쉬운 점을 적어주세요." required></textarea>
+          <textarea maxlength="5000" id="reflection" name="reflection" placeholder="2026학년도 체육수업에서 배운 것, 느낀 점, 스스로 잘한 점과 아쉬운 점을 적어주세요." required></textarea><small class="count"></small>
           <p class="hint-sm">제출한 내용은 선생님만 확인할 수 있습니다.</p>
         </div>
 
-        <button type="submit" class="btn-submit" id="submitBtn">의견 제출하기</button>
+        <p class="privacy">학번과 이름은 제출자 확인에, 작성 내용은 수업 피드백과 평가에 사용합니다. 제출 자료는 담당 선생님의 Google 시트에 저장됩니다.</p>
+        <small id="draftNote"></small>
+        <button type="button" id="clearDraft">작성 내용 지우기</button>
+        <button type="submit" class="btn-submit" id="submitBtn">제출 전 확인하기</button>
         <div class="status" id="status" role="status" aria-live="polite"></div>
 
       </form>
@@ -112,12 +120,21 @@
 
     <div class="field">
       <label>나의 생각<span class="req">*</span></label>
-      <textarea class="opinion-text" placeholder="자료를 읽고 든 생각을 자유롭게 적어주세요." required></textarea>
+      <textarea maxlength="5000" class="opinion-text" placeholder="자료를 읽고 든 생각을 자유롭게 적어주세요." required></textarea><small class="count"></small>
     </div>
   </div>
 </template>
 
-<footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html">전체 목록 보기</a></footer>
+<dialog id="preview" aria-labelledby="previewTitle">
+  <h2 id="previewTitle">제출 전 확인</h2>
+  <div id="summary"></div>
+  <button id="edit">수정하기</button> <button id="send">제출하기</button>
+</dialog>
+<dialog id="complete" aria-labelledby="receipt">
+  <h2 id="receipt"></h2>
+  <form method="dialog"><button>계속 작성</button> <a id="continue" href="../index.html#gallery">전시장으로 →</a></form>
+</dialog>
+<footer class="site-footer">스포츠 도슨트 아카이브 · <a href="../index.html#list">전체 목록 보기</a></footer>
 
 <script>
 (function () {
@@ -130,147 +147,143 @@
   var SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbz_wMB8y9S2FCMqP2F1vCvD0Hf_QGSaLfKbBlzup1BET2sglsGyQcAKVi4cyF1fL78P/exec";
   /* ==================================================================== */
 
-  var MAX_BLOCKS = 21;
+  const $ = id => document.getElementById(id);
+  const form = $('opinionForm');
+  const list = $('topicList');
+  const submit = $('submitBtn');
+  const params = new URLSearchParams(location.search);
+  const options = $('blockTpl').content.querySelector('select').options;
+  const initial = Array.from(options).find(o => o.value && o.value.slice(0,2) === params.get('topic'))?.value || '';
+  const draftKey = 'sd-draft-' + (initial.slice(0,2) || 'general');
+  let pendingId, serial = 0;
 
-  var form = document.getElementById('opinionForm');
-  var btn = document.getElementById('submitBtn');
-  var addBtn = document.getElementById('addBtn');
-  var list = document.getElementById('topicList');
-  var tpl = document.getElementById('blockTpl');
-  var statusEl = document.getElementById('status');
-  var pendingSubmissionId = null;
-
-  function createSubmissionId() {
-    var bytes = new Uint8Array(16);
-    window.crypto.getRandomValues(bytes);
-    return Array.prototype.map.call(bytes, function (value) {
-      return ('0' + value.toString(16)).slice(-2);
-    }).join('');
+  function show(type, text) {
+    $('status').className = 'status ' + type;
+    $('status').textContent = text;
   }
-
-  function show(type, msg) {
-    statusEl.className = 'status ' + type;
-    statusEl.textContent = msg;
+  function entries() {
+    return Array.from(list.children, block => ({
+      주제: block.querySelector('select').value,
+      의견: block.querySelector('textarea').value
+    }));
   }
-
-  function blocks() {
-    return Array.prototype.slice.call(list.querySelectorAll('.topic-block'));
+  function addBlock(data = {}) {
+    const block = $('blockTpl').content.firstElementChild.cloneNode(true);
+    const select = block.querySelector('select');
+    const input = block.querySelector('textarea');
+    select.id = 'subject-' + ++serial;
+    input.id = 'answer-' + serial;
+    block.querySelectorAll('label')[0].htmlFor = select.id;
+    block.querySelectorAll('label')[1].htmlFor = input.id;
+    select.value = data.주제 || '';
+    input.value = data.의견 || '';
+    block.querySelector('button').onclick = () => { block.remove(); changed(); };
+    list.append(block);
+    return select;
   }
-
   function refresh() {
-    var bs = blocks();
-    bs.forEach(function (b, i) {
-      b.querySelector('.block-num').textContent = '주제 ' + (i + 1);
-      // 블록이 하나뿐이면 삭제 버튼 숨김
-      b.querySelector('.btn-remove').style.display = bs.length > 1 ? '' : 'none';
+    const evaluation = $('evaluation').checked;
+    $('topics').disabled = $('topics').hidden = evaluation;
+    $('assessment').hidden = $('reflection').disabled = !evaluation;
+    Array.from(list.children).forEach((block, i) => {
+      block.querySelector('.block-num').textContent = '주제 ' + (i+1);
+      block.querySelector('button').hidden = list.children.length === 1;
     });
-    addBtn.disabled = bs.length >= MAX_BLOCKS;
-    addBtn.textContent = addBtn.disabled
-      ? '주제를 모두 추가했습니다'
-      : '＋ 다른 주제에 대한 의견 추가';
+    $('addBtn').disabled = list.children.length >= options.length - 1;
+    form.querySelectorAll('textarea').forEach(t => {
+      t.nextElementSibling.textContent = t.value.length + ' / 5000자';
+    });
+    $('sidHint').textContent = $('sid').value && !$('sid').validity.valid
+      ? '학번은 숫자 5자리로 입력해 주세요.' : '학년·반·번호 (예: 1학년 2반 3번 → 10203)';
   }
-
-  function addBlock() {
-    var node = tpl.content.cloneNode(true);
-    var block = node.querySelector('.topic-block');
-    block.querySelector('.btn-remove').addEventListener('click', function () {
-      block.remove();
-      refresh();
-    });
-    list.appendChild(node);
+  function changed() {
+    pendingId = null;
+    show('', '');
     refresh();
-    return block;
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify({ topics:entries(), reflection:$('reflection').value, evaluation:$('evaluation').checked }));
+      $('draftNote').textContent = '이 탭에 임시 저장했습니다. 학번과 이름은 저장하지 않습니다.';
+    } catch { $('draftNote').textContent = '임시 저장을 사용할 수 없습니다.'; }
   }
+  function clearDraft() {
+    try { sessionStorage.removeItem(draftKey); } catch {}
+    form.reset();
+    list.replaceChildren();
+    addBlock({주제:initial});
+    pendingId = null;
+    $('draftNote').textContent = '';
+    show('', '');
+    refresh();
+  }
+  let draft;
+  try { draft = JSON.parse(sessionStorage.getItem(draftKey)); } catch {}
+  if (draft?.topics?.length) {
+    draft.topics.forEach(addBlock);
+    $('reflection').value = draft.reflection;
+    $('evaluation').checked = draft.evaluation;
+    $('draftNote').textContent = '이 탭에서 작성하던 내용을 불러왔습니다.';
+  } else addBlock({주제:initial});
+  refresh();
+  form.oninput = changed;
+  $('addBtn').onclick = () => { addBlock().focus(); changed(); };
+  $('clearDraft').onclick = () => { if (confirm('두 종류의 작성 내용과 임시 저장본을 모두 지울까요?')) clearDraft(); };
+  if (initial) $('continue').href = '../index.html#gallery/' + initial.slice(0,2);
 
-  addBtn.addEventListener('click', function () {
-    var b = addBlock();
-    b.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-
-  // 최초 1개 블록
-  addBlock();
-
-  form.addEventListener('input', function () {
-    if (!btn.disabled) pendingSubmissionId = null;
-  });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    var 학번 = document.getElementById('sid').value.trim();
-    var 이름 = document.getElementById('name').value.trim();
-    var 수업소감 = document.getElementById('reflection').value.trim();
-
-    var 항목 = [];
-    var seen = {};
-    var invalid = false;
-    var duplicated = null;
-
-    blocks().forEach(function (b) {
-      var 주제 = b.querySelector('.topic-select').value;
-      var 의견 = b.querySelector('.opinion-text').value.trim();
-      if (!주제 || !의견) { invalid = true; return; }
-      if (seen[주제]) { duplicated = 주제; return; }
-      seen[주제] = true;
-      항목.push({ 주제: 주제, 의견: 의견 });
-    });
-
-    if (!학번 || !이름 || invalid || 항목.length === 0) {
-      show('err', '모든 항목을 빠짐없이 입력해 주세요.');
+  form.onsubmit = event => {
+    event.preventDefault();
+    const evaluation = $('evaluation').checked;
+    const topics = evaluation ? [] : entries();
+    const reflection = evaluation ? $('reflection').value.trim() : '';
+    const name = $('name').value.trim();
+    if (!name || topics.some(t => !t.의견.trim()) || (evaluation && !reflection)) {
+      show('err','공백만 입력한 항목을 확인해 주세요.');
       return;
     }
-    if (!수업소감) {
-      show('err', '소감 및 자기평가서를 입력해 주세요.');
-      document.getElementById('reflection').focus();
+    if (new Set(topics.map(t => t.주제)).size !== topics.length) {
+      show('err','같은 주제를 두 번 선택했습니다.');
       return;
     }
-    if (duplicated) {
-      show('err', '같은 주제를 두 번 선택했습니다: ' + duplicated);
-      return;
-    }
-
-    if (!SHEET_ENDPOINT) {
-      show('info', '아직 구글 시트가 연결되지 않았습니다. 선생님께 문의해 주세요.');
-      return;
-    }
-
-    if (!pendingSubmissionId) pendingSubmissionId = createSubmissionId();
-
-    btn.disabled = true;
-    btn.textContent = '제출 중…';
-    show('info', '제출하고 있습니다…');
-
-    fetch(SHEET_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        학번: 학번,
-        이름: 이름,
-        수업소감: 수업소감,
-        항목: 항목,
-        요청ID: pendingSubmissionId
-      })
-    })
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        if (data && data.result === 'success') {
-          show('ok', '주제 ' + 항목.length + '개의 의견이 제출되었습니다. 고마워요! 🎉');
-          form.reset();
-          list.innerHTML = '';
-          addBlock();
-          pendingSubmissionId = null;
-        } else {
-          throw new Error((data && data.message) || '저장에 실패했습니다.');
-        }
-      })
-      .catch(function (err) {
-        show('err', '제출에 실패했습니다. 잠시 후 다시 시도해 주세요. (' + err.message + ')');
-      })
-      .finally(function () {
-        btn.disabled = false;
-        btn.textContent = '의견 제출하기';
+    const lines = topics.map(t => t.주제 + '\n' + t.의견);
+    if (evaluation) lines.push('학기말 자기평가\n' + reflection);
+    $('summary').textContent = [$('sid').value + '　' + name, ...lines].join('\n\n');
+    $('preview').showModal();
+  };
+  $('edit').onclick = () => $('preview').close();
+  $('send').onclick = async () => {
+    const evaluation = $('evaluation').checked;
+    const topics = evaluation ? [] : entries();
+    pendingId ||= Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('');
+    const payload = { 학번:$('sid').value, 이름:$('name').value.trim(), 항목:topics,
+      수업소감:evaluation ? $('reflection').value.trim() : '', 요청ID:pendingId, 유형:evaluation ? '자기평가' : '의견' };
+    $('preview').close();
+    $('summary').textContent = '';
+    form.inert = true;
+    submit.disabled = true;
+    show('info','제출하고 있습니다…');
+    try {
+      const response = await fetch(SHEET_ENDPOINT, {
+        method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)
       });
-  });
+      const data = await response.json();
+      if (!response.ok || data.result !== 'success') throw new Error(data.message || '저장에 실패했습니다.');
+      const remaining = evaluation ? entries() : [];
+      const reflection = evaluation ? '' : $('reflection').value;
+      clearDraft();
+      if (remaining.some(t => t.의견) || reflection) {
+        if (remaining.length) { list.replaceChildren(); remaining.forEach(addBlock); }
+        $('reflection').value = reflection;
+        $('evaluation').checked = !!reflection;
+        changed();
+      }
+      $('receipt').textContent = evaluation ? '자기평가를 제출했습니다.' : '주제 ' + topics.length + '개의 의견을 제출했습니다.';
+      $('complete').showModal();
+    } catch (err) {
+      show('err','제출을 확인하지 못했습니다. 작성 내용은 그대로 있습니다. ' + err.message);
+    } finally {
+      form.inert = false;
+      submit.disabled = false;
+    }
+  };
 })();
 </script>
 
