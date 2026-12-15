@@ -2,6 +2,38 @@
    - 카드뉴스 슬라이드의 좌우 이동 버튼
    - 크게 보기(라이트박스): 본문 사진 묶음과 카드뉴스 묶음을 따로 넘겨 본다 */
 (function () {
+  const tools = document.querySelector('.reader-tools');
+  if (tools) {
+    const id = tools.dataset.topic;
+    const save = tools.querySelector('.save-topic');
+    const key = 'sd-save-' + id;
+    function refreshSave() {
+      try {
+        const saved = localStorage.getItem(key) === '1';
+        save.hidden = false;
+        save.textContent = saved ? '★ 저장됨' : '☆ 글 저장';
+        save.setAttribute('aria-pressed', String(saved));
+      } catch { save.hidden = true; }
+    }
+    save.onclick = () => {
+      try {
+        if (localStorage.getItem(key)) localStorage.removeItem(key);
+        else localStorage.setItem(key, '1');
+        refreshSave();
+      } catch { save.textContent = '저장 불가'; }
+    };
+    refreshSave();
+    window.addEventListener('pageshow', refreshSave);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        try { localStorage.setItem('sd-read-' + id, '1'); } catch {}
+        observer.disconnect();
+      });
+      observer.observe(tools);
+    }
+  }
+
   /* ---- 좌우 이동 버튼 ---- */
   var slides = document.querySelector('.slides');
   if (slides) {
@@ -63,7 +95,38 @@
   var counter = box.querySelector('.counter');
   var list = [], cur = 0;
 
+  const fingers = new Map();
+  let zoom = 1, x = 0, y = 0;
+  function transform(scale, dx, dy) {
+    zoom = Math.max(1, Math.min(4, scale));
+    const limitX = imgEl.clientWidth * (zoom - 1) / 2;
+    const limitY = imgEl.clientHeight * (zoom - 1) / 2;
+    x = Math.max(-limitX, Math.min(limitX, dx));
+    y = Math.max(-limitY, Math.min(limitY, dy));
+    imgEl.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + zoom + ')';
+  }
+  function distance() {
+    const [a, b] = fingers.values();
+    return Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY));
+  }
+  imgEl.draggable = false;
+  imgEl.onpointerdown = e => {
+    imgEl.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, e);
+  };
+  imgEl.onpointermove = e => {
+    const prev = fingers.get(e.pointerId);
+    if (!prev) return;
+    const before = fingers.size === 2 ? distance() : 0;
+    fingers.set(e.pointerId, e);
+    if (before) transform(zoom * distance() / before, x, y);
+    else transform(zoom, x + e.clientX - prev.clientX, y + e.clientY - prev.clientY);
+  };
+  imgEl.onlostpointercapture = e => fingers.delete(e.pointerId);
+  imgEl.ondblclick = () => transform(zoom > 1 ? 1 : 2, 0, 0);
   function show(i) {
+    fingers.clear();
+    transform(1, 0, 0);
     cur = (i + list.length) % list.length;
     imgEl.src = list[cur].currentSrc || list[cur].src;
     imgEl.alt = list[cur].alt || '확대 이미지';
