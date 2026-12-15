@@ -1,7 +1,7 @@
 /* =====================================================================
    스포츠 도슨트 — 원형 3D 전시장
    둥근 복도의 바깥 벽에 카드뉴스 표지를 걸고, 스크롤·드래그로 걷는다.
-   조명 계산 없이 MeshBasicMaterial + 정점 색 + 안개만 써서 가볍게 만든다.
+   벽과 바닥의 조명은 텍스처에 미리 그려 실시간 조명 계산을 줄인다.
    ===================================================================== */
 import * as THREE from './vendor/three/three.module.min.js';
 
@@ -13,15 +13,13 @@ const EYE_Y = 1.6;       // 눈높이
 const ART_Y = 1.85;      // 액자 중심 높이
 const GAP = 0.12;        // 액자가 벽에서 떠 있는 거리
 const DIR = 1;           // 걷는 방향: 작품 벽이 오른쪽, 앞으로 갈수록 작품이 왼쪽 안쪽으로 멀어진다
-const AHEAD = THREE.MathUtils.degToRad(32);  // 복도 앞쪽을 바라볼 때의 각도
-const R_AHEAD = 15;                           // 그 점의 반지름(바깥 벽 가까이)
 // 왼쪽(안쪽) 벽에 붙인 섹션 안내판: 폭·높이(m), 중심 높이,
 // 섹션 자리에 섰을 때 몇 도 앞 벽에 걸릴지(볼록한 벽이라 가까이 있어야 읽힌다)
 const SEC = { w: 2.0, h: 2.8, y: 1.6, ahead: THREE.MathUtils.degToRad(14) };
 // 걸음: 최고 속도(칸/초)·가속(칸/초²)·멈출 때 감속, 보폭(m), 눈높이 흔들림(m)
 const WALK = { v: 1.4, a: 5, b: 3 };
-const STRIDE = 1.3;
-const BOB = 0.035;
+const STRIDE = 0.88;
+const BOB = 0.016;
 const deg = THREE.MathUtils.degToRad;
 
 // 색: 기본은 화이트. 주소에 ?bg=beige 를 붙이면 베이지 톤으로 비교해 볼 수 있다
@@ -31,20 +29,20 @@ const PALETTES = {
     wallTop: '#f5f5f3', wallBottom: '#e7e7e4',
     innerTop: '#f6f6f4', innerBottom: '#e8e8e5',
     floorIn: '#cbcbc7', floorOut: '#d9d9d5',
-    ceiling: '#e9e9e6', base: '#e4e4e0',
-    arch: '#ffffff', frame: '#d4d4cf', placeholder: '#e6e6e2', plaque: '#ececea', panel: '#e9e9e6',
+    ceiling: '#c3c1bb', base: '#9c9890',
+    frame: '#726e65', placeholder: '#e6e6e2', plaque: '#ececea', panel: '#e9e9e6',
     ink: '#141414', soft: '#7a7a75', brand: '#ff5a3c',
-    seam: '#c3c3be', lamp: '#fbfbf9',
+    lamp: '#fffdf5',
   },
   beige: {
     bg: '#e9e3d8',
     wallTop: '#f3efe7', wallBottom: '#e4ddd1',
     innerTop: '#efeae1', innerBottom: '#ded6c9',
     floorIn: '#cfc6b7', floorOut: '#dcd4c7',
-    ceiling: '#e6e0d5', base: '#d9d1c3',
-    arch: '#fffdf8', frame: '#cfc6b8', placeholder: '#ddd5c8', plaque: '#e8e1d5', panel: '#e6dfd3',
+    ceiling: '#c9bfae', base: '#aa9f8d',
+    frame: '#76634d', placeholder: '#ddd5c8', plaque: '#e8e1d5', panel: '#e6dfd3',
     ink: '#14161c', soft: '#857c6e', brand: '#ff5a3c',
-    seam: '#c7bdae', lamp: '#fffdf8',
+    lamp: '#fffdf8',
   },
 };
 const C = PALETTES[document.documentElement.getAttribute('data-gv')] || PALETTES.white;
@@ -52,7 +50,7 @@ const FONT = '"Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgu
 
 const TAU = Math.PI * 2;
 const mod = (n, m) => ((n % m) + m) % m;
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const ease = t => t * t * t * (10 + t * (6 * t - 15));
 
 /* ---------- 슬롯: 카테고리 표지판 + 작품 ---------- */
 function buildSlots(items, categories) {
@@ -150,53 +148,118 @@ function sectionTexture(slot, total, list, reuse) {
   return c;
 }
 
-function archTexture() {
-  // 액자 뒤 아치형 조명: 흐릿한 아치를 그림자 기법으로 그린다(사파리도 동작)
-  const [c, g] = makeCanvas(256, 512);
-  const off = 2000, pad = 34, x0 = pad, x1 = 256 - pad, r = (x1 - x0) / 2, top = pad + r, bottom = 600;   // 아래는 캔버스 밖까지: 바닥에서 끊긴 자국이 안 보이게
-  g.shadowColor = 'rgba(255,255,255,1)'; g.shadowBlur = 30; g.shadowOffsetX = off;
-  g.fillStyle = '#fff';
-  g.beginPath();
-  g.moveTo(x0 - off, bottom); g.lineTo(x0 - off, top);
-  g.arc(128 - off, top, r, Math.PI, 0);
-  g.lineTo(x1 - off, bottom); g.closePath(); g.fill();
-  return c;
-}
-
 function shadowTexture() {
   const [c, g] = makeCanvas(128, 128);
   const off = 1000;
-  g.shadowColor = 'rgba(30,22,12,0.9)'; g.shadowBlur = 16; g.shadowOffsetX = off;
+  g.shadowColor = 'rgba(30,22,12,0.9)'; g.shadowBlur = 9; g.shadowOffsetX = off;
   g.fillStyle = '#000'; g.fillRect(24 - off, 24, 80, 80);
   return c;
 }
 
-/* ---------- 정점 색으로 그라데이션 입힌 원통/고리 ---------- */
-function gradientCylinder(r, h, top, bottom, side) {
-  const geo = new THREE.CylinderGeometry(r, r, h, 180, 6, true);
-  const pos = geo.attributes.position, colors = [];
-  const ct = new THREE.Color(top), cb = new THREE.Color(bottom), col = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const t = Math.min(1, Math.max(0, (pos.getY(i) + h / 2) / h));   // 음수가 되면 pow가 NaN → 검게 나온다
-    col.copy(cb).lerp(ct, Math.pow(t, 0.6));
-    colors.push(col.r, col.g, col.b);
+// 한 칸의 조명과 재질을 한 번만 그려 벽과 바닥에 반복한다.
+function surfaceMap(kind, count, aniso) {
+  const w = 256, h = 640;
+  const [canvas, ctx] = makeCanvas(w, h);
+  const pixels = ctx.createImageData(w, h);
+  const floor = kind === 'floor', outer = kind === 'outer';
+  const low = new THREE.Color(floor ? C.floorIn : outer ? C.wallBottom : C.innerBottom).convertLinearToSRGB();
+  const high = new THREE.Color(floor ? C.floorOut : outer ? C.wallTop : C.innerTop).convertLinearToSRGB();
+  const bell = x => Math.exp(-x * x);
+  let seed = 17;
+  for (let y = 0; y < h; y++) {
+    const v = 1 - (y + 0.5) / h;
+    const edge = Math.min(v, 1 - v);
+    const r = 255 * THREE.MathUtils.lerp(low.r, high.r, v);
+    const g = 255 * THREE.MathUtils.lerp(low.g, high.g, v);
+    const b = 255 * THREE.MathUtils.lerp(low.b, high.b, v);
+    for (let x = 0; x < w; x++) {
+      const u = (x + 0.5) / w - 0.5;
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const grain = seed / 4294967296 - 0.5;
+      let light, warmth;
+      if (floor) {
+        const pool = bell(u / 0.32) * bell((v - 0.82) / 0.32);
+        const seam = Math.min(Math.abs(u), Math.abs(v * 3 - Math.round(v * 3)));
+        light = -35 + 45 * pool + 33 * bell((v - 0.22) / 0.13)
+          - 66 * Math.exp(-edge * 39) - 18 * bell(seam / 0.004) + 15 * grain;
+        warmth = 4 + 6 * pool;
+      } else {
+        const beam = outer ? bell(u / (0.12 + 0.36 * (1 - v))) * bell((v - 0.54) / 0.37) : 0;
+        const cove = Math.exp((v - 1) * 10);
+        light = (outer ? -42 : -28) + 65 * beam + (outer ? -40 : 66) * cove
+          - 54 * Math.exp(-v * 21) + 6 * grain;
+        warmth = 9 * beam + 10 * cove;
+      }
+      const i = (y * w + x) * 4;
+      pixels.data[i] = r + light + warmth * 0.45;
+      pixels.data[i + 1] = g + light;
+      pixels.data[i + 2] = b + light - warmth;
+      pixels.data[i + 3] = 255;
+    }
   }
-  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side }));
-  mesh.position.y = h / 2;
-  return mesh;
+  ctx.putImageData(pixels, 0, 0);
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = THREE.RepeatWrapping;
+  map.repeat.x = count;
+  map.offset.x = 0.5;
+  map.anisotropy = aniso;
+  return map;
 }
-function gradientRing(r0, r1, cIn, cOut) {
-  const geo = new THREE.RingGeometry(r0, r1, 180, 4);
-  const pos = geo.attributes.position, colors = [];
-  const a = new THREE.Color(cIn), b = new THREE.Color(cOut), col = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const t = Math.min(1, Math.max(0, (Math.hypot(pos.getX(i), pos.getY(i)) - r0) / (r1 - r0)));
-    col.copy(a).lerp(b, t);
-    colors.push(col.r, col.g, col.b);
+
+function buildRoom(scene, slots, aniso) {
+  const n = slots.length, segments = n * 6;
+  const add = (geometry, options, y) => {
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial(options));
+    mesh.position.y = y;
+    scene.add(mesh);
+    return mesh;
+  };
+  function wall(r, height, y, options) {
+    add(new THREE.CylinderGeometry(r, r, height, segments, 1, true),
+      { ...options, side: r > R_IN + 1 ? THREE.BackSide : THREE.FrontSide }, y);
   }
-  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  return new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true }));
+  function ring(inner, outer, y, color) {
+    const mesh = add(new THREE.RingGeometry(inner, outer, segments), { color }, y);
+    mesh.rotation.x = Math.PI / 2;
+  }
+  wall(R_OUT, WALL_H, WALL_H / 2, { map: surfaceMap('outer', n, aniso) });
+  wall(R_IN, WALL_H, WALL_H / 2, { map: surfaceMap('inner', n, aniso) });
+  for (const r of [R_IN + 0.012, R_OUT - 0.012]) {
+    wall(r, 0.11, 0.055, { color: C.base });
+    wall(r, 0.018, 0.119, { color: '#615d55' });
+  }
+  const floor = new THREE.RingGeometry(R_IN, R_OUT, segments, 1, -Math.PI / 2);
+  const uv = floor.attributes.uv;
+  for (let i = 0; i <= segments; i++) {
+    uv.setXY(i, i / segments, 0);
+    uv.setXY(i + segments + 1, i / segments, 1);
+  }
+  add(floor, { map: surfaceMap('floor', n, aniso) }, 0).rotation.x = -Math.PI / 2;
+  ring(R_IN, R_OUT, WALL_H, C.ceiling);
+  ring(R_IN, R_IN + 0.3, WALL_H - 0.01, C.lamp);
+  wall(R_IN + 0.3, 0.12, WALL_H - 0.06, { color: C.lamp });
+  ring(R_IN + 0.3, R_OUT, WALL_H - 0.12, C.ceiling);
+  const track = 13.9;
+  ring(track - 0.055, track + 0.055, WALL_H - 0.13, '#464440');
+  const fixtures = slots.filter(s => s.type === 'art');
+  const lights = (radius, height, color) => new THREE.InstancedMesh(
+    new THREE.CylinderGeometry(radius, radius, height, 16),
+    new THREE.MeshBasicMaterial({ color }), fixtures.length);
+  const housings = lights(0.105, 0.32, '#383736');
+  const lenses = lights(0.085, 0.008, C.lamp);
+  const mount = new THREE.Object3D();
+  fixtures.forEach(({ theta }, i) => {
+    mount.position.set(track * Math.sin(theta), WALL_H - 0.13, track * Math.cos(theta));
+    mount.rotation.set(-0.55, theta, 0, 'YXZ');
+    mount.translateY(-0.16);
+    mount.updateMatrix();
+    housings.setMatrixAt(i, mount.matrix);
+    mount.translateY(-0.162);
+    mount.updateMatrix();
+    lenses.setMatrixAt(i, mount.matrix);
+  });
+  scene.add(housings, lenses);
 }
 
 /* ---------- 극좌표 보간: 복도를 가로지르지 않고 벽을 따라 이동 ---------- */
@@ -228,7 +291,7 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(C.bg);
-  scene.fog = new THREE.Fog(C.bg, 16, 46);
+  scene.fog = new THREE.Fog(C.bg, 9, 32);
   const camera = new THREE.PerspectiveCamera(56, 1, 0.1, 80);
 
   const toTex = (cnv) => {
@@ -245,62 +308,22 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     return t;
   };
 
-  /* ----- 방: 바깥 벽·안쪽 벽·바닥·천장·조명띠·걸레받이 ----- */
-  scene.add(gradientCylinder(R_OUT, WALL_H, C.wallTop, C.wallBottom, THREE.BackSide));
-  scene.add(gradientCylinder(R_IN, WALL_H, C.innerTop, C.innerBottom, THREE.FrontSide));
-  const floor = gradientRing(R_IN, R_OUT, C.floorIn, C.floorOut);
-  floor.rotation.x = -Math.PI / 2; scene.add(floor);
-  const ceil = new THREE.Mesh(new THREE.RingGeometry(R_IN, R_OUT, 180, 1), new THREE.MeshBasicMaterial({ color: C.ceiling }));
-  ceil.rotation.x = Math.PI / 2; ceil.position.y = WALL_H; scene.add(ceil);
-  const baseOut = new THREE.Mesh(new THREE.CylinderGeometry(R_OUT - 0.01, R_OUT - 0.01, 0.14, 180, 1, true), new THREE.MeshBasicMaterial({ color: C.base, side: THREE.BackSide }));
-  baseOut.position.y = 0.07; scene.add(baseOut);
-  const baseIn = new THREE.Mesh(new THREE.CylinderGeometry(R_IN + 0.01, R_IN + 0.01, 0.14, 180, 1, true), new THREE.MeshBasicMaterial({ color: C.base }));
-  baseIn.position.y = 0.07; scene.add(baseIn);
-
-  /* ----- 걷는 느낌을 주는 반복 무늬: 바닥 이음매·천장 조명 ----- */
-  {
-    const seams = [], lamps = [];
-    const quad = (out, a, b, c2, d) => out.push(...a, ...b, ...c2, ...a, ...c2, ...d);
-    const P = (r, th, y) => [r * Math.sin(th), y, r * Math.cos(th)];
-    const rows = [R_IN, 12.25, 13.5, 14.75, R_OUT], fy = 0.006, hw = 0.014;
-    // 줄눈(동심원)
-    for (let i = 1; i < rows.length - 1; i++) {
-      const r = rows[i], n = 240;
-      for (let j = 0; j < n; j++) {
-        const a = (j / n) * TAU, b = ((j + 1) / n) * TAU;
-        quad(seams, P(r - hw, a, fy), P(r + hw, a, fy), P(r + hw, b, fy), P(r - hw, b, fy));
-      }
-    }
-    // 줄눈(가로): 줄마다 반 칸씩 엇갈리게
-    const M = 64;
-    for (let i = 0; i < rows.length - 1; i++) {
-      for (let j = 0; j < M; j++) {
-        const th = ((j + (i % 2) * 0.5) / M) * TAU, r0 = rows[i], r1 = rows[i + 1];
-        const d = hw / ((r0 + r1) / 2);
-        quad(seams, P(r0, th - d, fy), P(r1, th - d, fy), P(r1, th + d, fy), P(r0, th + d, fy));
-      }
-    }
-    // 천장 조명: 복도를 따라 일정한 간격
-    const L = 30, half = 0.8 / 13.5, ly = WALL_H - 0.01;
-    for (let j = 0; j < L; j++) {
-      const th = ((j + 0.5) / L) * TAU;
-      quad(lamps, P(13.3, th - half, ly), P(13.7, th - half, ly), P(13.7, th + half, ly), P(13.3, th + half, ly));
-    }
-    const mk = (arr, color) => {
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
-      return new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
-    };
-    scene.add(mk(seams, C.seam), mk(lamps, C.lamp));
-  }
+  buildRoom(scene, slots, aniso);
 
   /* ----- 공용 재료 ----- */
   const unitPlane = new THREE.PlaneGeometry(1, 1);
   const unitBox = new THREE.BoxGeometry(1, 1, 0.04);
   const frameMat = new THREE.MeshBasicMaterial({ color: C.frame });   // 액자 없이 프린트 옆면만 살짝
-  const archMat = new THREE.MeshBasicMaterial({ map: toTex(archTexture()), transparent: true, depthWrite: false, color: C.arch, opacity: 1, side: THREE.BackSide });
-  const shadowMat = new THREE.MeshBasicMaterial({ map: toTex(shadowTexture()), transparent: true, depthWrite: false, opacity: 0.2 });
-  const ARCH_W = 2.9, ARCH_H = 4.7, ARCH_BOTTOM = 0;
+  const shadowMat = new THREE.MeshBasicMaterial({ map: toTex(shadowTexture()), transparent: true, depthWrite: false, opacity: 0.48 });
+  const [glassCanvas, glassContext] = makeCanvas(128, 128);
+  const sheen = glassContext.createLinearGradient(0, 0, 128, 70);
+  sheen.addColorStop(0, '#fff');
+  sheen.addColorStop(0.38, 'rgba(255,255,255,.12)');
+  sheen.addColorStop(0.39, 'rgba(255,255,255,0)');
+  sheen.addColorStop(1, 'rgba(255,255,255,.15)');
+  glassContext.fillStyle = sheen;
+  glassContext.fillRect(0, 0, 128, 128);
+  const glassMap = toTex(glassCanvas);
   const pickables = [];
 
   /* ----- 슬롯마다 오브젝트 배치 ----- */
@@ -319,7 +342,7 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
       const list = arts.filter((a) => a.cat === slot.cat).map((a) => a.item);
       const sg = new THREE.Group();
       const shadow = new THREE.Mesh(unitPlane, shadowMat); shadow.renderOrder = 2;
-      shadow.scale.set(SEC.w + 0.45, SEC.h + 0.45, 1); shadow.position.set(0.04, -0.08, 0);
+      shadow.scale.set(SEC.w * 1.64, SEC.h * 1.64, 1); shadow.position.set(0.04, -0.08, 0);
       const panel = new THREE.Mesh(new THREE.BoxGeometry(SEC.w, SEC.h, 0.04), [
         frameMat, frameMat, frameMat, frameMat,
         new THREE.MeshBasicMaterial({ map: textTex((cnv) => sectionTexture(slot, sections, list, cnv)) }), frameMat,
@@ -331,18 +354,18 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
       return;
     }
 
-    // 아치 조명: 벽 곡면을 따라 휘도록 원통 조각으로 만든다
-    const half = ARCH_W / 2 / R_OUT;
-    const archGeo = new THREE.CylinderGeometry(R_OUT - 0.02, R_OUT - 0.02, ARCH_H, 12, 1, true, th - half, half * 2);
-    const arch = new THREE.Mesh(archGeo, archMat);
-    arch.position.y = ARCH_BOTTOM + ARCH_H / 2; arch.renderOrder = 1;
-    scene.add(arch);
-
     const shadow = new THREE.Mesh(unitPlane, shadowMat); shadow.renderOrder = 2;
     const frame = new THREE.Mesh(unitBox, frameMat);
     const imgMat = new THREE.MeshBasicMaterial({ color: C.placeholder });
     const img = new THREE.Mesh(unitPlane, imgMat);
     const label = new THREE.Mesh(unitPlane, new THREE.MeshBasicMaterial({ map: textTex((cnv) => plaqueTexture(slot.item, cnv)) }));
+    const glass = new THREE.Mesh(unitPlane, new THREE.MeshBasicMaterial({
+      map: glassMap, transparent: true, depthWrite: false
+    }));
+    glass.renderOrder = 3;
+    img.add(glass);
+    glass.position.z = 0.003;
+    slot.glass = glass;
     g.add(shadow, frame, img, label);
     frame.userData.slot = slot; img.userData.slot = slot; label.userData.slot = slot;
     pickables.push(frame, img, label);
@@ -361,14 +384,15 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
   }
 
   function applySize(slot, ar) {
+    const maxWidth = 2 * (R_OUT - GAP) * Math.tan(Math.abs(STEP) / 2) - 0.25;
     const A = 3.4;
     let h = Math.sqrt(A / ar), w = ar * h;
-    if (w > 2.45) { w = 2.45; h = w / ar; }
+    if (w > maxWidth) { w = maxWidth; h = w / ar; }
     if (h > 2.3) { h = 2.3; w = h * ar; }
     slot.size = { w, h };
-    slot.frame.scale.set(w + 0.025, h + 0.025, 1); slot.frame.position.set(0, ART_Y, 0.04);
+    slot.frame.scale.set(w + 0.045, h + 0.045, 1); slot.frame.position.set(0, ART_Y, 0.04);
     slot.img.scale.set(w, h, 1); slot.img.position.set(0, ART_Y, 0.061);
-    slot.shadow.scale.set(w + 0.45, h + 0.45, 1); slot.shadow.position.set(0.04, ART_Y - 0.08, 0.0);
+    slot.shadow.scale.set(w * 1.65, h * 1.65, 1); slot.shadow.position.set(0.02, ART_Y - 0.105, 0.0);
     // 명패: 작품 왼쪽 아래 모서리에 맞춰 작게
     const pw = 0.86, ph = pw * PLAQUE.h / PLAQUE.w;
     slot.label.scale.set(pw, ph, 1);
@@ -378,29 +402,34 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
   /* ----- 상태 ----- */
   const startSlot = arts.find((s) => s.item.num === startTopic) || slots[0];
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let entryIndex = startSlot.index;
   let s = startSlot.index - (reduceMotion ? 0 : 2.4);   // 입장 연출: 두어 칸 뒤에서 걸어 들어온다
   let sTarget = s;
   let k = 0, kTarget = 0;          // 0 = 걷기, 1 = 액자 앞
   let focusSlot = null;
   let lastInput = 0, dragging = false, dirty = true, running = false, raf = 0, last = 0;
-  let curCat = null;
+  let curCat = null, currentSlot;
   let introStart = 0, perf = [], perfRetries = 0;
 
   const walkPos = new THREE.Vector3(), walkTgt = new THREE.Vector3();
   const focPos = new THREE.Vector3(), focTgt = new THREE.Vector3();
   const tmp = new THREE.Vector3();
+  const fromPos = new THREE.Vector3(), fromTgt = new THREE.Vector3();
+  let slide = 1, fromShift;
   let shift = { x: 0, y: 0 };
   // 화면 비율에 따라 정한다(resize): 세로 화면은 조금 더 뒤에서, 더 넓은 화각으로 본다
   let camR = 13.5, lead = deg(22), mix = 0.5;
-  let vel = 0, travel = 0, gait = 0, lastStep = 0, hiddenLabel = null;
+  let vel = 0, glance = 0, travel = 0, gait = 0, lastStep = 0, hiddenLabel = null;
   const frameP = new THREE.Vector3(), aheadP = new THREE.Vector3();
 
   function walkPose(sv) {
     const th = sv * STEP;
     const phi = th - lead * DIR;
-    // 걸음마다 눈높이가 살짝 내려앉는다(발이 닿는 순간이 가장 낮다)
-    const bob = reduceMotion ? 0 : -BOB * gait * (1 + Math.cos((TAU * travel) / STRIDE)) / 2;
-    walkPos.set(camR * Math.sin(phi), EYE_Y + bob, camR * Math.cos(phi));
+    const phase = Math.PI * travel / STRIDE;
+    const strength = reduceMotion ? 0 : gait;
+    const bob = -BOB * strength * Math.cos(2 * phase);
+    const radius = camR + 0.028 * strength * Math.sin(phase);
+    walkPos.set(radius * Math.sin(phi), EYE_Y + bob, radius * Math.cos(phi));
     // 복도 뒤쪽에서 앞을 바라본다: 오른쪽 벽의 지금 작품과 왼쪽 벽의 섹션 글씨 사이를 겨눈다
     // (고개를 돌리지 않고 늘 같은 방향을 보므로, 벽이 아니라 내가 걷는 것처럼 보인다)
     frameP.set(R_OUT * Math.sin(th), ART_Y - 0.1, R_OUT * Math.cos(th));
@@ -408,7 +437,7 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     aheadP.set(R_IN * Math.sin(ith), SEC.y, R_IN * Math.cos(ith));
     const yawF = Math.atan2(DIR * Math.cos(phi), -DIR * Math.sin(phi));
     const rel = (p) => mod(Math.atan2(p.x - walkPos.x, p.z - walkPos.z) - yawF + Math.PI, TAU) - Math.PI;
-    const yaw = yawF + rel(frameP) * (1 - mix) + rel(aheadP) * mix;
+    const yaw = yawF + rel(frameP) * (1 - mix) + rel(aheadP) * mix + glance;
     const dist = 8;
     walkTgt.set(walkPos.x + Math.sin(yaw) * dist, ART_Y - 0.15, walkPos.z + Math.cos(yaw) * dist);
   }
@@ -427,6 +456,16 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     focPos.set(rC * Math.sin(slot.theta), ART_Y, rC * Math.cos(slot.theta));
     focTgt.set(rF * Math.sin(slot.theta), ART_Y, rF * Math.cos(slot.theta));
     shift = { x: lay.shiftX, y: lay.shiftY };
+    if (slide < 1) {
+      const t = ease(slide);
+      polarLerp(fromPos, focPos, t, focPos);
+      polarLerp(fromTgt, focTgt, t, focTgt);
+      const pull = 1 - 0.025 * Math.sin(Math.PI * t);
+      focPos.x *= pull;
+      focPos.z *= pull;
+      shift.x = THREE.MathUtils.lerp(fromShift.x, shift.x, t);
+      shift.y = THREE.MathUtils.lerp(fromShift.y, shift.y, t);
+    }
   }
   const nearestIndex = (slot) => slot.index + N * Math.round((sTarget - slot.index) / N);
 
@@ -471,7 +510,7 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
   let loaded = 0, readySent = false;
   const sendReady = () => {
     if (readySent) return;
-    readySent = true; introStart = performance.now(); sTarget = startSlot.index;
+    readySent = true; introStart = performance.now(); sTarget = entryIndex;
     on.ready && on.ready();
   };
   order.forEach((slot) => {
@@ -497,7 +536,12 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     ndc.set(((x - rect.left) / rect.width) * 2 - 1, -((y - rect.top) / rect.height) * 2 + 1);
     raycaster.setFromCamera(ndc, camera);
     const hit = raycaster.intersectObjects(pickables, false)[0];
-    return hit ? hit.object.userData.slot : null;
+    if (!hit) return null;
+    const { origin, direction } = raycaster.ray;
+    const dot = origin.x * direction.x + origin.z * direction.z;
+    const t = THREE.MathUtils.clamp(-dot / (direction.x ** 2 + direction.z ** 2), 0, hit.distance);
+    if (Math.hypot(origin.x + t * direction.x, origin.z + t * direction.z) < R_IN) return null;
+    return hit.object.userData.slot;
   }
   const touchInput = () => { lastInput = performance.now(); };
 
@@ -506,7 +550,8 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     if (kTarget === 1 || !readySent) return;
     let d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     if (e.deltaMode === 1) d *= 16; else if (e.deltaMode === 2) d *= 400;
-    sTarget += Math.max(-1, Math.min(1, d * 0.0032));
+    const delta = THREE.MathUtils.clamp(d * 0.0055, -1, 1);
+    sTarget = THREE.MathUtils.clamp(sTarget + delta, s - 2.5, s + 2.5);
     touchInput();
   }
 
@@ -548,14 +593,14 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     if (kTarget === 1) return;
     const a = hist[0], b = hist[hist.length - 1];
     const dt = b.t - a.t;
-    if (dt > 0 && dt < 160) {
+    if (dt > 0 && dt < 160 && performance.now() - b.t < 80) {
       const v = (b.x - a.x) / dt;                       // px/ms
-      sTarget -= (v * 140) / (canvas.clientWidth * 0.24); // 살짝 미끄러지듯
+      sTarget -= THREE.MathUtils.clamp(v * 120 / (canvas.clientWidth * 0.24), -1.5, 1.5); // 살짝 미끄러지듯
     }
     touchInput();
   }
   function onKey(e) {
-    if (!running || e.target.closest && e.target.closest('input, textarea')) return;
+    if (!running || document.querySelector("dialog[open]") || e.target.closest && e.target.closest('input, textarea')) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { stepBy(1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { stepBy(-1); e.preventDefault(); }
     else if (e.key === 'Escape') closeFocus();
@@ -586,7 +631,13 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     touchInput();
   }
   function openFocus(slot) {
-    if (slot.type !== 'art') return;
+    if (slot.type !== 'art' || (focusSlot === slot && kTarget === 1)) return;
+    if (!reduceMotion && k > 0 && focusSlot !== slot) {
+      fromPos.copy(focPos);
+      fromTgt.copy(focTgt);
+      fromShift = shift;
+      slide = 0;
+    }
     focusSlot = slot;
     sTarget = nearestIndex(slot);
     kTarget = 1;
@@ -656,39 +707,51 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     }
     const prev = s;
     const diff = sTarget - s;
-    if (dragging) {
+    if (reduceMotion && !dragging) {
+      s = sTarget;
+      vel = 0;
+    } else if (dragging) {
       // 손가락을 따라갈 때는 바로 따라간다
       if (Math.abs(diff) > 0.0005) s += diff * (1 - Math.exp(-dt * 14));
       else s = sTarget;
-      vel = dt > 0 ? (s - prev) / dt : 0;
+      vel = dt > 0 ? THREE.MathUtils.clamp((s - prev) / dt, -3, 3) : 0;
     } else if (Math.abs(diff) < 0.0008 && Math.abs(vel) < 0.05) {
       s = sTarget; vel = 0;
     } else {
       // 사람 걸음처럼: 일정한 속도로 걷다가 다가가며 천천히 멈춘다
       const dist = Math.abs(diff), dir = Math.sign(diff);
       const vmax = Math.min(3.5, WALK.v + 0.6 * Math.max(0, dist - 1));
-      const want = dir * Math.min(vmax, Math.sqrt(2 * WALK.b * dist));
+      const want = dir * Math.min(vmax, Math.sqrt(2 * WALK.b * dist), dist * 8);
       vel += Math.max(-WALK.a * dt, Math.min(WALK.a * dt, want - vel));
       s += vel * dt;
       if (Math.sign(sTarget - s) !== dir) { s = sTarget; vel = 0; }
     }
     if (s !== prev) moving = true;
     // 걸음 리듬: 지나온 거리로 발걸음을 센다
-    travel += Math.abs(s - prev) * Math.abs(STEP) * camR;
+    travel += Math.min(Math.abs(s - prev) * Math.abs(STEP) * camR, 1.95 * dt) * (1 - k);
+    const look = reduceMotion ? 0 : deg(1.6) * Math.tanh(vel) * (1 - k);
+    glance = THREE.MathUtils.damp(glance, look, 6, dt);
+    if (Math.abs(glance - look) > 0.00005) moving = true;
+    else glance = look;
     // 걷는 세기(0~1): 발소리 크기에 쓰고, 눈높이 흔들림은 '동작 줄이기' 설정이면 끈다
-    const pace = Math.min(1, Math.abs(vel) / 0.9);
+    const pace = Math.min(1, Math.abs(vel) / 0.9) * (1 - k);
     gait += (pace - gait) * (1 - Math.exp(-dt * 6));
     if (gait < 0.002 && pace === 0) gait = 0; else moving = true;
-    const stepNo = Math.floor(travel / STRIDE + 0.5);
+    const stepNo = Math.floor(travel / STRIDE);
     if (stepNo !== lastStep) { lastStep = stepNo; if (gait > 0.3) footstep(gait); }
 
+    if (slide < 1) {
+      slide = Math.min(1, slide + dt / 0.72);
+      moving = true;
+    }
     if (k !== kTarget) {
-      const sp = dt / (reduceMotion ? 0.35 : 0.85);
+      const sp = reduceMotion ? 1 : dt / 0.95;
       k = kTarget > k ? Math.min(kTarget, k + sp) : Math.max(kTarget, k - sp);
       moving = true;
       if (k === 0) focusSlot = null;
     }
 
+    if (k === 0) slide = 1;
     walkPose(s);
     const e = ease(k);
     // 액자 앞에 가까이 가면 그 작품의 명패는 숨긴다(오른쪽 정보 패널과 같은 내용)
@@ -712,7 +775,11 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
       if (camera.view && camera.view.enabled) camera.clearViewOffset();
     }
 
-    const slot = slots[mod(Math.round(s), N)];
+    const slot = kTarget && focusSlot ? focusSlot : slots[mod(Math.round(s), N)];
+    if (currentSlot !== slot) {
+      currentSlot = slot;
+      on.position?.(slot.item, slot.cat);
+    }
     if (slot.cat !== curCat) {
       curCat = slot.cat;
       const sign = slots.find((x) => x.type === 'sign' && x.cat === curCat);
@@ -729,6 +796,12 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
     const moving = update(dt, now);
     const measuring = perf !== null && introStart && now - introStart < 1700;
     if (moving || dirty || measuring) {
+      const angle = Math.atan2(camera.position.x, camera.position.z);
+      for (const art of arts) {
+        const incidence = Math.cos(angle - art.theta);
+        art.glass.visible = incidence > 0.6 && k < 1;
+        art.glass.material.opacity = Math.min(0.14, (1 - incidence) * 0.8) * (1 - k);
+      }
       renderer.render(scene, camera);
       dirty = false;
       measure(now, interval);
@@ -755,7 +828,7 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
 
   function resume() {
     if (running) return;
-    running = true; last = 0; dirty = true;
+    resize(); running = true; last = 0; dirty = true;
     raf = requestAnimationFrame(loop);
   }
   function pause() {
@@ -767,10 +840,21 @@ export function createGallery({ canvas, items, categories, startTopic, layout, a
 
   return {
     pause, resume,
+    goTo(num) {
+      const slot = arts.find(a => a.item.num === num);
+      if (!slot) return;
+      closeFocus();
+      k = 0;
+      slide = 1;
+      focusSlot = null;
+      vel = gait = glance = 0;
+      s = sTarget = entryIndex = slot.index;
+      dirty = true;
+    },
     step: stepBy,
     closeFocus,
     openCurrent() {
-      const slot = slots[mod(Math.round(sTarget), N)];
+      const slot = currentSlot || startSlot;
       if (slot.type === 'art') openFocus(slot); else stepBy(1);
     },
     get focused() { return kTarget === 1; },

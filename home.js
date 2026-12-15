@@ -32,6 +32,77 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 무시 */ } },
 };
 
+const exhibition = categories.flatMap(cat => items.filter(item => item.primary === cat));
+const map = $('tourMap');
+const dots = exhibition.map((item, i) => {
+  const point = document.createElement('button');
+  const angle = 2 * Math.PI * i / exhibition.length;
+  point.style.left = (50 + Math.sin(angle) * 44) + '%';
+  point.style.top = (50 - Math.cos(angle) * 44) + '%';
+  point.title = item.num + ' ' + item.title;
+  point.setAttribute('aria-label', point.title);
+  point.onclick = () => visit(item);
+  $('tourRing').append(point);
+  return point;
+});
+function visit(item) {
+  map.close();
+  if (!gallery) return;
+  const hash = '#gallery/' + item.num;
+  if (location.hash === hash) gallery.goTo(item.num);
+  else location.hash = hash;
+}
+categories.forEach((cat, i) => {
+  const button = document.createElement('button');
+  const group = exhibition.filter(item => item.primary === cat);
+  button.textContent = String(i + 1).padStart(2,'0') + '　' + cat + ' · ' + group.length;
+  button.onclick = () => visit(group[0]);
+  $('tourZones').append(button);
+});
+let currentTopic;
+function position(item, cat) {
+  currentTopic = item;
+  const index = exhibition.indexOf(item);
+  const label = item ? 'No. ' + item.num + '　' + item.title : cat + ' 입구';
+  $('tourTitle').textContent = label;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('tourTitle').animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 320);
+  }
+  $('tourCurrent').textContent = label;
+  $('tourIndex').textContent = item ? (index + 1) + ' / ' + exhibition.length : '구역 안내';
+  dots.forEach((dot,i) => dot.setAttribute('aria-current', String(i === index)));
+  Array.from($('tourZones').children).forEach((el,i) => {
+    el.setAttribute('aria-current', String(categories[i] === cat));
+  });
+}
+$('tourOpen').onclick = () => map.showModal();
+$('tourClose').onclick = () => map.close();
+$('tourTitle').onclick = () => currentTopic ? gallery.openCurrent() : map.showModal();
+const full = $('tourFull');
+full.hidden = !document.fullscreenEnabled;
+full.onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await root.requestFullscreen();
+  } catch { toast('이 브라우저에서는 전체 화면으로 전환할 수 없어요.'); }
+};
+document.addEventListener('fullscreenchange', () => {
+  full.textContent = document.fullscreenElement ? '화면 축소' : '전체 화면';
+});
+function markCards() {
+  cards.forEach((card,i) => {
+    const num = items[i].num;
+    const saved = store.get('sd-save-' + num);
+    const read = store.get('sd-read-' + num);
+    card.classList.toggle('saved', !!saved);
+    card.classList.toggle('read', !!read);
+    dots[exhibition.indexOf(items[i])].classList.toggle('read', !!read);
+  });
+}
+markCards();
+window.addEventListener('pageshow', markCards);
+window.addEventListener('storage', markCards);
+
 /* ---------- WebGL 확인 ---------- */
 function hasWebGL() {
   try {
@@ -91,19 +162,22 @@ function fillPanel(item) {
 }
 
 let curCat = null;
-function setCaption(cat, count) {
+let captionTimer;
+function setCaption(cat, count, section, total) {
   const cap = $('gvCaption');
   curCat = cat;
   cap.classList.add('swap');
-  setTimeout(() => {
+  clearTimeout(captionTimer);
+  captionTimer = setTimeout(() => {
+    $('gvSection').textContent = `SECTION ${String(section).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
     $('gvCat').textContent = cat;
-    $('gvCount').textContent = `${count} TOPICS`;
+    $('gvCount').textContent = `전시작 ${count}점`;
     cap.classList.remove('swap');
   }, 160);
 }
 
 async function ensureGallery(startTopic) {
-  if (gallery) { gallery.resume(); return true; }
+  if (gallery) { gallery.resume(); if (startTopic) gallery.goTo(startTopic); return true; }
   if (loading) return loading;
   const loader = $('gvLoader');
   loader.classList.remove('hide');
@@ -120,7 +194,7 @@ async function ensureGallery(startTopic) {
         on: {
           progress(n, total) { $('gvBar').style.width = `${Math.round((n / total) * 100)}%`; },
           ready() { loader.classList.add('hide'); },
-          category: setCaption,
+          category: setCaption, position,
           hover(show, x, y) {
             const el = $('gvLook');
             el.classList.toggle('show', !!show);
@@ -175,6 +249,7 @@ function showList(cat) {
   root.classList.remove('is-gallery', 'gv-focused');
   root.classList.add('is-list');
   setToggle('list');
+  if (map.open) map.close();
   if (gallery) { gallery.closeFocus(); gallery.pause(); }
   if (cat) {
     const tab = document.querySelector(`#tabs .tab[data-cat="${CSS.escape(cat)}"]`);
@@ -254,6 +329,10 @@ document.querySelectorAll('#tabs .tab').forEach((t) => t.addEventListener('click
   layoutList();
 }));
 searchBox.addEventListener('input', layoutList);
+function filterSaved() { searchBox.dispatchEvent(new Event('input')); }
+$('onlySaved').addEventListener('change', filterSaved);
+window.addEventListener('pageshow', filterSaved);
+window.addEventListener('storage', filterSaved);
 listGrid.classList.add('lv');
 layoutList();
 
@@ -276,7 +355,6 @@ $('gvSound').addEventListener('click', (e) => {
   const on = gallery.setSound(!gallery.sound);   // 소리는 이 클릭(사용자 동작) 안에서 켜야 브라우저가 허락한다
   const btn = e.currentTarget;
   btn.setAttribute('aria-pressed', String(on));
-  btn.querySelector('.ico').textContent = on ? '🔊' : '🔇';
 });
 $('gvNext').addEventListener('click', () => gallery && gallery.step(1));
 $('gvPPrev').addEventListener('click', () => gallery && gallery.step(-1));
